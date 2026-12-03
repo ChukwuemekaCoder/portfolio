@@ -1,0 +1,9 @@
+kind: work
+role: AI Engineer Extern
+org: pfizer
+via: extern
+start: '2026'
+end: TODO
+focus: Pharmaceutical document intelligence
+description: RAG + OCR pipelines.
+order: 2

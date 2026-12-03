@@ -1,0 +1,57 @@
+---
+// Vertical timeline for one section of the Experience page. Each node is the
+// org's logo (or its monogram until a logo is added); each entry shows the role
+// in bold, an org chip, muted dates, then "**Focus area**: description".
+import { Image } from 'astro:assets';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import OrgChip from './OrgChip.astro';
+import { orgs } from '../data/orgs';
+
+interface Props {
+  kind: CollectionEntry<'experience'>['data']['kind'];
+}
+const entries = (await getCollection('experience', (e) => e.data.kind === Astro.props.kind)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const dates = ({ start, end }: { start: string; end?: string }) =>
+  end ? `${start} – ${end}` : `Since ${start}`;
+---
+
+<ol class="relative ml-4 border-l-2 border-line">
+  {entries.map(({ data }) => {
+    const org = orgs[data.org];
+    const label = dates(data);
+    return (
+      <li class="relative pb-8 pl-8 last:pb-0">
+        <span
+          aria-hidden="true"
+          class="timeline-node absolute top-0 -left-[1.0625rem] grid size-8 place-items-center overflow-hidden rounded-full border-2 border-card text-sm font-bold"
+          style={org.color ? `--org: ${org.color}` : undefined}
+        >
+          {org.logo ? (
+            <Image src={org.logo} alt="" width={32} height={32} class="size-full object-contain" />
+          ) : (
+            org.name.charAt(0)
+          )}
+        </span>
+        <h3 class="leading-snug">
+          <strong class="font-semibold">{data.role}</strong>
+        </h3>
+        <p class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1">
+          <OrgChip id={data.org} />
+          {data.via && (
+            <>
+              <span class="text-sm text-muted">via</span>
+              <OrgChip id={data.via} />
+            </>
+          )}
+        </p>
+        <p class:list={['mt-1 text-sm text-muted', label.includes('TODO') && 'italic']}>{label}</p>
+        <p class="mt-2 leading-relaxed">
+          {data.focus && <strong class="font-semibold">{data.focus}:</strong>} {data.description}
+        </p>
+      </li>
+    );
+  })}
+</ol>

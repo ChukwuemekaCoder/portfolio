@@ -2,6 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { TAGS } from './data/tags';
+import { orgs, type OrgId } from './data/orgs';
+
+const ORG_IDS = Object.keys(orgs) as [OrgId, ...OrgId[]];
 
 /**
  * News: one Markdown file per item in src/content/news/.
@@ -56,4 +59,28 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { news, projects };
+/**
+ * Experience: one YAML file per timeline entry in src/content/experience/.
+ * `start`/`end` are display labels ("2026", "Fall 2026", "May 2029 (expected)", "TODO").
+ */
+const experience = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/experience' }),
+  schema: z.object({
+    kind: z.enum(['education', 'work', 'leadership']),
+    role: z.string(),
+    org: z.enum(ORG_IDS),
+    /** Optional second org, e.g. Pfizer *via* Extern. */
+    via: z.enum(ORG_IDS).optional(),
+    start: z.string(),
+    /** Omit for ongoing roles that started at `start` ("Since 2015"). */
+    end: z.string().optional(),
+    /** Bold label before the description ("**Focus area**: description"). */
+    focus: z.string().optional(),
+    /** One line. */
+    description: z.string(),
+    /** Position within its section; lower comes first. */
+    order: z.number(),
+  }),
+});
+
+export const collections = { news, projects, experience };

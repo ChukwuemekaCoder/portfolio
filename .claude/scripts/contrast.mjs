@@ -83,7 +83,9 @@ const tagsSrc = readFileSync('src/data/tags.ts', 'utf8');
 const tagNum = (re) => Number(css.match(re)?.[1] ?? NaN) / 100;
 const tagLight = tagNum(/\.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*black/);
 const tagDark = tagNum(/\.dark \.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*white/);
-const tagTint = tagNum(/\.tag-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/);
+const tagTint = tagNum(
+  /\.tag-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
+);
 const tagPressed = tagNum(
   /\.tag-toggle\[aria-pressed='true'\]\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
 );
@@ -96,8 +98,16 @@ for (const m of tagsSrc.matchAll(/'?([\w/-]+)'?:\s*'(#[0-9a-fA-F]{6})'/g)) {
     ['', tagTint],
     [' pressed', tagPressed],
   ]) {
-    check(`tag ${tag} (${color}) light${state}`, mix(t, [0, 0, 0], tagLight), mix(t, hex(light.card), tint));
-    check(`tag ${tag} (${color}) dark${state}`, mix(t, [255, 255, 255], tagDark), mix(t, hex(dark.card), tint));
+    check(
+      `tag ${tag} (${color}) light${state}`,
+      mix(t, [0, 0, 0], tagLight),
+      mix(t, hex(light.card), tint),
+    );
+    check(
+      `tag ${tag} (${color}) dark${state}`,
+      mix(t, [255, 255, 255], tagDark),
+      mix(t, hex(dark.card), tint),
+    );
   }
 }
 

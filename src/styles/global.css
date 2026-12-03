@@ -104,7 +104,7 @@
 .dark .org-chip {
   --org-fg: color-mix(in srgb, var(--org) 45%, white);
 }
-.org-chip:hover {
+.org-chip:not(.org-chip-static):hover {
   background-color: color-mix(in srgb, var(--org) 20%, transparent);
 }
 /* Monogram fallback when an org has no logo yet: card-colored letter on the chip's text color. */
@@ -142,4 +142,24 @@
 }
 .tag-toggle[aria-pressed='true'] .tag-check {
   display: inline;
+}
+
+/* Timeline nodes: the org's logo, or until one is added, its monogram on the
+   org color (muted for orgs without a confirmed color). Same text/background
+   pairing as .org-chip-mark, so contrast follows the org-chip checks. */
+.timeline-node {
+  --org: var(--muted);
+  --org-fg: color-mix(in srgb, var(--org) 55%, black);
+  color: var(--card);
+  background-color: var(--org-fg);
+}
+.dark .timeline-node {
+  --org-fg: color-mix(in srgb, var(--org) 45%, white);
+}
+
+/* Some emoji (e.g. 🎓) are near-black glyphs that vanish on the dark card; a soft
+   text-colored halo keeps every section-heading emoji visible in dark mode. */
+.dark .heading-emoji {
+  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--text) 55%, transparent))
+    drop-shadow(0 0 3px color-mix(in srgb, var(--text) 25%, transparent));
 }

@@ -1,9 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Timeline from '../components/Timeline.astro';
+import { pageDescriptions } from '../data/site';
 ---
 
-<BaseLayout title="Experience">
-  <p class="rounded-xl border border-dashed border-line p-4 text-sm text-muted">
-    Placeholder: this page is built in a later milestone.
-  </p>
+<BaseLayout title="Experience" description={pageDescriptions.experience}>
+  <div class="space-y-12">
+    <section aria-labelledby="education">
+      <SectionHeading emoji="🎓" text="Education" id="education" />
+      <Timeline kind="education" />
+    </section>
+
+    <section aria-labelledby="experience">
+      <SectionHeading emoji="💼" text="Experience" id="experience" />
+      <Timeline kind="work" />
+    </section>
+
+    <section aria-labelledby="leadership">
+      <SectionHeading emoji="🤝" text="Leadership & Service" id="leadership" />
+      <Timeline kind="leadership" />
+    </section>
+  </div>
 </BaseLayout>

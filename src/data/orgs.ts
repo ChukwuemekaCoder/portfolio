@@ -6,9 +6,11 @@ export interface Org {
   name: string;
   /** Official logo, imported from src/assets/orgs/ via astro:assets. `null` → monogram fallback. */
   logo: ImageMetadata | null;
-  /** Brand color. Chip text is derived from it in global.css so it always passes AA. */
-  color: string;
-  href: string;
+  /** Brand color. Chip text is derived from it in global.css so it always passes AA.
+   *  `null` = not confirmed yet → neutral (muted) chip. */
+  color: string | null;
+  /** `null` = not confirmed yet → the chip renders without a link. */
+  href: string | null;
 }
 
 export const orgs = {
@@ -35,6 +37,24 @@ export const orgs = {
     logo: null, // TODO: official logo
     color: '#18dd4c', // green from the Extern logo
     href: 'https://www.extern.com/',
+  },
+  nsbe: {
+    name: 'NSBE',
+    logo: null, // TODO: official logo
+    color: null, // TODO: brand color
+    href: null, // TODO: chapter or national URL
+  },
+  knegam: {
+    name: 'K-NEGAM',
+    logo: null, // TODO: official logo
+    color: null, // TODO: brand color
+    href: null, // TODO: URL
+  },
+  akitha: {
+    name: 'Akitha Foundation',
+    logo: null, // TODO: official logo
+    color: null, // TODO: brand color
+    href: null, // TODO: URL
   },
 } satisfies Record<string, Org>;
 

@@ -34,7 +34,9 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
       <span class:list={[isTodo(dateLabel) && 'italic']}>{dateLabel}</span>
       <span aria-hidden="true">|</span>
       <span class:list={[isTodo(context) && 'italic']}>{context ?? 'TODO: context'}</span>
-      <span aria-hidden="true" class="hidden sm:inline">|</span>
+      <span aria-hidden="true" class="hidden sm:inline">
+        |
+      </span>
       <span class="flex basis-full flex-wrap gap-1 sm:basis-auto">
         {tags.map((t) => (
           <TagChip tag={t} />

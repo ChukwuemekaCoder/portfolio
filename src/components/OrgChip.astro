@@ -1,19 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import { orgs, type OrgId } from '../data/orgs';
+import { orgs, type Org, type OrgId } from '../data/orgs';
 
 interface Props {
   id: OrgId;
 }
-const org = orgs[Astro.props.id];
+const org: Org = orgs[Astro.props.id];
+
+// No confirmed link yet → a plain span. No confirmed color → neutral chip (muted token).
+const Tag = org.href ? 'a' : 'span';
+const linkProps = org.href ? { href: org.href, target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<a
-  href={org.href}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="org-chip mx-0.5 inline-flex items-baseline gap-1 rounded-md border px-1.5 py-px align-baseline text-[0.92em] leading-snug font-semibold whitespace-nowrap transition-colors hover:no-underline"
-  style={`--org: ${org.color}`}
+<Tag
+  {...linkProps}
+  class:list={[
+    'org-chip mx-0.5 inline-flex items-baseline gap-1 rounded-md border px-1.5 py-px align-baseline text-[0.92em] leading-snug font-semibold whitespace-nowrap transition-colors hover:no-underline',
+    !org.href && 'org-chip-static',
+  ]}
+  style={`--org: ${org.color ?? 'var(--muted)'}`}
 >
   {org.logo ? (
     <Image
@@ -32,4 +37,4 @@ const org = orgs[Astro.props.id];
     </span>
   )}
   {org.name}
-</a>
+</Tag>
