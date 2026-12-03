@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* Dark mode is class-based: the inline <head> script toggles `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Defined once here, then exposed to Tailwind via @theme below.
+   Light values live on :root, dark values override them under .dark.
+   --------------------------------------------------------------------------- */
+:root {
+  --page: #eceef2;
+  --card: #fbfaf7;
+  --text: #1b1e24;
+  --muted: #5f6673;
+  --border: #e0ddd6;
+  --accent-blue: #5b8cff;
+  --accent-amber: #f5b041;
+  /* Link text: #5b8cff is only 3.0:1 on the paper card, so light mode uses a
+     deeper blue (5.3:1) to meet WCAG AA. Dark mode uses the accent as-is (5.6:1). */
+  --link: #3360d6;
+  --pill: rgb(27 30 36 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0e1015;
+  --card: #161921;
+  --text: #e7e9ee;
+  --muted: #9aa1ad;
+  --border: #262a35;
+  --link: #5b8cff;
+  --pill: rgb(231 233 238 / 0.08);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-amber: var(--accent-amber);
+  --color-link: var(--link);
+  --color-pill: var(--pill);
+}
+
+@theme {
+  /* Single layout breakpoint from the brief: < 900px collapses the sidebar. */
+  --breakpoint-desk: 56.25rem;
+  --radius-shell: 2.5rem;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--page);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    text-decoration-line: underline;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Org chips. Each chip sets --org (its brand color) inline. Text color is the
+   brand mixed toward black (light) or white (dark) — ratios chosen so the text
+   passes WCAG AA (>= 4.5:1) on the 12% tint for every hue tested, including yellows
+   and mints. Re-check with a new brand color that is very light.
+   --------------------------------------------------------------------------- */
+.org-chip {
+  --org-fg: color-mix(in srgb, var(--org) 55%, black);
+  color: var(--org-fg);
+  background-color: color-mix(in srgb, var(--org) 12%, transparent);
+  border-color: color-mix(in srgb, var(--org) 30%, transparent);
+}
+.dark .org-chip {
+  --org-fg: color-mix(in srgb, var(--org) 45%, white);
+}
+.org-chip:hover {
+  background-color: color-mix(in srgb, var(--org) 20%, transparent);
+}
+/* Monogram fallback when an org has no logo yet: card-colored letter on the chip's text color. */
+.org-chip-mark {
+  color: var(--card);
+  background-color: var(--org-fg);
+}

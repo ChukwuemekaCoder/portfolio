@@ -1,0 +1,18 @@
+---
+// Renders a string containing {org:id} tokens as text + <OrgChip>s.
+// With `html`, the text segments are trusted HTML (e.g. Markdown that Astro
+// rendered from our own content files) and are inserted unescaped.
+import OrgChip from './OrgChip.astro';
+import { parseRichText } from '../lib/rich-text';
+
+interface Props {
+  text: string;
+  html?: boolean;
+}
+const { text, html = false } = Astro.props;
+const segments = parseRichText(text);
+---
+
+{segments.map((s) =>
+  s.kind === 'org' ? <OrgChip id={s.id} /> : html ? <Fragment set:html={s.value} /> : s.value,
+)}

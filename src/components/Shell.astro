@@ -1,0 +1,16 @@
+---
+// The single rounded "card" that holds the whole site: sidebar on the left,
+// page content on the right. Collapses to one column below 900px.
+import Sidebar from './Sidebar.astro';
+---
+
+<div class="mx-auto w-full max-w-[1240px] rounded-[1.75rem] border border-line bg-card px-5 py-6 shadow-sm desk:rounded-shell desk:px-12 desk:py-0">
+  <div class="grid gap-8 desk:grid-cols-[300px_minmax(0,1fr)] desk:gap-14">
+    <div class="desk:py-10">
+      <Sidebar />
+    </div>
+    <main id="main" class="min-w-0 desk:pb-12">
+      <slot />
+    </main>
+  </div>
+</div>

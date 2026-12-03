@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-line text-muted transition-colors hover:bg-pill hover:text-fg"
+  aria-label="Toggle color theme"
+  title="Toggle color theme"
+>
+  <!-- In dark mode show the sun (go light); in light mode show the moon (go dark). -->
+  <span class="hidden dark:block">
+    <Icon name="sun" class="size-[18px]" />
+  </span>
+  <span class="block dark:hidden">
+    <Icon name="moon" class="size-[18px]" />
+  </span>
+</button>
+
+<script>
+  // The initial theme is applied by the inline script in BaseLayout's <head>
+  // (before first paint). This only handles clicks.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const sync = () => {
+    const dark = root.classList.contains('dark');
+    button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    button?.setAttribute('title', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+
+  button?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable (private mode etc.): theme still applies for this page view */
+    }
+    sync();
+  });
+
+  sync();
+</script>

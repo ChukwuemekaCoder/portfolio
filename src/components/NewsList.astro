@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import RichText from './RichText.astro';
+
+// Newest first. Items still waiting on a real date (dateLabel contains "TODO")
+// sink to the bottom, so placeholder sort dates never interleave with real ones.
+const undated = (label?: string) => (label?.includes('TODO') ? 1 : 0);
+const items = (await getCollection('news')).sort(
+  (a, b) =>
+    undated(a.data.dateLabel) - undated(b.data.dateLabel) ||
+    b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+// Dates in frontmatter parse as UTC midnight, so format in UTC to avoid
+// showing the previous month in US time zones.
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// A one-sentence item renders as <p>…</p>; unwrap it so it sits inline in the row.
+const unwrap = (html: string) => html.trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
+---
+
+<div
+  role="region"
+  aria-label="News (scrollable)"
+  tabindex="0"
+  class="rounded-2xl border border-line desk:max-h-[22rem] desk:overflow-y-auto desk:overscroll-contain"
+>
+  <ul class="divide-y divide-line">
+    {items.map(({ data, rendered }) => {
+      const label = data.dateLabel ?? fmt.format(data.date);
+      const isTodo = label.includes('TODO');
+      return (
+        <li class="flex items-baseline gap-3 px-4 py-3 leading-relaxed">
+          <span
+            class:list={[
+              'w-[5.75rem] shrink-0 rounded-md px-1.5 py-0.5 text-center font-mono text-xs whitespace-nowrap',
+              isTodo ? 'border border-dashed border-line text-muted' : 'bg-pill text-muted',
+            ]}
+          >
+            {data.dateLabel ? (
+              label
+            ) : (
+              <time datetime={data.date.toISOString().slice(0, 7)}>{label}</time>
+            )}
+          </span>
+          <span aria-hidden="true" class="shrink-0">
+            {data.emoji}
+          </span>
+          <span class="min-w-0">
+            <RichText text={unwrap(rendered?.html ?? '')} html />
+            {data.links?.map((l) => (
+              <a
+                href={l.href}
+                class="ml-1.5 inline-block rounded border border-line px-1.5 align-[0.1em] text-xs font-medium text-link hover:bg-pill hover:no-underline"
+              >
+                {l.label}
+              </a>
+            ))}
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+</div>

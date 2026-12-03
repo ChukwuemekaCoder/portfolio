@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RichText from '../components/RichText.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import NewsList from '../components/NewsList.astro';
+import { intro, focusAreas, misc } from '../data/about';
+---
+
+<BaseLayout title="About">
+  <div class="space-y-12 leading-relaxed">
+    <section aria-label="Introduction" class="space-y-4 text-[1.05rem]">
+      {intro.map((p) => (
+        <p>
+          <RichText text={p} />
+        </p>
+      ))}
+    </section>
+
+    <section aria-labelledby="what-i-work-on">
+      <SectionHeading emoji="🧭" text="What I work on" id="what-i-work-on" />
+      <ol class="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-muted">
+        {focusAreas.map((f) => (
+          <li class="pl-1">
+            <strong class="font-semibold">{f.label}:</strong> <RichText text={f.text} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="news">
+      <SectionHeading emoji="🗞️" text="News" id="news" />
+      <NewsList />
+    </section>
+
+    <section aria-labelledby="misc">
+      <SectionHeading emoji="🧩" text="Misc" id="misc" />
+      <div class="space-y-3">
+        {misc.map((p) => (
+          <p>
+            <RichText text={p} />
+          </p>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

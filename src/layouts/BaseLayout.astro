@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Shell from '../components/Shell.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /** Visible page title (big heading). */
+  title: string;
+  /** Per-page meta description; falls back to the site description. */
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+
+const pageTitle = title === 'About' ? site.title : `${title} | ${site.title}`;
+const lastUpdated = new Date().toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Apply theme before first paint: stored choice → system preference → dark. -->
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var light =
+          stored === 'light' ||
+          (stored === null && window.matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.classList.toggle('dark', !light);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh px-3 py-3 font-sans desk:px-6 desk:py-8">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-card px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+    >
+      Skip to content
+    </a>
+    <Shell>
+      <PageHeader title={title} />
+      <div class="pt-6">
+        <slot />
+      </div>
+    </Shell>
+    <footer class="py-6 text-center text-sm text-muted">Last updated on {lastUpdated}</footer>
+  </body>
+</html>
