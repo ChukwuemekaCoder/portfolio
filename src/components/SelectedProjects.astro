@@ -1,0 +1,28 @@
+---
+// Featured projects in a fixed-height panel that scrolls internally on desktop
+// (normal page flow below 900px), like the News panel.
+import ProjectCard from './ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+
+const featured = await getProjects((p) => p.data.featured);
+---
+
+<div
+  role="region"
+  aria-label="Selected projects (scrollable)"
+  tabindex="0"
+  class="rounded-2xl border border-line desk:max-h-[26rem] desk:overflow-y-auto desk:overscroll-contain"
+>
+  <ul class="divide-y divide-line">
+    {featured.map((p) => (
+      <li class="px-4 py-4">
+        <ProjectCard project={p} />
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="mt-3 text-sm">
+  <a href="/projects">
+    All projects <span aria-hidden="true">→</span>
+  </a>
+</p>

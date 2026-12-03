@@ -1,0 +1,87 @@
+---
+// One project: title, meta line (date | context | tag chips), one-line summary,
+// thumbnail on the right. `full` adds the stack, links and Markdown body (/projects).
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import TagChip from './TagChip.astro';
+import { projectDateLabel, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  full?: boolean;
+  /** Heading level for the title, so it nests correctly on each page. */
+  headingLevel?: 'h3' | 'h2';
+}
+const { project, full = false, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, summary, context, tags, stack, thumbnail, thumbnailAlt, links } = project.data;
+const dateLabel = projectDateLabel(project);
+const { Content } = full ? await render(project) : { Content: null };
+
+const linkList = [
+  { label: 'Live', href: links.live },
+  { label: 'GitHub', href: links.github },
+  { label: 'Write-up', href: links.writeup },
+].filter((l): l is { label: string; href: string } => Boolean(l.href));
+
+const isTodo = (s?: string) => !s || s.includes('TODO');
+---
+
+<article class="flex gap-4 desk:gap-5">
+  <div class="min-w-0 flex-1">
+    <Heading class="text-lg leading-snug font-semibold">{title}</Heading>
+
+    <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <span class:list={[isTodo(dateLabel) && 'italic']}>{dateLabel}</span>
+      <span aria-hidden="true">|</span>
+      <span class:list={[isTodo(context) && 'italic']}>{context ?? 'TODO: context'}</span>
+      <span aria-hidden="true" class="hidden sm:inline">|</span>
+      <span class="flex basis-full flex-wrap gap-1 sm:basis-auto">
+        {tags.map((t) => (
+          <TagChip tag={t} />
+        ))}
+      </span>
+    </p>
+
+    <p class="mt-2 leading-relaxed">{summary}</p>
+
+    {full && (
+      <div class="mt-3 space-y-3 text-[0.95rem] leading-relaxed text-muted [&_p]:max-w-prose">
+        {Content && <Content />}
+        <ul class="flex flex-wrap gap-1.5" aria-label={`${title} stack`}>
+          {stack.map((s) => (
+            <li class="rounded bg-pill px-1.5 py-0.5 font-mono text-xs text-fg">{s}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium">
+      {linkList.length ? (
+        linkList.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))
+      ) : (
+        <span class="text-muted italic">Links: TODO</span>
+      )}
+    </p>
+  </div>
+
+  {thumbnail ? (
+    <Image
+      src={thumbnail}
+      alt={thumbnailAlt ?? `Screenshot of ${title}`}
+      width={288}
+      class="aspect-[4/3] w-24 shrink-0 self-start rounded-xl border border-line object-cover sm:w-28 desk:w-36"
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={`Thumbnail placeholder for ${title} (TODO)`}
+      class="grid aspect-[4/3] w-24 shrink-0 place-items-center self-start rounded-xl border border-dashed border-line bg-pill p-1 text-center text-xs text-muted sm:w-28 desk:w-36"
+    >
+      TODO: thumbnail
+    </div>
+  )}
+</article>

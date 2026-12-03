@@ -34,6 +34,12 @@ export const site = {
     'Portfolio of Chukwuemeka "Emeka" Obinna: CS at Oral Roberts University, backend AI engineering and ML research.',
 };
 
+/** Per-page meta descriptions (the About page uses `site.description`). */
+export const pageDescriptions = {
+  experience: 'Education, experience, and leadership & service of Chukwuemeka (Emeka) Obinna.',
+  projects: 'Projects by Chukwuemeka (Emeka) Obinna, filterable by tag.',
+};
+
 export interface NavPage {
   href: string;
   label: string;

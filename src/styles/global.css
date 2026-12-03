@@ -112,3 +112,34 @@
   color: var(--card);
   background-color: var(--org-fg);
 }
+
+/* ---------------------------------------------------------------------------
+   Tag chips. Each chip sets --tag inline from src/data/tags.ts. Same derivation
+   as org chips: text is the tag color mixed toward black (light) / white (dark)
+   on a 12% tint, so it passes WCAG AA. Checked by .claude/scripts/contrast.mjs.
+   --------------------------------------------------------------------------- */
+.tag-chip {
+  --tag-fg: color-mix(in srgb, var(--tag) 55%, black);
+  color: var(--tag-fg);
+  background-color: color-mix(in srgb, var(--tag) 12%, transparent);
+  border-color: color-mix(in srgb, var(--tag) 30%, transparent);
+}
+.dark .tag-chip {
+  --tag-fg: color-mix(in srgb, var(--tag) 45%, white);
+}
+
+/* Filter toggles: pressed = stronger tint, solid border in the text color, and a
+   check mark, so the state never depends on color alone. */
+.tag-toggle .tag-check {
+  display: none;
+}
+.tag-toggle:hover {
+  background-color: color-mix(in srgb, var(--tag) 20%, transparent);
+}
+.tag-toggle[aria-pressed='true'] {
+  background-color: color-mix(in srgb, var(--tag) 22%, transparent);
+  border-color: var(--tag-fg);
+}
+.tag-toggle[aria-pressed='true'] .tag-check {
+  display: inline;
+}

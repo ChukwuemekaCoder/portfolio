@@ -77,6 +77,30 @@ for (const m of orgsSrc.matchAll(/(\w+):\s*\{[^}]*?color:\s*'(#[0-9a-fA-F]{6})'/
   );
 }
 
+// Tag chips: mirrors .tag-chip / .dark .tag-chip / .tag-toggle[aria-pressed] in
+// global.css, with colors read from src/data/tags.ts.
+const tagsSrc = readFileSync('src/data/tags.ts', 'utf8');
+const tagNum = (re) => Number(css.match(re)?.[1] ?? NaN) / 100;
+const tagLight = tagNum(/\.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*black/);
+const tagDark = tagNum(/\.dark \.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*white/);
+const tagTint = tagNum(/\.tag-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/);
+const tagPressed = tagNum(
+  /\.tag-toggle\[aria-pressed='true'\]\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
+);
+if ([tagLight, tagDark, tagTint, tagPressed].some(Number.isNaN))
+  throw new Error('Could not read tag-chip mix ratios from global.css');
+for (const m of tagsSrc.matchAll(/'?([\w/-]+)'?:\s*'(#[0-9a-fA-F]{6})'/g)) {
+  const [, tag, color] = m;
+  const t = hex(color);
+  for (const [state, tint] of [
+    ['', tagTint],
+    [' pressed', tagPressed],
+  ]) {
+    check(`tag ${tag} (${color}) light${state}`, mix(t, [0, 0, 0], tagLight), mix(t, hex(light.card), tint));
+    check(`tag ${tag} (${color}) dark${state}`, mix(t, [255, 255, 255], tagDark), mix(t, hex(dark.card), tint));
+  }
+}
+
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--extra' && args[i + 1]) {
