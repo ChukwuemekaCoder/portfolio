@@ -124,7 +124,7 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
 3. ✅ 🧭 What I work on (numbered list with bold labels, content in `src/data/about.ts`, placed between the intro and News), then the News collection + scrolling `NewsList` panel.
 4. ✅ Projects collection, `ProjectCard`, Selected Projects panel, `/projects` with `TagFilter`. (Tags and their colors live in `src/data/tags.ts`; the contrast script checks every tag chip.)
 5. ✅ Experience collection + `Timeline`, `/experience`. (One YAML file per entry in `src/content/experience/`. Orgs without a confirmed color/link render as neutral, unlinked chips.)
-6. Mobile layout pass, accessibility pass, SEO/OG, Lighthouse.
+6. ✅ Mobile layout pass, accessibility pass, SEO/OG, Lighthouse. (Lighthouse 100 in all four categories on every page, mobile + desktop. OG image: `npm run og` → `public/og.png`. Sitemap/robots are dependency-free endpoints that fill in absolute URLs once `site` is set.)
 7. Deploy to Vercel. `/notes` comes after.
 
 Work through the remaining milestones without stopping between them. For each milestone:
