@@ -16,8 +16,7 @@ export const profile = {
   firstName: 'Chukwuemeka',
   lastName: 'Obinna',
   secondaryName: 'Emeka',
-  // TODO: confirm location wording.
-  location: 'TODO: location',
+  location: 'Tulsa, OK',
   // TODO: tagline is an open decision in CLAUDE.md.
   tagline: 'TODO: tagline',
   // TODO: photo + crop are an open decision in CLAUDE.md. When chosen, put it in

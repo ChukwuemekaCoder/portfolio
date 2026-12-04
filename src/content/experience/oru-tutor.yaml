@@ -3,5 +3,6 @@ role: Math & Computing Tutor/Proctor
 org: oru
 start: TODO
 end: TODO
-description: 'TODO: one-line description.'
+focus: Tutoring
+description: help students work through math and computing coursework, and proctor exams.
 order: 4

@@ -2,7 +2,7 @@
 title: Google News CLI
 summary: A command-line tool for Google News, built with Node.js and rss-parser.
 # date: TODO
-context: TODO
+context: Personal project
 tags: [Tools]
 stack: [Node.js, rss-parser]
 featured: false

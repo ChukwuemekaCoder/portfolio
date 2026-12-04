@@ -12,7 +12,7 @@ const current = normalize(Astro.url.pathname);
 const otherPages = pages.filter((p) => normalize(p.href) !== current);
 ---
 
-<header class="z-10 -mx-1 flex flex-col-reverse gap-4 bg-card px-1 pt-1 pb-4 desk:sticky desk:top-0 desk:flex-row desk:items-start desk:justify-between desk:pt-10">
+<header class="z-10 -mx-1 flex flex-col-reverse gap-4 bg-card px-1 pt-1 pb-4 desk:sticky desk:top-0 desk:flex-row desk:items-start desk:justify-between desk:pt-10 desk:after:pointer-events-none desk:after:absolute desk:after:inset-x-0 desk:after:top-full desk:after:h-6 desk:after:bg-linear-to-b desk:after:from-card desk:after:to-transparent">
   <div>
     <h1 class="text-4xl font-bold tracking-tight desk:text-5xl">{title}</h1>
     <div

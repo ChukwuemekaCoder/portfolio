@@ -2,7 +2,7 @@
 title: AI Model Changelog Feed
 summary: Aggregates RSS feeds from OpenAI, Anthropic, Google and Mistral into one feed.
 # date: TODO
-context: TODO
+context: Personal project
 tags: [Tools, Backend]
 stack: [Flask, RSS]
 featured: false

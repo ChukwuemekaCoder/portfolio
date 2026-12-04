@@ -2,7 +2,7 @@
 title: Stock Sentiment Analyzer
 summary: Analyzes stock sentiment with Gemini, using structured output and Google Search grounding.
 # date: TODO
-context: TODO
+context: Personal project
 tags: [AI/ML, Backend]
 stack: [Gemini API, Vercel serverless]
 featured: true

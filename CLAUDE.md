@@ -106,6 +106,12 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
   4. **Shipping full-stack products:** FastAPI + React apps with real test suites, deployed and maintained.
 - News items are one Markdown file each in `src/content/news/`. The sentence is the file body, not a `text` field, so it renders as Markdown and can contain `{org:id}` chips. `dateLabel` overrides the date pill when the exact month isn't known (e.g. `Fall 2026`, `TODO`).
 
+- Location line: "Tulsa, OK". Second Misc line: "I love Black Clover! 🍀". Show the 4.0 GPA on the ORU degree entry.
+- Experience wording: FlyRank focus "Backend AI Engineering" (description still TODO). Tutor: "**Tutoring:** help students work through math and computing coursework, and proctor exams." Akitha role "IT Literacy Program Lead", description "Lead an IT literacy program that has reached 70+ orphans."
+- Locke research news item sorts as September 2026 (pill still says "Fall 2026").
+- Project context lines: Koala "Personal project · built for ORU students"; Stock Sentiment Analyzer, AI Model Changelog Feed and Google News CLI "Personal project". Food Bank context still TODO.
+- NSBE org link: `https://nsbe.org`.
+
 ## Conventions / guardrails
 
 - Content goes in collections or `src/data`, never hard-coded inside components. Adding a news item or project should only mean adding a file.
@@ -116,6 +122,7 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
 - SEO: per-page `<title>` and description, Open Graph image, sitemap, `robots.txt`.
 - Org logos: use official logos only for organizations I'm actually part of, sized small. Project thumbnails are my own screenshots or simple diagrams.
 - Ask before adding a dependency. Don't invent content. If something is missing, leave a visible `TODO` instead.
+- Approved dependencies (no need to ask): @astrojs/sitemap, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
 
 ## Build order
 
@@ -132,15 +139,15 @@ Work through the remaining milestones without stopping between them. For each mi
 1. Build it. `npm run build` must pass (a Stop hook in `.claude/settings.json` blocks ending a turn on a broken build).
 2. Run the `brief-reviewer` and `visual-qa` subagents (`.claude/agents/`) on it. Tell them the milestone number, and pass along any facts I confirmed in conversation that aren't written in this file yet.
 3. Fix every GAP and PROBLEM they report. For each UNVERIFIED item, either point to its source or replace it with a visible `TODO`. Rerun whichever agent reported something until it comes back clean.
-4. Mark the milestone ✅ above and commit (`Milestone N: <summary>`), so each milestone can be reviewed or rolled back on its own.
+4. Mark the milestone ✅ above. Don't commit: I handle all commits myself.
 5. Continue with the next milestone.
 
-Stop only for an item in "Open decisions", or for something only I can provide: logos, photo, wording, dates, domain, the Vercel account, or approval for a new dependency (see guardrails). Before stopping, commit the work that's done, then list exactly what you need from me.
+Stop only for an item in "Open decisions", or for something only I can provide: logos, photo, wording, dates, domain, the Vercel account, or approval for a new dependency (see guardrails). Before stopping, list exactly what you need from me.
 
 ## Open decisions (ask me, don't guess)
 
 - **Signature interaction:** my previous portfolio had a cursor-reactive scatter effect on "MEKA". Should it come back on the sidebar name (now "EMEKA"), or should the site stay calm like pbb.sh?
 - **Tagline:** pbb uses "“ I speak TeX ”". I need my own one-liner.
 - **Photo:** which photo, and the crop. The frame is 4:5.
-- **Location:** what the location line says.
+- ~~**Location:**~~ decided: "Tulsa, OK".
 - **Domain:** I wanted `emeka.dev`, but someone else has owned it since 2019. Pick another domain. Don't set `site` until I do.

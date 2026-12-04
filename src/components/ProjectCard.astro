@@ -30,19 +30,20 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
   <div class="min-w-0 flex-1">
     <Heading class="text-lg leading-snug font-semibold">{title}</Heading>
 
-    <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-      <span class:list={[isTodo(dateLabel) && 'italic']}>{dateLabel}</span>
-      <span aria-hidden="true">|</span>
-      <span class:list={[isTodo(context) && 'italic']}>{context ?? 'TODO: context'}</span>
-      <span aria-hidden="true" class="hidden sm:inline">
-        |
-      </span>
-      <span class="flex basis-full flex-wrap gap-1 sm:basis-auto">
-        {tags.map((t) => (
-          <TagChip tag={t} />
-        ))}
-      </span>
-    </p>
+    <!-- Meta line: date | context | tags. Each item draws its own divider on its left
+         edge; the row is shifted left by one divider slot and clipped, so an item that
+         wraps to the start of a line loses its divider and none dangles at a line end. -->
+    <div class="mt-1 overflow-hidden">
+      <p class="-ml-3 flex flex-wrap items-center gap-y-1 text-sm text-muted [&>*]:relative [&>*]:pl-3 [&>*]:before:absolute [&>*]:before:top-1/2 [&>*]:before:left-1 [&>*]:before:h-3.5 [&>*]:before:w-px [&>*]:before:-translate-y-1/2 [&>*]:before:bg-current [&>*]:before:content-[''] [&>*]:mr-1">
+        <span class:list={[isTodo(dateLabel) && 'italic']}>{dateLabel}</span>
+        <span class:list={[isTodo(context) && 'italic']}>{context ?? 'TODO: context'}</span>
+        <span class="flex flex-wrap gap-1">
+          {tags.map((t) => (
+            <TagChip tag={t} />
+          ))}
+        </span>
+      </p>
+    </div>
 
     <p class="mt-2 leading-relaxed">{summary}</p>
 

@@ -8,7 +8,7 @@ export const intro: string[] = [
 
 export const misc: string[] = [
   "I'm a competitive track & field and soccer athlete at the state and national level.",
-  'TODO: one more personal line.',
+  'I love Black Clover! 🍀',
 ];
 
 export interface FocusArea {

@@ -42,7 +42,7 @@ export const orgs = {
     name: 'NSBE',
     logo: null, // TODO: official logo
     color: null, // TODO: brand color
-    href: null, // TODO: chapter or national URL
+    href: 'https://nsbe.org',
   },
   knegam: {
     name: 'K-NEGAM',

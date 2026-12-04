@@ -2,7 +2,7 @@
 title: Koala
 summary: Degree-audit and schedule optimizer for ORU students, modeled as a constraint-satisfaction problem.
 # date: TODO: when Koala shipped
-context: TODO
+context: Personal project · built for ORU students
 tags: [Algorithms, Backend, Full-stack]
 stack:
   [
