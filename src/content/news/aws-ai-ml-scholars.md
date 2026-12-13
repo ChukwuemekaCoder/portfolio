@@ -4,4 +4,4 @@ dateLabel: TODO
 emoji: 🏆
 ---
 
-AWS AI & ML Scholars Program fellow. (TODO: confirm status.)
+Selected as an AWS AI & ML Scholar (4.5% acceptance).

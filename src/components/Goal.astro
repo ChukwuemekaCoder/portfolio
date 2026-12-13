@@ -1,0 +1,61 @@
+---
+// The goal end of the pitch: heading, penalty box, arc, spot and corner flags.
+// It ends flush on the goal line; <GoalNet> hangs below it.
+import PitchHeading from './PitchHeading.astro';
+import Sprite from './Sprite.astro';
+import { goalCopy } from '../data/goal';
+---
+
+<section data-section="contact" aria-labelledby="contact" class="relative mt-6 px-5 desk:px-8">
+  <PitchHeading name="contact" id="contact" center />
+  <p class="text-center font-mono text-sm text-muted">{goalCopy.caption}</p>
+
+  <div class="area" aria-hidden="true">
+    <div class="arc"></div>
+    <div class="box"></div>
+    <div class="spot"></div>
+  </div>
+
+  <Sprite name="cornerFlag" class="absolute bottom-0 left-0 h-[52px] w-6" />
+  <Sprite name="cornerFlag" class="absolute right-0 bottom-0 h-[52px] w-6 -scale-x-100" />
+</section>
+
+<style>
+  .area,
+  .area > div {
+    border-color: color-mix(in srgb, var(--text) 40%, transparent);
+  }
+  .area {
+    position: relative;
+    width: min(720px, calc(100% - 24px));
+    height: 250px;
+    margin: 96px auto 0;
+    border-width: 3px 3px 0;
+  }
+  .arc,
+  .box,
+  .spot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .arc {
+    top: -60px;
+    width: 180px;
+    height: 57px;
+    border-width: 3px 3px 0;
+    border-radius: 90px 90px 0 0;
+  }
+  .box {
+    bottom: 0;
+    width: 46%;
+    height: 100px;
+    border-width: 3px 3px 0;
+  }
+  .spot {
+    top: 84px;
+    width: 8px;
+    height: 8px;
+    background: var(--text);
+  }
+</style>

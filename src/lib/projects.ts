@@ -16,6 +16,6 @@ export async function getProjects(filter?: (p: Project) => boolean): Promise<Pro
 // show the previous month.
 const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-/** Date shown on a card: `dateLabel`, else "Nov 2026", else a visible TODO. */
-export const projectDateLabel = (p: Project): string =>
-  p.data.dateLabel ?? (p.data.date ? fmt.format(p.data.date) : 'TODO: date');
+/** Date shown on a card: `dateLabel`, else "Nov 2026", else nothing. */
+export const projectDateLabel = (p: Project): string | undefined =>
+  p.data.dateLabel ?? (p.data.date ? fmt.format(p.data.date) : undefined);

@@ -14,7 +14,7 @@ import { terminal as T } from '../data/terminal';
 
   <div
     data-screen
-    class="h-[300px] overflow-y-auto px-4 py-3.5"
+    class="h-[300px] overflow-y-auto px-4 py-3.5 max-[359px]:px-3"
     tabindex="0"
     role="region"
     aria-label="Terminal"
@@ -90,17 +90,35 @@ import { terminal as T } from '../data/terminal';
   .t-prompt {
     color: var(--term-prompt);
   }
+  /* Two columns while there's room. In a narrow terminal the value drops under
+     its key, so an email address or a path never breaks mid-word. */
   .t-help,
   .t-pair {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     column-gap: 0.75rem;
     padding-left: 1rem;
   }
-  .t-help {
-    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  .t-help > :first-child {
+    flex: 0 0 9.5rem;
+    text-align: left;
   }
-  .t-pair {
-    grid-template-columns: 6rem minmax(0, 1fr);
+  .t-help > :last-child {
+    flex: 1 1 6rem;
+    min-width: 0;
+  }
+  .t-pair > :first-child {
+    flex: 0 0 6rem;
+  }
+  .t-pair > :last-child {
+    flex: 1 1 15rem;
+    min-width: 0;
+  }
+  /* The smallest phones need the indent's width for the email address. */
+  @media (max-width: 359px) {
+    .t-pair {
+      padding-left: 0;
+    }
   }
   .t-ls {
     display: flex;

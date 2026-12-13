@@ -1,8 +1,8 @@
 kind: work
-role: Backend AI Engineer Intern
+role: Software Engineer Intern
 org: flyrank
-start: '2026'
-end: TODO
+start: Jul 2026
+end: Present
 focus: Backend AI Engineering
-description: 'TODO: one-line description of the work.'
+description: Designing and building scalable server-side AI systems, with retrieval and evaluation infrastructure.
 order: 1

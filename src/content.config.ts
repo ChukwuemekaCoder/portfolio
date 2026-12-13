@@ -34,7 +34,7 @@ const projects = defineCollection({
       title: z.string(),
       /** One line, shown on every card. */
       summary: z.string(),
-      /** Omit until known: the card then shows a visible TODO instead of a date. */
+      /** Omit until known: the card then shows no date. */
       date: z.coerce.date().optional(),
       /** Overrides the formatted date, e.g. "2026" or "Fall 2026". */
       dateLabel: z.string().optional(),
@@ -46,7 +46,7 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       /** Lower comes first; breaks ties when dates are equal or missing. */
       order: z.number().default(100),
-      /** Own screenshot or simple diagram (src/assets/projects/). Omit → visible TODO placeholder. */
+      /** Own screenshot or simple diagram (src/assets/projects/). Omit → no thumbnail. */
       thumbnail: image().optional(),
       thumbnailAlt: z.string().optional(),
       links: z

@@ -1,9 +1,9 @@
 kind: work
-role: AI Engineer Extern
+role: Software Engineer Extern
 org: pfizer
 via: extern
-start: '2026'
-end: TODO
+start: May 2026
+end: Jul 2026
 focus: Pharmaceutical document intelligence
-description: RAG + OCR pipelines.
+description: Built OCR pipelines (Tesseract, PaddleOCR) for pharmaceutical vendor files and a RAG retrieval system with LlamaIndex, then analyzed performance to optimize them.
 order: 2

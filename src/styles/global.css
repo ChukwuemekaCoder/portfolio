@@ -40,6 +40,13 @@
   --net-pulse: #977730; /* amber at 60% over the pitch */
   --net-opacity: 0.35;
 
+  /* Link balls in the goal */
+  --ball-github: #24292f;
+  --ball-linkedin: #0a66c2;
+  --ball-resume: #2bb673; /* the CV link's icon key is `cv` */
+  --ball-cv: var(--ball-resume);
+  --ball-email: var(--accent-amber);
+
   /* Sprites */
   --px-hair-a: #1b120c;
   --px-hair-b: #3a2414;
@@ -47,6 +54,7 @@
   --px-skin-a: #8a5a3a;
   --px-skin-b: #c98d5e;
   --px-amber: var(--accent-amber);
+  --px-keeper: #54e399;
   --px-chalk: var(--text);
   --px-shorts-b: #1b2a22;
   --px-boot: #111111;
@@ -154,6 +162,28 @@
     color: var(--text);
     text-decoration: none;
   }
+}
+
+/* Dims the background network behind the formation, so the diagram's own edges
+   and slots read clearly. `darken` clamps anything brighter than the stripe
+   color (the network's lines and nodes) and leaves the mowing stripes alone. */
+.faded {
+  position: relative;
+}
+.faded::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    var(--stripe) 6rem,
+    var(--stripe) calc(100% - 6rem),
+    transparent
+  );
+  mix-blend-mode: darken;
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 /* The status bar's pause button stops the looping motion. */

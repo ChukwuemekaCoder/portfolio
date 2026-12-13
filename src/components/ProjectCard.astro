@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import TagChip from './TagChip.astro';
 import { projectDateLabel, type Project } from '../lib/projects';
+import { known } from '../lib/known';
 
 interface Props {
   project: Project;
@@ -13,8 +14,9 @@ interface Props {
   headingLevel?: 'h3' | 'h2';
 }
 const { project, full = false, headingLevel: Heading = 'h3' } = Astro.props;
-const { title, summary, context, tags, stack, thumbnail, thumbnailAlt, links } = project.data;
-const dateLabel = projectDateLabel(project);
+const { title, summary, tags, stack, thumbnail, thumbnailAlt, links } = project.data;
+const dateLabel = known(projectDateLabel(project));
+const context = known(project.data.context);
 const { Content } = full ? await render(project) : { Content: null };
 
 const linkList = [
@@ -22,8 +24,6 @@ const linkList = [
   { label: 'GitHub', href: links.github },
   { label: 'Write-up', href: links.writeup },
 ].filter((l): l is { label: string; href: string } => Boolean(l.href));
-
-const isTodo = (s?: string) => !s || s.includes('TODO');
 ---
 
 <!-- Below 640px the thumbnail sits beside the title and meta only, so the rest of
@@ -37,8 +37,8 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
          wraps to the start of a line loses its divider and none dangles at a line end. -->
     <div class="mt-1 overflow-hidden">
       <p class="-ml-3 flex flex-wrap items-center gap-y-1 text-sm text-muted [&>*]:relative [&>*]:pl-3 [&>*]:before:absolute [&>*]:before:top-1/2 [&>*]:before:left-1 [&>*]:before:h-3.5 [&>*]:before:w-px [&>*]:before:-translate-y-1/2 [&>*]:before:bg-current [&>*]:before:content-[''] [&>*]:mr-1">
-        <span class:list={[isTodo(dateLabel) && 'italic']}>{dateLabel}</span>
-        <span class:list={[isTodo(context) && 'italic']}>{context ?? 'TODO: context'}</span>
+        {dateLabel && <span>{dateLabel}</span>}
+        {context && <span>{context}</span>}
         <span class="flex flex-wrap gap-1">
           {tags.map((t) => (
             <TagChip tag={t} />
@@ -62,33 +62,23 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
       </div>
     )}
 
-    <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium">
-      {linkList.length ? (
-        linkList.map((l) => (
+    {linkList.length > 0 && (
+      <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm font-medium">
+        {linkList.map((l) => (
           <a href={l.href} target="_blank" rel="noopener noreferrer">
             {l.label} <span aria-hidden="true">↗</span>
           </a>
-        ))
-      ) : (
-        <span class="text-muted italic">Links: TODO</span>
-      )}
-    </p>
+        ))}
+      </p>
+    )}
   </div>
 
-  {thumbnail ? (
+  {thumbnail && (
     <Image
       src={thumbnail}
       alt={thumbnailAlt ?? `Screenshot of ${title}`}
       width={288}
       class="col-start-2 row-start-1 aspect-[4/3] w-24 self-start border border-line object-cover sm:row-span-2 sm:w-28 desk:w-36"
     />
-  ) : (
-    <div
-      role="img"
-      aria-label={`Thumbnail placeholder for ${title} (TODO)`}
-      class="col-start-2 row-start-1 grid aspect-[4/3] w-24 place-items-center self-start border border-dashed border-line bg-pill p-1 text-center text-xs text-muted sm:row-span-2 sm:w-28 desk:w-36"
-    >
-      TODO: thumbnail
-    </div>
   )}
 </article>

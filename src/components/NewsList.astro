@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import RichText from './RichText.astro';
+import { known } from '../lib/known';
 
 // Newest first. Items still waiting on a real date (dateLabel contains "TODO")
 // sink to the bottom, so placeholder sort dates never interleave with real ones.
@@ -30,25 +31,28 @@ const unwrap = (html: string) => html.trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1'
   <ul class="divide-y divide-line">
     {items.map(({ data, rendered }) => {
       const label = data.dateLabel ?? fmt.format(data.date);
-      const isTodo = label.includes('TODO');
       return (
-        <li class="flex items-baseline gap-3 px-4 py-3 leading-relaxed">
-          <span
-            class:list={[
-              'w-[6.25rem] shrink-0 border-2 px-1.5 py-px text-center font-mono text-xs whitespace-nowrap text-muted',
-              isTodo ? 'border-dashed border-line' : 'border-line',
-            ]}
-          >
-            {data.dateLabel ? (
-              label
-            ) : (
-              <time datetime={data.date.toISOString().slice(0, 7)}>{label}</time>
-            )}
-          </span>
+        <li
+          class:list={[
+            'flex items-baseline gap-3 px-4 py-3 leading-relaxed',
+            known(label) && 'max-[379px]:flex-wrap',
+          ]}
+        >
+          {known(label) ? (
+            <span class="w-[6.25rem] shrink-0 border-2 border-line px-1.5 py-px text-center font-mono text-xs whitespace-nowrap text-muted">
+              {data.dateLabel ? (
+                label
+              ) : (
+                <time datetime={data.date.toISOString().slice(0, 7)}>{label}</time>
+              )}
+            </span>
+          ) : (
+            <span aria-hidden="true" class="w-[6.25rem] shrink-0 max-[379px]:hidden" />
+          )}
           <span aria-hidden="true" class="shrink-0">
             {data.emoji}
           </span>
-          <span class="min-w-0">
+          <span class:list={['min-w-0', known(label) && 'max-[379px]:basis-full']}>
             <RichText text={unwrap(rendered?.html ?? '')} html />
             {data.links?.map((l) => (
               <a

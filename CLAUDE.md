@@ -12,7 +12,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 
 - **Astro** + **TypeScript** (strict), **Tailwind CSS**
 - Content lives in **Astro content collections** (Markdown/YAML + zod schemas). Use the content-collections API for whatever Astro version gets installed, and check the docs instead of guessing.
-- Ship no JS by default. Use small vanilla TS scripts for the hero typing, the terminal, the status bar (clock, section tracking and pause button), the scroll reveal (flags and ball) and tag filters, plus one tiny inline `<head>` script that applies a remembered pause before first paint. Add a React island only if something truly needs one.
+- Ship no JS by default. Use small vanilla TS scripts for the hero typing, the terminal, the status bar (clock, section tracking and pause button), the formation cards, the penalty shootout (with its retake and Copy buttons), the scroll reveal (flags and ball) and tag filters, plus one tiny inline `<head>` script that applies a remembered pause before first paint. Add a React island only if something truly needs one.
 - Deploy target: **Vercel** (static output). Domain: `emxkka.dev` (set as `site` in `astro.config.mjs`).
 - Package manager: npm. Formatting: Prettier + `prettier-plugin-astro`.
 
@@ -39,7 +39,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 
 | Route | pbb.sh equivalent | Content |
 |---|---|---|
-| `/` About | About | intro paragraph with org chips · 🧭 What I work on · 🗞️ News · 🛠️ Selected Projects · 🧩 Misc |
+| `/` About | About | intro paragraph with org chips · 🧭 What I work on · 🗞️ News · the 4-3-3 formation · the goal (contact) · 🧩 Misc |
 | `/experience` | Experience | 🎓 Education · 💼 Experience · 🤝 Leadership & Service (all timelines) |
 | `/projects` | Research | full project list + tag filters |
 | `/notes` | Posts | write-ups (start with a Koala CSP deep-dive); this page can ship later |
@@ -68,8 +68,12 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 - **Night palette only:** no light theme and no theme toggle.
 - **Layout:** one column that runs down the page like a pitch, with chalk touchlines on both sides. The sidebar's content moves into the home page hero. Other pages use the same pitch shell without the hero.
 - **Background:** the neural network spans the full page height and scrolls with it, faint enough that all text passes AA. Pulses are CSS only.
-- **Pause control:** a pixel pause/play button in the status bar stops and restarts the typing, cursor, pulses and players; the choice is kept in `localStorage`.
+- **Pause control:** a pixel pause/play button in the status bar stops and restarts the typing, cursor, pulses, players and ball hops; the choice is kept in `localStorage`.
 - **About and news:** as in the reference, `<about/>` and `<news/>` headings with linesman flags, and news in a fixed-height panel that scrolls internally (normal page flow below 900px).
+- **Formation (home):** replaces Selected Projects. The 4-3-3 drawn as a neural network (GK = input layer, ATT = output layer); data in `src/data/lineup.ts`, card details from the projects collection. Below 900px it becomes the project list. `/projects` keeps the full list with tag filters.
+- **Goal (end of home):** penalty box, arc, spot, corner flags and the net. A penalty shootout puts one ball per link into a corner (GitHub charcoal, LinkedIn blue, Resume green, Email amber) while the keeper dives the wrong way. Balls are real links at every moment; with reduced motion or pause they start in the net. A retake button replays it. The email is also shown as text with a Copy button. Resume buttons, the terminal's `resume` and the Resume ball open `/resume.pdf`.
+- The background network is dimmed behind the formation section.
+- **Nav:** about, news, experience, formation, contact.
 - **Rules:** original pixel sprites drawn as crisp SVG, built at build time; all motion stops under `prefers-reduced-motion`; Lighthouse stays ≥ 95.
 - Tag chips: a soft tint per tag (Backend, AI/ML, Full-stack, Algorithms, Data, Tools, Research).
 
@@ -99,7 +103,7 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 
 **Misc:** competitive track & field and soccer athlete (state and national level). TODO: one more personal line.
 
-**Links:** GitHub `https://github.com/ChukwuemekaCoder` · LinkedIn `https://www.linkedin.com/in/emeka-obinna12/` · email TODO · `public/resume.pdf` TODO
+**Links:** GitHub `https://github.com/ChukwuemekaCoder` · LinkedIn `https://www.linkedin.com/in/emeka-obinna12/` · email `emekaobinna1207@gmail.com` (shown publicly on the site) · `public/resume.pdf` TODO
 
 ## Confirmed content (from Emeka, beyond the starter content above)
 
@@ -114,6 +118,7 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 - News items are one Markdown file each in `src/content/news/`. The sentence is the file body, not a `text` field, so it renders as Markdown and can contain `{org:id}` chips. `dateLabel` overrides the date pill when the exact month isn't known (e.g. `Fall 2026`, `TODO`).
 
 - NSBE chapter founding: "Fall 2026" (news pill and Experience start date).
+- From the reference design: the formation's positions, numbers and stats, and the "This site" project summary. The "This site" Lighthouse stat says "95+", the bar this brief sets.
 - No photo and no tagline (decided).
 - Confirmed by Emeka: the terminal's `stack` list and "seeking summer 2027 internships".
 - Hero lines (from the reference design): status "seeking summer 2027 internships", position "backend · AI", based "Tulsa, OK".
@@ -123,6 +128,17 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 - Locke research news item sorts as September 2026 (pill still says "Fall 2026").
 - Project context lines: Koala "Personal project · built for ORU students"; Stock Sentiment Analyzer, AI Model Changelog Feed and Google News CLI "Personal project". Food Bank context still TODO.
 - NSBE org link: `https://nsbe.org`.
+- Confirmed by Emeka: the Tools tag on "This site", the "95+" Lighthouse stat, and "Deployed" for both Google News CLI and the Changelog Feed.
+
+## Resume (source of truth)
+
+`public/resume.pdf` is the source of truth. Where it disagrees with "Starter content" or "Confirmed content" above, the resume and these decisions from Emeka win:
+
+- NSBE chapter and presidency start Jul 2026 (not "Fall 2026").
+- Research with Prof. Locke is linguistics research on how students learn calculus: don't call it ML. Hero line: "Backend AI engineering, plus research on how students learn." The focus item is "Research on learning".
+- Koala lists Supabase next to PostgreSQL, and says "built for ORU's 5,000+ students". Live links for Koala and Stock Sentiment Analyzer are the resume's "Website" URLs.
+- Keep "via Extern". Misc gives the state gold medal counts, not "national level". No Express in the stack.
+- Unknown (stays `TODO` in source, hidden on the page): K-NEGAM role, Thunder Fellows and AWS dates, ORU start date, other project dates and links, thumbnails, the Food Bank and "This site" context lines.
 
 ## Conventions / guardrails
 
@@ -132,7 +148,7 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 - Performance: Lighthouse ≥ 95 on every category, optimized images via `astro:assets`, no layout shift.
 - SEO: per-page `<title>` and description, Open Graph image, sitemap, `robots.txt`.
 - Org logos: use official logos only for organizations I'm actually part of, sized small. Project thumbnails are my own screenshots or simple diagrams.
-- Ask before adding a dependency. Don't invent content. If something is missing, leave a visible `TODO` instead.
+- Ask before adding a dependency. Don't invent content. If something is missing, leave a `TODO` in `src/data` or `src/content`; the page hides it (`src/lib/known.ts`), so no "TODO" text reaches the live site.
 - Approved dependencies (no need to ask): @astrojs/sitemap, @fontsource/pixelify-sans, @fontsource/space-mono, @fontsource-variable/inter, @fontsource/jersey-10, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
 
 ## Build order
@@ -146,13 +162,13 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 7. Deploy to Vercel. `/notes` comes after.
 8. ✅ Matchday theme, part 1: theme (striped pitch, touchlines, network background), top nav, hero with typing name, terminal, status bar.
 9. ✅ Halfway line with the players, plus the about and news sections with linesman flags and the rolling ball.
-10. The formation as a neural network, plus the goal with the link balls and corner flags.
+10. ✅ The formation as a neural network, plus the goal with the link balls and corner flags.
 
 Work through the remaining milestones without stopping between them. For each milestone:
 
 1. Build it. `npm run build` must pass (a Stop hook in `.claude/settings.json` blocks ending a turn on a broken build).
 2. Run the `brief-reviewer` and `visual-qa` subagents (`.claude/agents/`) on it. Tell them the milestone number, and pass along any facts I confirmed in conversation that aren't written in this file yet.
-3. Fix every GAP and PROBLEM they report. For each UNVERIFIED item, either point to its source or replace it with a visible `TODO`. Rerun whichever agent reported something until it comes back clean.
+3. Fix every GAP and PROBLEM they report. For each UNVERIFIED item, either point to its source or replace it with a `TODO` in the source file. Rerun whichever agent reported something until it comes back clean.
 4. Mark the milestone ✅ above. Don't commit: I handle all commits myself.
 5. Continue with the next milestone.
 

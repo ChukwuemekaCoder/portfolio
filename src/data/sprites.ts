@@ -42,6 +42,58 @@ const playerKick = [
   '...bbb........',
 ];
 
+// The penalty taker, seen from the front: he faces the goal below the spot.
+const kickerTop = [
+  '.....hhhh.....',
+  '....hhhhhh....',
+  '....hssssh....',
+  '....sesses....',
+  '....ssssss....',
+  '.....ssss.....',
+  '......ss......',
+  '....jjjjjj....',
+  '...jjjjjjjj...',
+  '..sjjjjjjjjs..',
+  '..sjjjjjjjjs..',
+  '..s.jjjjjj.s..',
+  '....jjjjjj....',
+  '....wwwwww....',
+  '....ww..ww....',
+];
+const kickerStand = [
+  ...kickerTop,
+  '....ss..ss....',
+  '....kk..kk....',
+  '....kk..kk....',
+  '...bbb..bbb...',
+];
+const kickerKick = [
+  ...kickerTop,
+  '....ss...ss...',
+  '....kk....ss..',
+  '....kk.....kk.',
+  '...bbb.....bbb',
+];
+
+// The keeper, seen from behind with his arms out.
+const keeper = [
+  '.ww..........ww.',
+  '.ww...hhhh...ww.',
+  '..jj.hhhhhh.jj..',
+  '..jj.hhhhhh.jj..',
+  '...jj.hhhh.jj...',
+  '....jj.ss.jj....',
+  '.....jjjjjj.....',
+  '.....jjjjjj.....',
+  '.....jjjjjj.....',
+  '.....jjjjjj.....',
+  '.....kkkkkk.....',
+  '.....kk..kk.....',
+  '.....ss..ss.....',
+  '.....kk..kk.....',
+  '....bbb..bbb....',
+];
+
 const homeKit = {
   h: 'hair-a',
   s: 'skin-a',
@@ -61,7 +113,12 @@ const awayKit = {
   b: 'boot',
 };
 
+const keeperKit = { h: 'hair-b', s: 'skin-b', j: 'keeper', w: 'chalk', k: 'shorts-b', b: 'boot' };
+
 export const sprites = {
+  kickerStand: { rows: kickerStand, colors: homeKit },
+  kickerKick: { rows: kickerKick, colors: homeKit },
+  keeper: { rows: keeper, colors: keeperKit },
   playerAIdle: { rows: playerIdle, colors: homeKit },
   playerAKick: { rows: playerKick, colors: homeKit },
   playerBIdle: { rows: playerIdle, colors: awayKit },

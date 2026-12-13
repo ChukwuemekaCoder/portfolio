@@ -15,7 +15,7 @@ const current = normalize(Astro.url.pathname);
       <span class="sr-only">{`${profile.secondaryName}, home`}</span>
     </a>
     <nav aria-label="Site" class="order-last w-full desk:order-none desk:w-auto">
-      <ul class="flex flex-wrap gap-x-5 font-mono text-sm">
+      <ul class="flex flex-wrap gap-x-3 font-mono text-[13px] desk:gap-x-5 desk:text-sm">
         {navLinks.map((l) => (
           <li>
             <a

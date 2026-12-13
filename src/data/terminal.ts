@@ -1,7 +1,7 @@
 // Everything the home-page terminal says. Command behavior lives in
 // src/scripts/terminal.ts.
-import { lineup } from './lineup';
-import { profile } from './site';
+import { formationCopy, lineup } from './lineup';
+import { email, profile } from './site';
 
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const link = (icon: string) => profile.links.find((l) => l.icon === icon)?.href ?? null;
@@ -15,7 +15,7 @@ export const terminal = {
   intro: ["type 'help' to see commands", 'tab completes · ↑/↓ for history'],
   sessionPrefix: 'emeka@pitch · session started',
   noScript: 'The terminal needs JavaScript.',
-  quick: ['help', 'ls', 'cd news', 'whois'],
+  quick: ['help', 'ls', 'cd formation', 'whois'],
   /** [shown, run, description] */
   help: [
     ['ls', 'ls', 'list sections'],
@@ -32,6 +32,7 @@ export const terminal = {
   ls: {
     'about.md': 'cat about.md',
     'news/': 'cd news',
+    'formation/': 'cd formation',
     'experience/': 'cd experience',
     'projects/': 'cd projects',
     'stack.toml': 'stack',
@@ -42,28 +43,36 @@ export const terminal = {
   cd: {
     about: '#about',
     news: '#news',
+    formation: '#formation',
     contact: '#contact',
     experience: '/experience',
     projects: '/projects',
   } as Record<string, string>,
   about:
-    'CS major at Oral Roberts University, minors in Math and Economics. I build backend AI systems and do ML research. Seeking summer 2027 internships.',
+    'CS major at Oral Roberts University, minors in Math and Economics. I build backend AI systems and research how students learn. Seeking summer 2027 internships.',
   whois: [
     ['name', `${profile.firstName} "${profile.secondaryName}" ${profile.lastName}`],
     ...(github ? [['github', bare(github)]] : []),
     ...(linkedin ? [['linkedin', bare(linkedin)]] : []),
+    ['email', email],
     ['based', profile.location],
   ] as [string, string][],
   stack: [
-    ['languages', 'Python · TypeScript · JavaScript'],
-    ['backend', 'FastAPI · Express · Node.js · PostgreSQL · Redis'],
+    ['languages', 'Python · C++ · Java · TypeScript · JavaScript · SQL · Bash'],
+    ['backend', 'FastAPI · Node.js · PostgreSQL · Redis'],
+    ['ai', 'LlamaIndex · PyTorch · Tesseract · PaddleOCR · PyMuPDF · Pandas · NumPy'],
     ['frontend', 'React · Vite · Astro · Tailwind'],
     ['infra', 'Docker · AWS · Vercel · GitHub Actions'],
-  ] as [string, string][],
-  lineup: lineup.map(
-    ({ line, players }) =>
-      `${line.padEnd(5)}${players.map((p) => `#${p.no} ${p.name}`).join(' · ')}`,
-  ),
+  ].map(
+    // A non-breaking space keeps each separator with the item before it.
+    ([key, value]) => [key, value.replaceAll(' · ', '\u00a0· ')],
+  ) as [string, string][],
+  lineup: lineup.map(({ line, slots }) => {
+    const names = slots.map(({ player }) =>
+      player ? `#${player.no} ${player.name.toLowerCase()}` : formationCopy.openSlot,
+    );
+    return `${line.padEnd(5)}${names.join(' · ')}`;
+  }),
   resumeHref: link('cv'),
   msg: {
     available: 'available commands:',
@@ -84,6 +93,7 @@ export const terminal = {
     'ls',
     'cd about',
     'cd news',
+    'cd formation',
     'cd contact',
     'cd experience',
     'cd projects',

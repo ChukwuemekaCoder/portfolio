@@ -90,12 +90,17 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
     <TopNav />
     <Shell>
       <slot name="hero" />
-      <div class="max-w-[900px] px-5 pb-12 desk:px-8">
-        {!hasHero && <PageHeader title={title} />}
-        <div class="pt-8">
-          <slot />
+      {hasHero ? (
+        <slot />
+      ) : (
+        <div class="max-w-[900px] px-5 pb-12 desk:px-8">
+          <PageHeader title={title} />
+          <div class="pt-8">
+            <slot />
+          </div>
         </div>
-      </div>
+      )}
+      <slot name="behind" slot="behind" />
     </Shell>
     <footer class="py-6 text-center text-sm text-muted">Last updated on {lastUpdated}</footer>
     <StatusBar section={section} />

@@ -1,0 +1,213 @@
+---
+// The penalty shootout. This block starts at the goal line: the net hangs below
+// it, and the taker and the balls sit above it around the penalty spot. Each
+// ball is a real link from the first frame; the animation only moves it.
+// Without JS, with reduced motion or when paused, every ball is in the net.
+import Sprite from './Sprite.astro';
+import { goalCopy } from '../data/goal';
+import { email, profile } from '../data/site';
+
+// One entry per link, in kicking order. Spot: px either side of the taker.
+// Net: cqw from the middle and px below the goal line, one corner each
+// (top-left, top-right, bottom-left, bottom-right). The keeper dives elsewhere.
+const places = [
+  { icon: 'github', spot: -78, x: -34, y: 46, dive: 'right' },
+  { icon: 'linkedin', spot: -40, x: 34, y: 46, dive: 'left' },
+  { icon: 'cv', spot: 40, x: -34, y: 156, dive: 'right' },
+  { icon: 'email', spot: 78, x: 34, y: 156, dive: 'left' },
+];
+const shots = places.flatMap((place) => {
+  const link = profile.links.find((l) => l.icon === place.icon && l.href);
+  return link ? [{ ...link, ...place }] : [];
+});
+---
+
+<div data-shootout class="px-4 pb-2">
+  <nav aria-labelledby="contact" class="stage">
+    <div class="net" aria-hidden="true"></div>
+
+    <span class="kicker" aria-hidden="true">
+      <Sprite name="kickerStand" class="stand" />
+      <Sprite name="kickerKick" class="kick" />
+    </span>
+    <span class="keeper" aria-hidden="true">
+      <Sprite name="keeper" />
+    </span>
+
+    <ul>
+      {shots.map(({ icon, name, href, spot, x, y, dive }) => (
+        <li>
+          <a
+            href={href}
+            class="shot"
+            data-shot
+            data-dive={dive}
+            style={`--spot: ${spot}px; --x: ${x}cqw; --y: ${y}px; --px-ball-patch: var(--ball-${icon})`}
+            title={name}
+            {...(href!.startsWith('mailto:')
+              ? {}
+              : { target: '_blank', rel: 'noopener noreferrer' })}
+          >
+            <Sprite name="ball" class="ball" />
+            <span class="label">{name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-sm">
+    <span class="break-all select-all">{email}</span>
+    <button
+      type="button"
+      data-copy={email}
+      hidden
+      class="btn-pixel btn-line cursor-pointer px-3 py-0.5"
+    >
+      {goalCopy.copy}
+    </button>
+    <button type="button" data-retake hidden class="btn-pixel btn-line cursor-pointer px-3 py-0.5">
+      {goalCopy.retake}
+    </button>
+    <span
+      role="status"
+      data-copy-status
+      data-copied={goalCopy.copied}
+      data-failed={goalCopy.copyFailed}
+      class="w-full text-center text-mint"
+    ></span>
+  </div>
+</div>
+
+<style is:global>
+  .stage {
+    position: relative;
+    container-type: inline-size;
+    width: min(560px, 100%);
+    height: 220px;
+    margin-inline: auto;
+  }
+  .net {
+    position: absolute;
+    inset: 0;
+    border: 10px solid var(--text);
+    border-top: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--text) 22%, transparent) 0 2px,
+        transparent 2px 14px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--text) 22%, transparent) 0 2px,
+        transparent 2px 14px
+      ),
+      var(--night);
+  }
+
+  /* The spot is 165px above the goal line; the taker's feet are on it. */
+  .kicker {
+    position: absolute;
+    top: -222px;
+    left: calc(50% - 21px);
+    width: 42px;
+    height: 57px;
+    transform: translate(var(--run-x, 0px), var(--run-y, 0px));
+    transition: transform 0.28s steps(4);
+  }
+  .kicker svg,
+  .keeper svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .kicker .kick,
+  .kicker.kicking .stand {
+    display: none;
+  }
+  .kicker.kicking .kick {
+    display: block;
+  }
+  .keeper {
+    position: absolute;
+    top: 30px;
+    left: calc(50% - 24px);
+    width: 48px;
+    height: 45px;
+    transition: transform 0.35s steps(5);
+  }
+  .keeper.dive-left {
+    transform: translate(-22cqw, 24px) rotate(-70deg);
+  }
+  .keeper.dive-right {
+    transform: translate(22cqw, 24px) rotate(70deg);
+  }
+
+  /* In the net is the resting state. */
+  .shot {
+    position: absolute;
+    top: -17px;
+    left: calc(50% - 17px);
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: var(--text);
+    transform: translate(var(--x), var(--y));
+  }
+  .shot .ball {
+    width: 28px;
+    height: 28px;
+  }
+  .shot .label {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    padding: 0 4px;
+    background: var(--night);
+    font: 13px var(--font-mono);
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .shot:hover,
+  .shot:focus-visible {
+    z-index: 1;
+    color: var(--link-hover);
+    text-decoration: none;
+  }
+  .shot:hover .ball,
+  .shot:focus-visible .ball {
+    animation: hop 0.5s steps(3) infinite;
+  }
+  @keyframes hop {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* With JS and motion allowed, a ball waits on the spot until it is kicked. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-js]:not([data-paused]) .shot:not(.scored) {
+      transform: translate(var(--spot), -172px);
+    }
+    :root[data-js]:not([data-paused]) .shot:not(.scored):not(:hover, :focus-visible) .label {
+      opacity: 0;
+    }
+    .shot.scored {
+      transition: transform 0.45s cubic-bezier(0.25, 0.7, 0.4, 1);
+    }
+  }
+  :root[data-paused] .shot,
+  :root[data-paused] .kicker,
+  :root[data-paused] .keeper {
+    transition: none;
+  }
+  :root[data-paused] .shot .ball {
+    animation: none;
+  }
+</style>
+
+<script>
+  import '../scripts/shootout';
+</script>

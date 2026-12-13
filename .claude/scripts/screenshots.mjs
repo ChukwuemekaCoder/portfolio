@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Screenshots of every built page at 1440px and 390px: full page, first
 // viewport, and a scrolled viewport for checking the sticky nav and status bar.
-// Motion is paused (the site's own setting), so shots are deterministic.
+// Chrome runs with prefers-reduced-motion, so shots are deterministic and no
+// animation burns CPU. A watchdog closes the browser if a run stalls.
 // No dependencies: drives the installed Google Chrome over the DevTools
 // protocol using Node's built-in WebSocket.
 //
@@ -138,6 +139,13 @@ function cdp(wsUrl) {
 if (!existsSync('dist')) throw new Error('No dist/ folder: run `npm run build` first.');
 const server = await serveDist();
 let chrome;
+// Hard timeout for the whole run. It also covers being killed from outside.
+const stop = (code) => {
+  chrome?.proc.kill('SIGKILL');
+  process.exit(code);
+};
+setTimeout(() => stop(124), 90_000).unref();
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGALRM']) process.on(signal, () => stop(130));
 const report = { outDir, shots: [] };
 try {
   chrome = await launchChrome();
@@ -155,8 +163,8 @@ try {
         deviceScaleFactor: 1,
         mobile: v.width < 900,
       });
-      await s('Page.addScriptToEvaluateOnNewDocument', {
-        source: "localStorage.setItem('motion', 'paused')",
+      await s('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
       });
       const loaded = once('Page.loadEventFired', sessionId);
       await s('Page.navigate', { url: BASE + route });

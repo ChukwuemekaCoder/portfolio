@@ -1,6 +1,5 @@
 ---
-date: 2026-09-02 # sorts just above the Locke item; the pill says Fall 2026
-dateLabel: Fall 2026
+date: 2026-07-02 # sorts just above the FlyRank item
 emoji: 🏛️
 ---
 

@@ -1,16 +1,16 @@
 ---
 title: Stock Sentiment Analyzer
-summary: Analyzes stock sentiment with Gemini, using structured output and Google Search grounding.
+summary: Real-time sentiment for US stocks with Bull and Bear case breakdowns, using Gemini with structured output and Google Search grounding.
 # date: TODO
 context: Personal project
 tags: [AI/ML, Backend]
-stack: [Gemini API, Vercel serverless]
+stack: [TypeScript, Vite, Node.js, Gemini API, Vercel serverless]
 featured: true
 order: 3
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:
   github: https://github.com/ChukwuemekaCoder/Stock-Sentiment-Analyzer
-  # live: TODO
+  live: https://stock-sentiment-analyzer-dun.vercel.app/
 ---
 
 Uses the Gemini API with structured output and Google Search grounding, running on Vercel serverless functions.

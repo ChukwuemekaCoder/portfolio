@@ -88,7 +88,7 @@ if (root) {
     } else if (command === 'resume') {
       if (T.resumeHref) {
         say(T.msg.openingResume, 't-ok');
-        window.location.assign(T.resumeHref);
+        window.open(T.resumeHref, '_blank', 'noopener');
       } else say(T.msg.noResume, 't-note');
     } else if (command === 'var') {
       say(T.msg.var, 't-ok');

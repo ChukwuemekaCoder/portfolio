@@ -1,7 +1,6 @@
 ---
-date: 2026-01-01 # TODO: exact month
-dateLabel: '2026'
+date: 2026-07-01
 emoji: 💼
 ---
 
-Started as a Backend AI Engineer Intern at {org:flyrank}.
+Started as a Software Engineer Intern at {org:flyrank}.

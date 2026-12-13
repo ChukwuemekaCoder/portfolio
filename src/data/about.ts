@@ -2,11 +2,11 @@
 // TODO: verify every wording before publishing (see CLAUDE.md "Starter content").
 
 export const intro: string[] = [
-  'Recent roles: Backend AI Engineer Intern at {org:flyrank}, AI Engineer Extern at {org:pfizer} via {org:extern} (RAG + OCR pipelines for pharmaceutical document intelligence), and undergraduate ML researcher with Prof. Leighanne Locke (mapping student learning patterns).',
+  'Recent roles: Software Engineer Intern at {org:flyrank}, Software Engineer Extern at {org:pfizer} via {org:extern} (RAG + OCR pipelines for pharmaceutical document intelligence), and undergraduate researcher with Prof. Leighanne Locke (modeling how students learn calculus).',
 ];
 
 export const misc: string[] = [
-  "I'm a competitive track & field and soccer athlete at the state and national level.",
+  "I'm a competitive track & field and soccer athlete, with 6× state gold in the 4×100m relay (2023–2025) and 4× state gold in soccer.",
   'I love Black Clover! 🍀',
 ];
 
@@ -27,8 +27,8 @@ export const focusAreas: FocusArea[] = [
     text: 'Koala turns course scheduling into a constraint-satisfaction problem.',
   },
   {
-    label: 'ML for learning',
-    text: 'research with Prof. Leighanne Locke on mapping how students learn.',
+    label: 'Research on learning',
+    text: 'linguistics research with Prof. Leighanne Locke, modeling how students learn calculus.',
   },
   {
     label: 'Shipping full-stack products',

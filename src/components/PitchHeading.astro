@@ -6,13 +6,15 @@ import Sprite from './Sprite.astro';
 interface Props {
   name: string;
   id: string;
+  /** Centred, without the underline blocks (the goal end). */
+  center?: boolean;
 }
-const { name, id } = Astro.props;
+const { name, id, center = false } = Astro.props;
 const spoken = name.charAt(0).toUpperCase() + name.slice(1);
 ---
 
-<div class="flex items-end gap-3">
-  <h2 id={id} class="text-[40px] leading-[1.05] font-bold">
+<div class:list={['flex items-end gap-3', center && 'mb-2.5 justify-center']}>
+  <h2 id={id} class="text-[clamp(30px,10.5vw,40px)] leading-[1.05] font-bold">
     <span aria-hidden="true">&lt;{name}/&gt;</span>
     <span class="sr-only">{spoken}</span>
   </h2>
@@ -20,10 +22,12 @@ const spoken = name.charAt(0).toUpperCase() + name.slice(1);
     <Sprite name="linesmanFlag" class="block h-8 w-[18px]" />
   </span>
 </div>
-<div class="mt-2.5 mb-5 flex" aria-hidden="true">
-  <span class="h-1.5 w-6 bg-accent-amber"></span>
-  <span class="h-1.5 w-6 bg-fg"></span>
-</div>
+{!center && (
+  <div class="mt-2.5 mb-5 flex" aria-hidden="true">
+    <span class="h-1.5 w-6 bg-accent-amber" />
+    <span class="h-1.5 w-6 bg-fg" />
+  </div>
+)}
 
 <style is:global>
   .flag {

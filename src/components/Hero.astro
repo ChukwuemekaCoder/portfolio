@@ -17,7 +17,7 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
   class="grid items-center gap-10 px-5 py-10 desk:grid-cols-2 desk:px-8 desk:py-16"
 >
   <div class="min-w-0">
-    <h1 class="h-[2.05em] font-name text-[clamp(56px,7.6vw,110px)] leading-none font-normal">
+    <h1 class="h-[2.05em] font-name text-[clamp(min(56px,16vw),7.6vw,110px)] leading-none font-normal">
       <span class="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
       <span aria-hidden="true">
         <span data-typing={phrases} class="whitespace-pre-line">

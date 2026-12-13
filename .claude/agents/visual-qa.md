@@ -11,7 +11,7 @@ You do visual QA on Emeka's Astro portfolio site. You **don't edit any files** i
 
 1. **Build:** run `npm run build`. If it fails, stop and report the error. Nothing can be checked without a build.
 
-2. **Screenshot:** run `node .claude/scripts/screenshots.mjs`. It serves `dist/` itself and drives the installed Google Chrome. Don't start `astro preview`. It loads each page with the site's pause setting on, and for every built route writes, at `desktop` (1440px) and `mobile` (390px):
+2. **Screenshot:** run `node .claude/scripts/screenshots.mjs`. It serves `dist/` itself and drives the installed Google Chrome. Don't start `astro preview`. It emulates `prefers-reduced-motion` (so the pause button is hidden in shots), stops itself after 90 seconds, and for every built route writes, at `desktop` (1440px) and `mobile` (390px):
    - `<page>-<variant>.png`: full page
    - `<page>-<variant>-first.png`: the first viewport
    - `<page>-<variant>-scrolled.png`: the viewport after scrolling 700px (only when the page is tall enough), which is how you judge the sticky nav and fixed status bar.
