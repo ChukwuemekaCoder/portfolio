@@ -13,7 +13,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 - **Astro** + **TypeScript** (strict), **Tailwind CSS**
 - Content lives in **Astro content collections** (Markdown/YAML + zod schemas). Use the content-collections API for whatever Astro version gets installed, and check the docs instead of guessing.
 - Ship no JS by default. Use small vanilla `<script>` blocks for the theme toggle and tag filters. Add a React island only if something truly needs one.
-- Deploy target: **Vercel** (static output). Domain: not decided yet (see "Open decisions"). Until then, leave `site` in `astro.config.mjs` unset.
+- Deploy target: **Vercel** (static output). Domain: `emxkka.dev` (set as `site` in `astro.config.mjs`).
 - Package manager: npm. Formatting: Prettier + `prettier-plugin-astro`.
 
 ## What to borrow from pbb.sh (patterns, not code)
@@ -150,4 +150,3 @@ Stop only for an item in "Open decisions", or for something only I can provide: 
 - **Tagline:** pbb uses "“ I speak TeX ”". I need my own one-liner.
 - **Photo:** which photo, and the crop. The frame is 4:5.
 - ~~**Location:**~~ decided: "Tulsa, OK".
-- **Domain:** I wanted `emeka.dev`, but someone else has owned it since 2019. Pick another domain. Don't set `site` until I do.
