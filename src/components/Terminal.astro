@@ -1,0 +1,115 @@
+---
+// The hero terminal. Static shell here; src/scripts/terminal.ts runs commands.
+// Lines it creates use the global .t-* classes below.
+import { terminal as T } from '../data/terminal';
+---
+
+<div data-terminal class="pf min-w-0 bg-(--term) font-mono text-sm leading-[1.7]">
+  <div class="flex items-center gap-2 border-b-2 border-(--term-line) px-4 py-2.5 text-(--term-dim)">
+    <span aria-hidden="true" class="size-2.5 bg-(--term-close)"></span>
+    <span aria-hidden="true" class="size-2.5 bg-accent-amber"></span>
+    <span aria-hidden="true" class="size-2.5 bg-mint"></span>
+    <span class="ml-2">{T.title}</span>
+  </div>
+
+  <div
+    data-screen
+    class="h-[300px] overflow-y-auto px-4 py-3.5"
+    tabindex="0"
+    role="region"
+    aria-label="Terminal"
+  >
+    <div data-log role="log" aria-live="polite">
+      {T.intro.map((line) => (
+        <div class="t-text t-key">{line}</div>
+      ))}
+    </div>
+    <noscript>
+      <div class="t-text t-note">{T.noScript}</div>
+    </noscript>
+    <div class="flex items-center gap-2">
+      <label for="term-in" class="shrink-0 text-(--term-prompt)">
+        {T.prompt}
+        <span class="sr-only">command</span>
+      </label>
+      <input
+        id="term-in"
+        disabled
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        class="min-w-0 flex-1 border-0 bg-transparent p-0 text-base text-fg"
+      />
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-x-5 gap-y-2 border-t-2 border-(--term-line) px-4 py-3">
+    {T.quick.map((c) => (
+      <button type="button" data-cmd={c} disabled class="t-word py-0.5">
+        {c}
+      </button>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  .t-word {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding-inline: 0;
+    font: inherit;
+    color: var(--text);
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--term-underline);
+    text-underline-offset: 4px;
+  }
+  .t-word:hover {
+    color: var(--link-hover);
+  }
+  .t-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .t-key {
+    color: var(--term-dim);
+  }
+  .t-val {
+    color: var(--term-value);
+    overflow-wrap: anywhere;
+  }
+  .t-ok {
+    color: var(--term-ok);
+  }
+  .t-err {
+    color: var(--term-err);
+  }
+  .t-note,
+  .t-prompt {
+    color: var(--term-prompt);
+  }
+  .t-help,
+  .t-pair {
+    display: grid;
+    column-gap: 0.75rem;
+    padding-left: 1rem;
+  }
+  .t-help {
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  }
+  .t-pair {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  .t-ls {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.375rem;
+    row-gap: 0.25rem;
+  }
+</style>
+
+<script>
+  import '../scripts/terminal';
+</script>

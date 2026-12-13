@@ -2,7 +2,6 @@
 // TODO: verify every wording before publishing (see CLAUDE.md "Starter content").
 
 export const intro: string[] = [
-  "I'm a CS major at {org:oru} with minors in Math and Economics. I'm interested in backend AI engineering and ML research.",
   'Recent roles: Backend AI Engineer Intern at {org:flyrank}, AI Engineer Extern at {org:pfizer} via {org:extern} (RAG + OCR pipelines for pharmaceutical document intelligence), and undergraduate ML researcher with Prof. Leighanne Locke (mapping student learning patterns).',
 ];
 

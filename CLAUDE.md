@@ -12,7 +12,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 
 - **Astro** + **TypeScript** (strict), **Tailwind CSS**
 - Content lives in **Astro content collections** (Markdown/YAML + zod schemas). Use the content-collections API for whatever Astro version gets installed, and check the docs instead of guessing.
-- Ship no JS by default. Use small vanilla `<script>` blocks for the theme toggle and tag filters. Add a React island only if something truly needs one.
+- Ship no JS by default. Use small vanilla TS scripts for the hero typing, the terminal, the status bar (clock, section tracking and pause button), the scroll reveal (flags and ball) and tag filters, plus one tiny inline `<head>` script that applies a remembered pause before first paint. Add a React island only if something truly needs one.
 - Deploy target: **Vercel** (static output). Domain: `emxkka.dev` (set as `site` in `astro.config.mjs`).
 - Package manager: npm. Formatting: Prettier + `prettier-plugin-astro`.
 
@@ -24,7 +24,6 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
    - the name set as light first name + **bold last name**, with a small secondary line under it (pbb uses his Chinese name; I use my nickname, "Emeka")
    - a row of icon links: Resume (text "CV"), GitHub, LinkedIn, Email (plus Scholar/X later if they ever apply)
    - a location line with a pin icon
-   - a short, playful tagline in curly quotes (see "Open decisions")
 3. **Right column header:** a large bold page title with a short **two-tone gradient underline bar** under it (amber → blue for me). Top-right nav lists the *other* pages, and hovering a link shows a soft pill. The theme toggle sits in the card's top-right corner. The page title and nav stay sticky while the content scrolls.
 4. **Section headings:** emoji + heading text + thin accent-colored underline the width of the text.
 5. **Org chips (the signature detail):** inline pills for organizations. Each has a small logo, the org name in the brand color, a background tinted with that color at about 12% opacity, a faint border, and a small radius. They're used inline in prose ("I'm a Backend AI Engineer Intern at [FlyRank AI chip]").
@@ -56,15 +55,23 @@ On mobile (< 900px) the sidebar collapses into a compact header above the conten
 - `src/data/orgs.ts` — a single registry: `OrgId → { name, logo, color, href }`. `<OrgChip id="flyrank" />` reads from this. Never hard-code org colors anywhere else.
 - `Tag` is a union type defined once, with each tag's color defined in one place.
 
-## Design tokens (my palette, not pbb's)
+## Design tokens
 
-Define these once as CSS variables and use them through Tailwind. Tune for WCAG AA contrast.
+Defined once as CSS variables in `src/styles/global.css` and used through Tailwind. Tune for WCAG AA contrast.
 
-- Dark: page `#0e1015`, card `#161921`, text `#e7e9ee`, muted `#9aa1ad`, border `#262a35`
-- Light: page `#eceef2`, card `#fbfaf7` (paper), text `#1b1e24`, muted `#5f6673`, border `#e0ddd6`
-- Accent blue `#5b8cff`, accent amber `#f5b041`; the title underline bar is a gradient from amber to blue
-- Links use the accent blue in dark mode (5.6:1). In light mode they use `#3360d6` (5.3:1), because `#5b8cff` only reaches 3.0:1 on paper and fails AA. The title bar always uses the real accent colors. Hover adds an underline.
-- Tag chips: a soft tint per tag (Backend, AI/ML, Full-stack, Algorithms, Data, Tools, Research)
+### Theme: Matchday (pixel)
+
+The reference design is `design/pitch-demo.dc.html`. It is written in a design-tool format: port its CSS, sprite grids, colors and logic, not its template syntax, and never ship the file. **This theme replaces the pbb.sh look.** Where it conflicts with "What to borrow from pbb.sh" (card shell, sidebar, title bar, theme toggle, light theme, system fonts), this section wins.
+
+- **Colors:** night pitch `#0b2116` with horizontal mowing stripes `#0d2519`; chalk `#eef3e8` (text); muted `#a9bfae`; amber accent `#f5b041` (also links and focus rings); mint `#54e399`; pixel borders `#2f6b45`.
+- **Fonts:** Jersey 10 (the typing name only), Pixelify Sans (headings), Space Mono (code bits), Inter (body), self-hosted through fontsource.
+- **Night palette only:** no light theme and no theme toggle.
+- **Layout:** one column that runs down the page like a pitch, with chalk touchlines on both sides. The sidebar's content moves into the home page hero. Other pages use the same pitch shell without the hero.
+- **Background:** the neural network spans the full page height and scrolls with it, faint enough that all text passes AA. Pulses are CSS only.
+- **Pause control:** a pixel pause/play button in the status bar stops and restarts the typing, cursor, pulses and players; the choice is kept in `localStorage`.
+- **About and news:** as in the reference, `<about/>` and `<news/>` headings with linesman flags, and news in a fixed-height panel that scrolls internally (normal page flow below 900px).
+- **Rules:** original pixel sprites drawn as crisp SVG, built at build time; all motion stops under `prefers-reduced-motion`; Lighthouse stays ≥ 95.
+- Tag chips: a soft tint per tag (Backend, AI/ML, Full-stack, Algorithms, Data, Tools, Research).
 
 ## Starter content (verify every date and every wording before publishing)
 
@@ -106,6 +113,11 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
   4. **Shipping full-stack products:** FastAPI + React apps with real test suites, deployed and maintained.
 - News items are one Markdown file each in `src/content/news/`. The sentence is the file body, not a `text` field, so it renders as Markdown and can contain `{org:id}` chips. `dateLabel` overrides the date pill when the exact month isn't known (e.g. `Fall 2026`, `TODO`).
 
+- NSBE chapter founding: "Fall 2026" (news pill and Experience start date).
+- No photo and no tagline (decided).
+- Confirmed by Emeka: the terminal's `stack` list and "seeking summer 2027 internships".
+- Hero lines (from the reference design): status "seeking summer 2027 internships", position "backend · AI", based "Tulsa, OK".
+- Terminal (from the reference design): the `cat about.md` text, the `stack` list and the 4-3-3 jersey numbers in the `lineup` command.
 - Location line: "Tulsa, OK". Second Misc line: "I love Black Clover! 🍀". Show the 4.0 GPA on the ORU degree entry.
 - Experience wording: FlyRank focus "Backend AI Engineering" (description still TODO). Tutor: "**Tutoring:** help students work through math and computing coursework, and proctor exams." Akitha role "IT Literacy Program Lead", description "Lead an IT literacy program that has reached 70+ orphans."
 - Locke research news item sorts as September 2026 (pill still says "Fall 2026").
@@ -115,14 +127,13 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
 ## Conventions / guardrails
 
 - Content goes in collections or `src/data`, never hard-coded inside components. Adding a news item or project should only mean adding a file.
-- Keep components small and single-purpose: `Shell`, `Sidebar`, `PageHeader`, `SectionHeading`, `OrgChip`, `TagChip`, `NewsList`, `ProjectCard`, `Timeline`, `TagFilter`, `ThemeToggle`.
-- Theme: set the class in an inline `<head>` script before first paint so there's no flash, store the choice in `localStorage` wrapped in try/catch, and respect `prefers-color-scheme` when nothing is stored.
+- Keep components small and single-purpose: `Shell`, `TopNav`, `Hero`, `Terminal`, `StatusBar`, `PitchBackground`, `Sprite`, `PageHeader`, `SectionHeading`, `OrgChip`, `TagChip`, `NewsList`, `ProjectCard`, `Timeline`, `TagFilter`.
 - Accessibility: semantic landmarks, visible focus rings, keyboard-usable filters and toggle, alt text on every image, `prefers-reduced-motion` respected.
 - Performance: Lighthouse ≥ 95 on every category, optimized images via `astro:assets`, no layout shift.
 - SEO: per-page `<title>` and description, Open Graph image, sitemap, `robots.txt`.
 - Org logos: use official logos only for organizations I'm actually part of, sized small. Project thumbnails are my own screenshots or simple diagrams.
 - Ask before adding a dependency. Don't invent content. If something is missing, leave a visible `TODO` instead.
-- Approved dependencies (no need to ask): @astrojs/sitemap, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
+- Approved dependencies (no need to ask): @astrojs/sitemap, @fontsource/pixelify-sans, @fontsource/space-mono, @fontsource-variable/inter, @fontsource/jersey-10, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
 
 ## Build order
 
@@ -133,6 +144,9 @@ Define these once as CSS variables and use them through Tailwind. Tune for WCAG 
 5. ✅ Experience collection + `Timeline`, `/experience`. (One YAML file per entry in `src/content/experience/`. Orgs without a confirmed color/link render as neutral, unlinked chips.)
 6. ✅ Mobile layout pass, accessibility pass, SEO/OG, Lighthouse. (Lighthouse 100 in all four categories on every page, mobile + desktop. OG image: `npm run og` → `public/og.png`. Sitemap/robots are dependency-free endpoints that fill in absolute URLs once `site` is set.)
 7. Deploy to Vercel. `/notes` comes after.
+8. ✅ Matchday theme, part 1: theme (striped pitch, touchlines, network background), top nav, hero with typing name, terminal, status bar.
+9. ✅ Halfway line with the players, plus the about and news sections with linesman flags and the rolling ball.
+10. The formation as a neural network, plus the goal with the link balls and corner flags.
 
 Work through the remaining milestones without stopping between them. For each milestone:
 
@@ -147,6 +161,4 @@ Stop only for an item in "Open decisions", or for something only I can provide: 
 ## Open decisions (ask me, don't guess)
 
 - **Signature interaction:** my previous portfolio had a cursor-reactive scatter effect on "MEKA". Should it come back on the sidebar name (now "EMEKA"), or should the site stay calm like pbb.sh?
-- **Tagline:** pbb uses "“ I speak TeX ”". I need my own one-liner.
-- **Photo:** which photo, and the crop. The frame is 4:5.
 - ~~**Location:**~~ decided: "Tulsa, OK".

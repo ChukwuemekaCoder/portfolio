@@ -1,0 +1,15 @@
+---
+// Amber pixel button. Until the PDF exists it points at the Contact block,
+// where the CV is listed as a visible TODO.
+import { profile } from '../data/site';
+import { hero } from '../data/hero';
+
+interface Props {
+  class?: string;
+}
+const href = profile.links.find((l) => l.icon === 'cv')?.href ?? '/#contact';
+---
+
+<a href={href} class:list={['btn-pixel btn-amber pf', Astro.props.class]}>
+  {hero.resumeLabel}
+</a>

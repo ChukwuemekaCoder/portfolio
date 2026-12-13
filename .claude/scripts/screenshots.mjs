@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Full-page screenshots of every built page in dark, light and 500px mobile,
-// plus a scrolled desktop viewport shot for checking sticky elements.
+// Screenshots of every built page at 1440px and 390px: full page, first
+// viewport, and a scrolled viewport for checking the sticky nav and status bar.
+// Motion is paused (the site's own setting), so shots are deterministic.
 // No dependencies: drives the installed Google Chrome over the DevTools
 // protocol using Node's built-in WebSocket.
 //
@@ -32,9 +33,8 @@ const outDir = resolve(
 mkdirSync(outDir, { recursive: true });
 
 const VARIANTS = [
-  { name: 'dark', width: 1440, height: 900, scheme: 'dark', scrolled: true },
-  { name: 'light', width: 1440, height: 900, scheme: 'light', scrolled: true },
-  { name: 'mobile', width: 500, height: 900, scheme: 'dark', scrolled: false },
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'mobile', width: 390, height: 844 },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -155,13 +155,19 @@ try {
         deviceScaleFactor: 1,
         mobile: v.width < 900,
       });
-      await s('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-color-scheme', value: v.scheme }],
+      await s('Page.addScriptToEvaluateOnNewDocument', {
+        source: "localStorage.setItem('motion', 'paused')",
       });
       const loaded = once('Page.loadEventFired', sessionId);
       await s('Page.navigate', { url: BASE + route });
       await loaded;
       await sleep(300);
+      // Full-page captures don't scroll, so raise the flags as scrolling would.
+      await s('Runtime.evaluate', {
+        expression:
+          "document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('seen'))",
+      });
+      await sleep(100);
 
       const evalJs = async (expr) =>
         (await s('Runtime.evaluate', { expression: expr, returnByValue: true })).result.value;
@@ -169,10 +175,12 @@ try {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
         scrollHeight: document.documentElement.scrollHeight,
-        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
       })`);
 
       const slug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '_');
+      const first = join(outDir, `${slug}-${v.name}-first.png`);
+      const firstData = await s('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(first, Buffer.from(firstData.data, 'base64'));
       const full = join(outDir, `${slug}-${v.name}.png`);
       const { data } = await s('Page.captureScreenshot', {
         format: 'png',
@@ -184,11 +192,12 @@ try {
         route,
         variant: v.name,
         file: full,
-        horizontalOverflow: metrics.scrollWidth > metrics.innerWidth,
+        firstFile: first,
+        horizontalOverflow: metrics.scrollWidth > v.width,
         ...metrics,
       };
 
-      if (v.scrolled && metrics.scrollHeight > v.height + 200) {
+      if (metrics.scrollHeight > v.height + 200) {
         await evalJs('window.scrollTo(0, 700)');
         await sleep(200);
         const scrolled = join(outDir, `${slug}-${v.name}-scrolled.png`);

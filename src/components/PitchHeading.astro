@@ -1,0 +1,50 @@
+---
+// A code-style section heading (<about/>) with a linesman's flag that goes up
+// the first time it scrolls into view.
+import Sprite from './Sprite.astro';
+
+interface Props {
+  name: string;
+  id: string;
+}
+const { name, id } = Astro.props;
+const spoken = name.charAt(0).toUpperCase() + name.slice(1);
+---
+
+<div class="flex items-end gap-3">
+  <h2 id={id} class="text-[40px] leading-[1.05] font-bold">
+    <span aria-hidden="true">&lt;{name}/&gt;</span>
+    <span class="sr-only">{spoken}</span>
+  </h2>
+  <span data-reveal class="flag" aria-hidden="true">
+    <Sprite name="linesmanFlag" class="block h-8 w-[18px]" />
+  </span>
+</div>
+<div class="mt-2.5 mb-5 flex" aria-hidden="true">
+  <span class="h-1.5 w-6 bg-accent-amber"></span>
+  <span class="h-1.5 w-6 bg-fg"></span>
+</div>
+
+<style is:global>
+  .flag {
+    display: inline-block;
+    transform-origin: bottom;
+    transition: transform 0.5s steps(4);
+  }
+  /* Without JS the flag is simply up. "seen" is added by scripts/reveal.ts. */
+  :root[data-js] .flag:not(.seen) {
+    transform: scaleY(0);
+  }
+  :root[data-paused] .flag {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-js] .flag:not(.seen) {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/reveal';
+</script>

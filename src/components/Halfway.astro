@@ -1,0 +1,168 @@
+---
+// Halfway line with centre circle, and two players passing the ball. Decorative.
+// The frames swap and the ball moves in CSS only.
+import SpritePaths from './SpritePaths.astro';
+---
+
+<div class="relative h-[200px]" aria-hidden="true">
+  <div class="line"></div>
+  <div class="circle"></div>
+  <div class="spot"></div>
+  <svg viewBox="0 0 160 44" shape-rendering="crispEdges" class="players">
+    <g transform="translate(18,21)">
+      <g class="loop ai">
+        <SpritePaths name="playerAIdle" />
+      </g>
+      <g class="loop ak">
+        <SpritePaths name="playerAKick" />
+      </g>
+    </g>
+    <g transform="translate(142,21) scale(-1,1)">
+      <g class="loop bi">
+        <SpritePaths name="playerBIdle" />
+      </g>
+      <g class="loop bk">
+        <SpritePaths name="playerBKick" />
+      </g>
+    </g>
+    <g transform="translate(33,33)">
+      <g class="loop pass">
+        <g class="loop spin">
+          <SpritePaths name="ball" />
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .line,
+  .circle,
+  .spot,
+  .players {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+  }
+  .line {
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: color-mix(in srgb, var(--text) 40%, transparent);
+  }
+  .circle {
+    width: 190px;
+    height: 190px;
+    border: 3px solid color-mix(in srgb, var(--text) 40%, transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .spot {
+    width: 8px;
+    height: 8px;
+    background: var(--text);
+    transform: translate(-50%, -50%);
+  }
+  .players {
+    top: 121px;
+    width: min(560px, 92%);
+    height: auto;
+    transform: translate(-50%, -93%);
+  }
+
+  /* Each player alternates between an idle and a kicking frame. */
+  .ak,
+  .bk {
+    opacity: 0;
+  }
+  /* Written out in full: the minifier turns a nameless shorthand into `none`. */
+  .ai {
+    animation: ai 3.2s steps(1) infinite;
+  }
+  .ak {
+    animation: ak 3.2s steps(1) infinite;
+  }
+  .bi {
+    animation: bi 3.2s steps(1) infinite;
+  }
+  .bk {
+    animation: bk 3.2s steps(1) infinite;
+  }
+  @keyframes ai {
+    0% {
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    94% {
+      opacity: 0;
+    }
+  }
+  @keyframes ak {
+    0% {
+      opacity: 1;
+    }
+    8% {
+      opacity: 0;
+    }
+    94% {
+      opacity: 1;
+    }
+  }
+  @keyframes bi {
+    0% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0;
+    }
+    53% {
+      opacity: 1;
+    }
+  }
+  @keyframes bk {
+    0% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
+    53% {
+      opacity: 0;
+    }
+  }
+
+  .pass {
+    animation: pass 3.2s steps(10) infinite;
+  }
+  @keyframes pass {
+    0% {
+      transform: translate(0, 0);
+    }
+    22% {
+      transform: translate(43px, -12px);
+    }
+    45%,
+    50% {
+      transform: translate(86px, 0);
+    }
+    72% {
+      transform: translate(43px, -12px);
+    }
+    95%,
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+  .spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 0.5s steps(4) infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

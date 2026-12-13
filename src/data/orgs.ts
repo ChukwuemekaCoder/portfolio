@@ -29,7 +29,7 @@ export const orgs = {
   pfizer: {
     name: 'Pfizer',
     logo: null, // TODO: official logo
-    color: '#0000c9', // TODO: placeholder. When the official SVG logo is added, use the hex from its fill.
+    color: '#5b8cff', // TODO: placeholder (the reference design's blue). When the official SVG logo is added, use the hex from its fill.
     href: 'https://www.pfizer.com/',
   },
   extern: {

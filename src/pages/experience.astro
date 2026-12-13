@@ -5,19 +5,19 @@ import Timeline from '../components/Timeline.astro';
 import { pageDescriptions } from '../data/site';
 ---
 
-<BaseLayout title="Experience" description={pageDescriptions.experience}>
+<BaseLayout title="Experience" description={pageDescriptions.experience} section="education">
   <div class="space-y-12">
-    <section aria-labelledby="education">
+    <section aria-labelledby="education" data-section="education">
       <SectionHeading emoji="🎓" text="Education" id="education" />
       <Timeline kind="education" />
     </section>
 
-    <section aria-labelledby="experience">
+    <section aria-labelledby="experience" data-section="experience">
       <SectionHeading emoji="💼" text="Experience" id="experience" />
       <Timeline kind="work" />
     </section>
 
-    <section aria-labelledby="leadership">
+    <section aria-labelledby="leadership" data-section="leadership">
       <SectionHeading emoji="🤝" text="Leadership & Service" id="leadership" />
       <Timeline kind="leadership" />
     </section>

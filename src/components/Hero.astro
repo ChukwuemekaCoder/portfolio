@@ -1,0 +1,79 @@
+---
+// Home hero ("kickoff"): typing name and facts on the left, terminal on the right.
+import RichText from './RichText.astro';
+import ResumeButton from './ResumeButton.astro';
+import Terminal from './Terminal.astro';
+import { hero } from '../data/hero';
+import { profile } from '../data/site';
+
+const fullName = `${profile.firstName}\n${profile.lastName}`;
+const phrases = JSON.stringify([fullName, profile.secondaryName]);
+---
+
+<section
+  id="kickoff"
+  data-section="kickoff"
+  aria-label="Introduction"
+  class="grid items-center gap-10 px-5 py-10 desk:grid-cols-2 desk:px-8 desk:py-16"
+>
+  <div class="min-w-0">
+    <h1 class="h-[2.05em] font-name text-[clamp(56px,7.6vw,110px)] leading-none font-normal">
+      <span class="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
+      <span aria-hidden="true">
+        <span data-typing={phrases} class="whitespace-pre-line">
+          {fullName}
+        </span>
+        <span class="cursor"></span>
+      </span>
+    </h1>
+    <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">
+      <RichText text={hero.line} />
+    </p>
+    <dl class="my-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 font-mono text-sm">
+      {hero.facts.map((f) => (
+        <>
+          <dt class="text-muted">
+            <span aria-hidden="true">$ </span>
+            {f.key}
+          </dt>
+          <dd>
+            {f.live && (
+              <span class="mr-1.5 text-mint" aria-hidden="true">
+                ●
+              </span>
+            )}
+            {f.value}
+          </dd>
+        </>
+      ))}
+    </dl>
+    <div class="flex flex-wrap gap-4">
+      <ResumeButton class="px-5 py-2.5 text-lg" />
+      <a href="#contact" class="btn-pixel btn-line px-5 py-2 text-lg">
+        {hero.helloLabel}
+      </a>
+    </div>
+  </div>
+
+  <Terminal />
+</section>
+
+<style>
+  .cursor {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.8em;
+    margin-left: 6px;
+    background: var(--accent-amber);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/typing';
+</script>

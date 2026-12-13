@@ -11,11 +11,11 @@ const used = new Set(projects.flatMap((p) => p.data.tags));
 const tags = TAGS.filter((t) => used.has(t));
 ---
 
-<BaseLayout title="Projects" description={pageDescriptions.projects}>
+<BaseLayout title="Projects" description={pageDescriptions.projects} section="projects">
   <div class="space-y-8">
     <TagFilter tags={tags} total={projects.length} />
 
-    <section aria-label="Project list">
+    <section aria-label="Project list" data-section="projects">
       <ul data-filter-list class="divide-y divide-line">
         {projects.map((p) => (
           <li data-tags={p.data.tags.join('|')} class="py-6 first:pt-0">

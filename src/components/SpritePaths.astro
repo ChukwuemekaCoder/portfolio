@@ -1,0 +1,16 @@
+---
+// The <path>s of one pixel sprite, built from its string grid at build time.
+// Use inside an <svg>; <Sprite> wraps them in one.
+import { sprites, type SpriteName } from '../data/sprites';
+import { buildSprite } from '../lib/sprite';
+
+interface Props {
+  name: SpriteName;
+}
+const { rows, colors } = sprites[Astro.props.name];
+const palette: Record<string, string> = colors;
+---
+
+{buildSprite(rows).map(({ key, d }) => (
+  <path d={d} style={`fill: var(--px-${palette[key]})`} />
+))}

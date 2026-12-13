@@ -19,11 +19,13 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', 
 const unwrap = (html: string) => html.trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1');
 ---
 
+<!-- Fixed height on desktop, cut partway through a row so it's clear there is
+     more to scroll; normal page flow below 900px. -->
 <div
   role="region"
   aria-label="News (scrollable)"
   tabindex="0"
-  class="rounded-2xl border border-line desk:max-h-[22rem] desk:overflow-y-auto desk:overscroll-contain"
+  class="pf mx-1 bg-card desk:max-h-[15rem] desk:overflow-y-auto desk:overscroll-contain"
 >
   <ul class="divide-y divide-line">
     {items.map(({ data, rendered }) => {
@@ -33,8 +35,8 @@ const unwrap = (html: string) => html.trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1'
         <li class="flex items-baseline gap-3 px-4 py-3 leading-relaxed">
           <span
             class:list={[
-              'w-[5.75rem] shrink-0 rounded-md px-1.5 py-0.5 text-center font-mono text-xs whitespace-nowrap',
-              isTodo ? 'border border-dashed border-line text-muted' : 'bg-pill text-muted',
+              'w-[6.25rem] shrink-0 border-2 px-1.5 py-px text-center font-mono text-xs whitespace-nowrap text-muted',
+              isTodo ? 'border-dashed border-line' : 'border-line',
             ]}
           >
             {data.dateLabel ? (
@@ -51,7 +53,7 @@ const unwrap = (html: string) => html.trim().replace(/^<p>([\s\S]*)<\/p>$/, '$1'
             {data.links?.map((l) => (
               <a
                 href={l.href}
-                class="ml-1.5 inline-block rounded border border-line px-1.5 align-[0.1em] text-xs font-medium text-link hover:bg-pill hover:no-underline"
+                class="ml-1.5 inline-block border border-line px-1.5 align-[0.1em] text-xs font-medium text-link hover:bg-pill hover:no-underline"
               >
                 {l.label}
               </a>

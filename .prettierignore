@@ -3,3 +3,6 @@ dist/
 node_modules/
 package-lock.json
 .qa/
+
+# Design reference, not part of the site
+design/

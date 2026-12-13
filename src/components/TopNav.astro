@@ -1,0 +1,34 @@
+---
+import { navLinks, profile } from '../data/site';
+import ResumeButton from './ResumeButton.astro';
+
+const normalize = (p: string) => (p.length > 1 ? p.replace(/\/$/, '') : p);
+const current = normalize(Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-20 border-b-2 border-line bg-night">
+  <div class="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3">
+    <a href="/" class="py-1 font-mono text-lg font-bold text-fg hover:text-fg hover:no-underline">
+      <span aria-hidden="true">
+        &lt;<span class="text-accent-amber">{profile.secondaryName.toLowerCase()}</span>/&gt;
+      </span>
+      <span class="sr-only">{`${profile.secondaryName}, home`}</span>
+    </a>
+    <nav aria-label="Site" class="order-last w-full desk:order-none desk:w-auto">
+      <ul class="flex flex-wrap gap-x-5 font-mono text-sm">
+        {navLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={l.href === current ? 'page' : undefined}
+              class="inline-block py-1 text-fg aria-[current=page]:text-accent-amber"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ResumeButton class="px-3.5 py-1" />
+  </div>
+</header>

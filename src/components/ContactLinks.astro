@@ -1,0 +1,27 @@
+---
+// Every way to reach me. A link that isn't provided yet shows as a visible TODO.
+// (Milestone 10 turns these into the link balls in the goal.)
+import { profile } from '../data/site';
+
+const names = { cv: 'Resume', github: 'GitHub', linkedin: 'LinkedIn', email: 'Email' };
+---
+
+<ul class="flex flex-wrap gap-4">
+  {profile.links.map(({ icon, href }) => (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          class="btn-pixel btn-line px-4 py-1.5"
+          {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          {names[icon]}
+        </a>
+      ) : (
+        <span class="inline-block border-2 border-dashed border-line px-4 py-1.5 font-display text-muted">
+          {names[icon]}: TODO
+        </span>
+      )}
+    </li>
+  ))}
+</ul>

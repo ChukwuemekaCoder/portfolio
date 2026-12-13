@@ -1,6 +1,6 @@
 ---
-date: 2026-01-01 # TODO: real date
-dateLabel: TODO
+date: 2026-09-02 # sorts just above the Locke item; the pill says Fall 2026
+dateLabel: Fall 2026
 emoji: 🏛️
 ---
 

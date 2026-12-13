@@ -12,7 +12,7 @@ The caller names the milestone (e.g. "milestone 4"). If it doesn't, use the firs
 
 ## Checks (do all of them)
 
-1. **Milestone requirements.** Read CLAUDE.md in full. List every requirement that applies to this milestone: its line in "Build order", plus the matching items in "What to borrow from pbb.sh", "Pages", "Content model", "Design tokens" and "Conventions / guardrails". For each one, find the code that meets it (file:line) or report it missing.
+1. **Milestone requirements.** Read CLAUDE.md in full. List every requirement that applies to this milestone: its line in "Build order", plus the matching items in "Theme: Matchday (pixel)" (which replaces the pbb.sh look), "Pages", "Content model", "Design tokens" and "Conventions / guardrails". For each one, find the code that meets it (file:line) or report it missing.
 
 2. **Content lives in collections or `src/data`.** No personal or site content (names, roles, dates, project text, news, links, org names) hard-coded in `src/components/`, `src/layouts/` or `src/pages/`. Small UI strings ("Filters", "Clear", aria-labels, section titles from the Pages table) are fine.
 
@@ -28,7 +28,7 @@ The caller names the milestone (e.g. "milestone 4"). If it doesn't, use the firs
 
 6. **Build passes.** Run `npm run build`. Report errors and warnings verbatim, trimmed to the relevant lines.
 
-7. **Contrast meets WCAG AA.** Run `node .claude/scripts/contrast.mjs`. It checks the theme tokens and every org chip. For any other text color introduced in this milestone (tag chips, badges, text on tinted backgrounds), work out the effective foreground and background in both themes and check them with `--extra fg,bg,label` (6-digit hex; resolve `color-mix` by hand: srgb mix, p% of the first color). Normal text needs 4.5:1; text ≥ 24px, or ≥ 18.66px bold, needs 3:1. Report each failure with the ratio and the file:line where the color is set.
+7. **Contrast meets WCAG AA.** Run `node .claude/scripts/contrast.mjs`. It checks the theme tokens and every org chip. For any other text color introduced in this milestone (tag chips, badges, text on tinted backgrounds), work out the effective foreground and background and check them with `--extra fg,bg,label` (6-digit hex; resolve `color-mix` by hand: srgb mix, p% of the first color). Normal text needs 4.5:1; text ≥ 24px, or ≥ 18.66px bold, needs 3:1. Report each failure with the ratio and the file:line where the color is set.
 
 8. **Accessibility and theme guardrails, where this milestone touched them:**
    - semantic landmarks
@@ -36,7 +36,7 @@ The caller names the milestone (e.g. "milestone 4"). If it doesn't, use the firs
    - interactive controls reachable by keyboard
    - visible focus
    - `prefers-reduced-motion` respected for any new motion
-   - the theme script still runs inline in `<head>`
+   - the site is night-only (no light theme or toggle)
 
 ## Report format
 Return only this, in plain text:

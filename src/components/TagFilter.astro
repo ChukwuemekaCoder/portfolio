@@ -13,16 +13,16 @@ interface Props {
 const { tags, total } = Astro.props;
 ---
 
-<div data-tag-filter class="rounded-2xl border border-line p-4">
+<div data-tag-filter class="pf mx-1 bg-card p-4">
   <div class="mb-3 flex items-center justify-between gap-3">
-    <h2 id="filters-heading" class="text-sm font-semibold tracking-wide uppercase">
+    <h2 id="filters-heading" class="font-mono text-sm font-bold tracking-wide uppercase">
       Filters
     </h2>
     <button
       type="button"
       data-clear
       disabled
-      class="cursor-pointer rounded-full px-2.5 py-1 text-sm font-medium text-link hover:bg-pill disabled:cursor-default disabled:text-muted disabled:hover:bg-transparent"
+      class="cursor-pointer px-2.5 py-1 text-sm font-medium text-link hover:bg-pill disabled:cursor-default disabled:text-muted disabled:hover:bg-transparent"
     >
       Clear
     </button>
@@ -34,7 +34,7 @@ const { tags, total } = Astro.props;
           type="button"
           data-tag={t}
           aria-pressed="false"
-          class="tag-chip tag-toggle inline-flex cursor-pointer items-center gap-1 rounded-md border px-2.5 py-1 text-sm font-medium"
+          class="tag-chip tag-toggle inline-flex cursor-pointer items-center gap-1 border px-2.5 py-1 text-sm font-medium"
           style={`--tag: ${tagColors[t]}`}
         >
           <span class="tag-check" aria-hidden="true">

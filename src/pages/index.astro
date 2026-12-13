@@ -5,20 +5,28 @@ import SectionHeading from '../components/SectionHeading.astro';
 import NewsList from '../components/NewsList.astro';
 import SelectedProjects from '../components/SelectedProjects.astro';
 import { intro, focusAreas, misc } from '../data/about';
+import Hero from '../components/Hero.astro';
+import Halfway from '../components/Halfway.astro';
+import PitchHeading from '../components/PitchHeading.astro';
+import RollingBall from '../components/RollingBall.astro';
+import ContactLinks from '../components/ContactLinks.astro';
 ---
 
-<BaseLayout title="About">
-  <div class="space-y-12 leading-relaxed">
-    <section aria-label="Introduction" class="space-y-4 text-[1.05rem]">
-      {intro.map((p) => (
-        <p>
-          <RichText text={p} />
-        </p>
-      ))}
-    </section>
+<BaseLayout title="About" section="kickoff">
+  <Hero slot="hero" />
+  <Halfway slot="hero" />
 
-    <section aria-labelledby="what-i-work-on">
-      <SectionHeading emoji="🧭" text="What I work on" id="what-i-work-on" />
+  <div class="space-y-12 leading-relaxed">
+    <section id="about" data-section="about" aria-labelledby="about-heading">
+      <PitchHeading name="about" id="about-heading" />
+      <div class="space-y-4 text-[1.05rem]">
+        {intro.map((p) => (
+          <p>
+            <RichText text={p} />
+          </p>
+        ))}
+      </div>
+      <h3 class="mt-6 mb-3 font-display text-[22px] font-bold">What I work on</h3>
       <ol class="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-muted">
         {focusAreas.map((f) => (
           <li class="pl-1">
@@ -28,17 +36,18 @@ import { intro, focusAreas, misc } from '../data/about';
       </ol>
     </section>
 
-    <section aria-labelledby="news">
-      <SectionHeading emoji="🗞️" text="News" id="news" />
+    <section id="news" data-section="news" aria-labelledby="news-heading">
+      <PitchHeading name="news" id="news-heading" />
+      <RollingBall />
       <NewsList />
     </section>
 
-    <section aria-labelledby="selected-projects">
+    <section aria-labelledby="selected-projects" data-section="projects">
       <SectionHeading emoji="🛠️" text="Selected Projects" id="selected-projects" />
       <SelectedProjects />
     </section>
 
-    <section aria-labelledby="misc">
+    <section aria-labelledby="misc" data-section="misc">
       <SectionHeading emoji="🧩" text="Misc" id="misc" />
       <div class="space-y-3">
         {misc.map((p) => (
@@ -47,6 +56,11 @@ import { intro, focusAreas, misc } from '../data/about';
           </p>
         ))}
       </div>
+    </section>
+
+    <section aria-labelledby="contact" data-section="contact">
+      <SectionHeading emoji="📬" text="Contact" id="contact" />
+      <ContactLinks />
     </section>
   </div>
 </BaseLayout>

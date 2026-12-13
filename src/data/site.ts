@@ -1,12 +1,10 @@
-import type { ImageMetadata } from 'astro';
-
 // Site-wide profile + navigation data. Components read from here; nothing
 // personal is hard-coded inside components.
 
-export type IconName = 'cv' | 'github' | 'linkedin' | 'email';
+export type LinkKind = 'cv' | 'github' | 'linkedin' | 'email';
 
 export interface ProfileLink {
-  icon: IconName;
+  icon: LinkKind;
   label: string;
   /** `null` = not provided yet; rendered as a visible TODO instead of a dead link. */
   href: string | null;
@@ -17,12 +15,6 @@ export const profile = {
   lastName: 'Obinna',
   secondaryName: 'Emeka',
   location: 'Tulsa, OK',
-  // TODO: tagline is an open decision in CLAUDE.md.
-  tagline: 'TODO: tagline',
-  // TODO: photo + crop are an open decision in CLAUDE.md. When chosen, put it in
-  // src/assets/ and import it here (e.g. `import portrait from '../assets/portrait.jpg'`)
-  // so <Image> optimizes it and reserves its 4:5 box (no layout shift).
-  photo: null as ImageMetadata | null,
   links: [
     { icon: 'cv', label: 'Resume (CV)', href: null }, // TODO: add public/resume.pdf, then '/resume.pdf'
     { icon: 'github', label: 'GitHub', href: 'https://github.com/ChukwuemekaCoder' },
@@ -53,7 +45,15 @@ export interface NavPage {
   label: string;
 }
 
-/** Top-level pages. The header nav shows every page except the current one. */
+/** Top-nav links: home-page sections and the other pages. */
+export const navLinks: NavPage[] = [
+  { href: '/#about', label: 'about' },
+  { href: '/#news', label: 'news' },
+  { href: '/experience', label: 'experience' },
+  { href: '/projects', label: 'projects' },
+];
+
+/** Top-level pages (the sitemap). */
 export const pages: NavPage[] = [
   { href: '/', label: 'About' },
   { href: '/experience', label: 'Experience' },

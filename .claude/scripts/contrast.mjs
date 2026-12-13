@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // WCAG AA contrast check for the design tokens and org chips.
-// Reads tokens from src/styles/global.css (:root = light, .dark = dark) and
-// brand colors from src/data/orgs.ts, so it stays in sync with the source.
+// Reads tokens from src/styles/global.css (:root, night only) and brand colors from src/data/orgs.ts, so it stays in sync with the source.
 // Exit code 1 if any pair is below its threshold.
 //
 // Usage: node .claude/scripts/contrast.mjs [--extra fg,bg,label ...]
@@ -13,14 +12,13 @@ const css = readFileSync('src/styles/global.css', 'utf8');
 const orgsSrc = readFileSync('src/data/orgs.ts', 'utf8');
 
 function block(selector) {
-  const m = css.match(new RegExp(`(^|\\n)${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`));
+  const m = css.match(new RegExp(`(^|\\n)${selector}\\s*\\{([^}]*)\\}`));
   if (!m) throw new Error(`No ${selector} block in global.css`);
   return Object.fromEntries(
     [...m[2].matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((x) => [x[1], x[2]]),
   );
 }
-const light = block(':root');
-const dark = { ...light, ...block('.dark') };
+const t = block(':root');
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -37,78 +35,89 @@ const check = (label, fg, bg, min = 4.5) => {
   rows.push({ label, ratio: r.toFixed(2), min, pass: r >= min });
 };
 
-for (const [name, t] of [
-  ['light', light],
-  ['dark', dark],
-]) {
-  for (const surface of ['card', 'page']) {
-    check(`${name}: text on ${surface}`, hex(t.text), hex(t[surface]));
-    check(`${name}: muted on ${surface}`, hex(t.muted), hex(t[surface]));
-  }
-  check(`${name}: link on card`, hex(t.link), hex(t.card));
-}
+// Text tokens on every surface they appear on.
+for (const surface of ['page', 'stripe', 'card', 'night'])
+  for (const fg of ['text', 'muted', 'link', 'link-hover', 'mint'])
+    check(`${fg} on ${surface}`, hex(t[fg]), hex(t[surface]));
+check('text on pill', hex(t.text), hex(t.pill));
+check('muted on pill', hex(t.muted), hex(t.pill));
+check('ink on amber button', hex(t.ink), hex(t['accent-amber']));
+check('ink on hovered button', hex(t.ink), hex(t['link-hover']));
+for (const fg of [
+  'text',
+  'link-hover',
+  'term-dim',
+  'term-prompt',
+  'term-value',
+  'term-ok',
+  'term-err',
+])
+  check(`terminal ${fg}`, hex(t[fg]), hex(t.term));
 
-// Org chips: mirrors the color-mix rules in global.css (.org-chip / .dark .org-chip).
-const lightMix =
-  Number(css.match(/\.org-chip\s*\{[^}]*var\(--org\)\s*(\d+)%,\s*black/)?.[1] ?? NaN) / 100;
-const darkMix =
-  Number(css.match(/\.dark \.org-chip\s*\{[^}]*var\(--org\)\s*(\d+)%,\s*white/)?.[1] ?? NaN) / 100;
-const tint =
-  Number(
-    css.match(
-      /\.org-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--org\)\s*(\d+)%/,
-    )?.[1] ?? NaN,
-  ) / 100;
-if ([lightMix, darkMix, tint].some(Number.isNaN))
-  throw new Error('Could not read org-chip mix ratios from global.css');
+// Text on the bare pitch can cross the background network: composite each of
+// its colors at the SVG's opacity over both stripes.
+const opacity = Number(css.match(/--net-opacity:\s*([\d.]+)/)?.[1] ?? NaN);
+if (Number.isNaN(opacity)) throw new Error('Could not read --net-opacity');
+const overNetwork = ['net-edge', 'net-node', 'net-pulse'].flatMap((layer) =>
+  ['page', 'stripe'].map((surface) => [
+    `${layer} over ${surface}`,
+    mix(hex(t[layer]), hex(t[surface]), opacity),
+  ]),
+);
+for (const [where, bg] of overNetwork)
+  for (const fg of ['text', 'muted', 'link', 'link-hover', 'mint'])
+    check(`${fg} on ${where}`, hex(t[fg]), bg);
 
-for (const m of orgsSrc.matchAll(/(\w+):\s*\{[^}]*?color:\s*'(#[0-9a-fA-F]{6})'/g)) {
-  const [, id, color] = m;
+// Chips: mirrors the color-mix rules in global.css (.org-chip / .tag-chip).
+const num = (re) => {
+  const n = Number(css.match(re)?.[1] ?? NaN) / 100;
+  if (Number.isNaN(n)) throw new Error(`Could not read a mix ratio: ${re}`);
+  return n;
+};
+const orgFg = num(/\.org-chip\s*\{[^}]*var\(--org\)\s*(\d+)%,\s*white/);
+const orgTint = num(
+  /\.org-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--org\)\s*(\d+)%/,
+);
+const orgHover = num(/\.org-chip-static\):hover\s*\{[^}]*var\(--org\)\s*(\d+)%/);
+const orgColors = [...orgsSrc.matchAll(/(\w+):\s*\{[^}]*?color:\s*'(#[0-9a-fA-F]{6})'/g)].map(
+  ([, id, color]) => [id, color],
+);
+orgColors.push(['neutral', t.muted]);
+for (const [id, color] of orgColors) {
   const o = hex(color);
-  check(
-    `org ${id} (${color}) light chip`,
-    mix(o, [0, 0, 0], lightMix),
-    mix(o, hex(light.card), tint),
-  );
-  check(
-    `org ${id} (${color}) dark chip`,
-    mix(o, [255, 255, 255], darkMix),
-    mix(o, hex(dark.card), tint),
-  );
+  for (const [state, tint] of [
+    ['', orgTint],
+    [' hover', orgHover],
+  ])
+    for (const [where, under] of [['page', hex(t.page)], ['card', hex(t.card)], ...overNetwork])
+      check(
+        `org ${id} (${color}) chip${state} on ${where}`,
+        mix(o, [255, 255, 255], orgFg),
+        mix(o, under, tint),
+      );
 }
 
-// Tag chips: mirrors .tag-chip / .dark .tag-chip / .tag-toggle[aria-pressed] in
-// global.css, with colors read from src/data/tags.ts.
 const tagsSrc = readFileSync('src/data/tags.ts', 'utf8');
-const tagNum = (re) => Number(css.match(re)?.[1] ?? NaN) / 100;
-const tagLight = tagNum(/\.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*black/);
-const tagDark = tagNum(/\.dark \.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*white/);
-const tagTint = tagNum(
+const tagFg = num(/\.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*white/);
+const tagTint = num(
   /\.tag-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
 );
-const tagPressed = tagNum(
+const tagPressed = num(
   /\.tag-toggle\[aria-pressed='true'\]\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
 );
-if ([tagLight, tagDark, tagTint, tagPressed].some(Number.isNaN))
-  throw new Error('Could not read tag-chip mix ratios from global.css');
 for (const m of tagsSrc.matchAll(/'?([\w/-]+)'?:\s*'(#[0-9a-fA-F]{6})'/g)) {
   const [, tag, color] = m;
-  const t = hex(color);
+  const c = hex(color);
   for (const [state, tint] of [
     ['', tagTint],
     [' pressed', tagPressed],
-  ]) {
-    check(
-      `tag ${tag} (${color}) light${state}`,
-      mix(t, [0, 0, 0], tagLight),
-      mix(t, hex(light.card), tint),
-    );
-    check(
-      `tag ${tag} (${color}) dark${state}`,
-      mix(t, [255, 255, 255], tagDark),
-      mix(t, hex(dark.card), tint),
-    );
-  }
+  ])
+    for (const [where, under] of [['page', hex(t.page)], ['card', hex(t.card)], ...overNetwork])
+      check(
+        `tag ${tag} (${color})${state} on ${where}`,
+        mix(c, [255, 255, 255], tagFg),
+        mix(c, under, tint),
+      );
 }
 
 const args = process.argv.slice(2);

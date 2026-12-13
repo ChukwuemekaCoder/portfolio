@@ -11,7 +11,7 @@ const featured = await getProjects((p) => p.data.featured);
   role="region"
   aria-label="Selected projects (scrollable)"
   tabindex="0"
-  class="rounded-2xl border border-line desk:max-h-[26rem] desk:overflow-y-auto desk:overscroll-contain"
+  class="pf mx-1 bg-card desk:max-h-[26rem] desk:overflow-y-auto desk:overscroll-contain"
 >
   <ul class="divide-y divide-line">
     {featured.map((p) => (

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matchday v2 – full pitch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#0b2116}
+a{color:#f5b041}a:hover{color:#ffd27a}
+.px{shape-rendering:crispEdges}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pf{box-shadow:0 -4px 0 #2f6b45,0 4px 0 #2f6b45,-4px 0 0 #2f6b45,4px 0 0 #2f6b45}
+.pulse{stroke-dasharray:7 93;animation:pulse 2.4s linear infinite}@keyframes pulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.cur{display:inline-block;width:.45em;height:.8em;background:#f5b041;margin-left:6px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.flag{display:inline-block;transform-origin:bottom;transform:scaleY(0);transition:transform .5s steps(4)}.flag.up{transform:none}
+.ballp{animation:pass 3.2s steps(10) infinite}@keyframes pass{0%{transform:translate(0,0)}22%{transform:translate(43px,-12px)}45%,50%{transform:translate(86px,0)}72%{transform:translate(43px,-12px)}95%,100%{transform:translate(0,0)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .5s steps(4) infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ak,.bk{opacity:0}.ai,.ak,.bi,.bk{animation:3.2s steps(1) infinite}.ai{animation-name:ai}.ak{animation-name:ak}.bi{animation-name:bi}.bk{animation-name:bk}
+@keyframes ai{0%{opacity:0}8%{opacity:1}94%{opacity:0}}@keyframes ak{0%{opacity:1}8%{opacity:0}94%{opacity:1}}@keyframes bi{0%{opacity:1}45%{opacity:0}53%{opacity:1}}@keyframes bk{0%{opacity:0}45%{opacity:1}53%{opacity:0}}
+.roll.go .rb{animation:roll 2.4s steps(24) forwards}.roll.go .rspin{transform-box:fill-box;transform-origin:center;animation:spin .6s steps(4) 4}@keyframes roll{to{left:calc(100% - 14px)}}
+.tok{cursor:pointer;background:none;border:0;padding:4px;color:#eef3e8;display:flex;flex-direction:column;align-items:center;gap:2px;font:12px 'Space Mono',monospace;min-width:44px;min-height:44px}.tok:hover svg,.tok.on svg{filter:drop-shadow(0 2px 0 #f5b041)}
+.tok:focus-visible,.tl button:focus-visible,.gb:focus-visible,#term-in:focus-visible{outline:2px solid #f5b041;outline-offset:3px}#term-in{outline:none}
+.chip{display:inline-block;padding:0 6px;border:2px solid;font-weight:600;text-decoration:none;line-height:1.5}
+.tl button{background:none;border:0;padding:0;font:inherit;color:#eef3e8;text-decoration:underline;text-decoration-color:#8a7a5a;text-underline-offset:4px;cursor:pointer}
+.gb{display:flex;flex-direction:column;align-items:center;gap:6px;color:#eef3e8;text-decoration:none;font:13px 'Space Mono',monospace;min-width:64px}.gb:hover svg{animation:hop .5s steps(3) infinite}@keyframes hop{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flag{transform:none}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;color:#eef3e8;background:repeating-linear-gradient(180deg,#0b2116 0 140px,#0d2519 140px 280px);overflow-x:clip;padding-bottom:56px">
+
+<svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.45">
+<sc-for list="{{bgE}}" as="e" hint-placeholder-count="8"><line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="#3d7a52" stroke-width="1.5"></line></sc-for>
+<sc-for list="{{bgP}}" as="e" hint-placeholder-count="4"><line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" pathLength="100" class="pulse" stroke="#f5b041" stroke-width="3" style="animation-delay:{{e.d}}"></line></sc-for>
+<sc-for list="{{bgN}}" as="n" hint-placeholder-count="8"><rect x="{{n.x}}" y="{{n.y}}" width="10" height="10" fill="#4f9a6a"></rect></sc-for>
+</svg>
+
+<header style="position:sticky;top:0;z-index:5;background:rgba(8,26,16,.92);border-bottom:2px solid #2f6b45">
+<div style="max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<a href="#kickoff" style="font-family:'Space Mono',monospace;font-weight:700;font-size:18px;color:#eef3e8;text-decoration:none">&lt;<span style="color:#f5b041">emeka</span>/&gt;</a>
+<nav style="display:flex;gap:20px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:14px">
+<a href="#about" style="color:#eef3e8;text-decoration:none">about</a>
+<a href="#news" style="color:#eef3e8;text-decoration:none">news</a>
+<a href="#formation" style="color:#eef3e8;text-decoration:none">formation</a>
+<a href="#contact" style="color:#eef3e8;text-decoration:none">contact</a>
+</nav>
+<a href="#contact" class="pf" style="background:#f5b041;color:#10251a;padding:6px 14px;font-family:'Pixelify Sans',monospace;font-weight:700;text-decoration:none">Resume</a>
+</div>
+</header>
+
+<div style="position:relative;max-width:1240px;margin:0 auto;border-left:3px solid rgba(238,243,232,.4);border-right:3px solid rgba(238,243,232,.4);border-bottom:3px solid rgba(238,243,232,.55)">
+
+<section id="kickoff" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:64px 32px 24px">
+<div style="flex:1 1 420px;min-width:0">
+<h1 style="margin:0;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:clamp(44px,7vw,88px);line-height:1.05;min-height:2.1em;white-space:pre-line"><span class="sr">Chukwuemeka Obinna</span><span aria-hidden="true">{{typed}}<span class="cur"></span></span></h1>
+<p style="margin:20px 0 0;font-size:18px;max-width:52ch">CS at <a class="chip" href="https://oru.edu" style="border-color:#c5b783;color:#e7dcb0;background:rgba(197,183,131,.14)">Oral Roberts University</a> with minors in Math and Economics. Backend AI engineering and ML research.</p>
+<dl style="font-family:'Space Mono',monospace;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:24px 0">
+<dt style="color:#a9bfae">$ status</dt><dd style="margin:0"><span style="color:#54e399">●</span> seeking summer 2027 internships</dd>
+<dt style="color:#a9bfae">$ position</dt><dd style="margin:0">backend · AI</dd>
+<dt style="color:#a9bfae">$ based</dt><dd style="margin:0">Tulsa, OK</dd>
+</dl>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<a href="#contact" class="pf" style="background:#f5b041;color:#10251a;padding:10px 20px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:18px;text-decoration:none">Resume</a>
+<a href="#contact" style="border:2px solid #2f6b45;color:#eef3e8;padding:8px 20px;font-family:'Pixelify Sans',monospace;font-weight:700;font-size:18px;text-decoration:none">Say hi</a>
+</div>
+</div>
+
+<div class="pf" style="flex:1 1 440px;min-width:0;background:#0a1610;font:14px/1.7 'Space Mono',monospace">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:2px solid #1f3d2b;color:#8fa595">
+<span style="width:10px;height:10px;background:#e0453a"></span><span style="width:10px;height:10px;background:#f5b041"></span><span style="width:10px;height:10px;background:#54e399"></span>
+<span style="margin-left:8px">emeka@pitch: ~</span>
+</div>
+<div id="tlog" style="height:300px;overflow-y:auto;padding:14px 18px">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+<sc-if value="{{l.isCmd}}" hint-placeholder-val="{{false}}"><div><span style="color:#d9c38f">emeka@pitch:~$</span> {{l.t}}</div></sc-if>
+<sc-if value="{{l.isText}}" hint-placeholder-val="{{true}}"><div style="color:{{l.color}};white-space:pre-wrap;overflow-wrap:anywhere">{{l.t}}</div></sc-if>
+<sc-if value="{{l.isHelp}}" hint-placeholder-val="{{false}}"><div class="tl" style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;padding-left:16px"><span><button type="button" onClick="{{l.run}}">{{l.c}}</button></span><span style="color:#8fa595">{{l.d}}</span></div></sc-if>
+<sc-if value="{{l.isKv}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:12px;padding-left:16px"><span style="color:#8fa595">{{l.key}}</span><span style="color:#f2deb0;overflow-wrap:anywhere">{{l.val}}</span></div></sc-if>
+<sc-if value="{{l.isLs}}" hint-placeholder-val="{{false}}"><div class="tl" style="display:flex;flex-wrap:wrap;gap:4px 22px"><sc-for list="{{l.items}}" as="it" hint-placeholder-count="3"><button type="button" onClick="{{it.run}}">{{it.n}}</button></sc-for></div></sc-if>
+</sc-for>
+<div style="display:flex;gap:8px;align-items:center"><label for="term-in" style="color:#d9c38f;flex:none">emeka@pitch:~$</label><input id="term-in" value="{{inp}}" onChange="{{onInp}}" onKeyDown="{{onKey}}" autocomplete="off" spellcheck="false" style="background:none;border:0;color:#eef3e8;font:16px 'Space Mono',monospace;flex:1;min-width:0" /></div>
+</div>
+<div class="tl" style="display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 18px;border-top:2px solid #1f3d2b">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.run}}" style="color:#a9bfae">{{q.c}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="position:relative;height:200px">
+<div style="position:absolute;left:0;right:0;top:120px;height:3px;background:rgba(238,243,232,.4)"></div>
+<div style="position:absolute;left:50%;top:120px;width:190px;height:190px;border:3px solid rgba(238,243,232,.4);border-radius:50%;transform:translate(-50%,-50%)"></div>
+<div style="position:absolute;left:50%;top:120px;width:8px;height:8px;background:#eef3e8;transform:translate(-50%,-50%)"></div>
+<svg viewBox="0 0 160 44" class="px" style="position:absolute;left:50%;top:121px;width:min(560px,92%);height:auto;transform:translate(-50%,-93%)">
+<g transform="translate(18,21)">
+<g class="ai"><sc-for list="{{pAi}}" as="p" hint-placeholder-count="6"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g>
+<g class="ak"><sc-for list="{{pAk}}" as="p" hint-placeholder-count="6"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g>
+</g>
+<g transform="translate(142,21) scale(-1,1)">
+<g class="bi"><sc-for list="{{pBi}}" as="p" hint-placeholder-count="6"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g>
+<g class="bk"><sc-for list="{{pBk}}" as="p" hint-placeholder-count="6"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g>
+</g>
+<g transform="translate(33,33)"><g class="ballp"><g class="spin"><sc-for list="{{ball}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g></g></g>
+</svg>
+</div>
+
+<section style="padding:24px 32px 0;max-width:900px">
+<div id="about" data-sec="about" style="display:flex;align-items:flex-end;gap:12px">
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-size:40px;line-height:1.05;font-weight:700">&lt;about/&gt;</h2>
+<span class="{{flagAbout}}" aria-hidden="true"><svg viewBox="0 0 9 16" class="px" style="width:18px;height:32px;display:block"><sc-for list="{{flag}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg></span>
+</div>
+<div aria-hidden="true" style="display:flex;margin:10px 0 20px"><span style="width:24px;height:6px;background:#f5b041"></span><span style="width:24px;height:6px;background:#eef3e8"></span></div>
+<p style="margin:0 0 24px;max-width:68ch">Recent roles: Backend AI Engineer Intern at <a class="chip" href="https://flyrank.ai" style="border-color:#54e399;color:#8ff0bd;background:rgba(84,227,153,.12)">FlyRank AI</a>, AI Engineer Extern at <a class="chip" href="https://www.pfizer.com" style="border-color:#5b8cff;color:#a9c2ff;background:rgba(91,140,255,.14)">Pfizer</a> via <a class="chip" href="https://www.extern.com" style="border-color:#18dd4c;color:#7cf09a;background:rgba(24,221,76,.12)">Extern</a>, and undergraduate ML researcher with Prof. Leighanne Locke.</p>
+<h3 style="margin:0 0 10px;font-family:'Pixelify Sans',monospace;font-size:22px;font-weight:700">What I work on</h3>
+<ol style="margin:0 0 56px;padding-left:22px;display:grid;gap:8px;max-width:68ch">
+<li><b>Backend AI systems:</b> services that put models to work, like RAG and OCR pipelines for pharmaceutical documents.</li>
+<li><b>Algorithms for real constraints:</b> Koala turns course scheduling into a constraint-satisfaction problem.</li>
+<li><b>ML for learning:</b> research with Prof. Leighanne Locke on mapping how students learn.</li>
+<li><b>Shipping full-stack products:</b> FastAPI + React apps with real test suites, deployed and maintained.</li>
+</ol>
+
+<div id="news" data-sec="news" style="display:flex;align-items:flex-end;gap:12px">
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-size:40px;line-height:1.05;font-weight:700">&lt;news/&gt;</h2>
+<span class="{{flagNews}}" aria-hidden="true"><svg viewBox="0 0 9 16" class="px" style="width:18px;height:32px;display:block"><sc-for list="{{flag}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg></span>
+</div>
+<div class="{{rollNews}}" aria-hidden="true" style="position:relative;height:16px;margin:8px 0 20px;border-bottom:2px dashed #2f6b45">
+<span class="rb" style="position:absolute;left:0;bottom:2px;width:14px;height:14px"><svg viewBox="0 0 7 7" class="px" style="width:14px;height:14px;display:block"><g class="rspin"><sc-for list="{{ball}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></g></svg></span>
+</div>
+<ul style="list-style:none;margin:0 0 56px;padding:0;display:grid;gap:12px">
+<li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font:12px 'Space Mono',monospace;border:2px solid #2f6b45;padding:1px 6px;color:#a9bfae">Nov 2026</span><span>Took ORU's NSBE chapter to the Fall Regional Conference.</span></li>
+<li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font:12px 'Space Mono',monospace;border:2px solid #2f6b45;padding:1px 6px;color:#a9bfae">Fall 2026</span><span>Founded ORU's first-ever NSBE chapter, and serve as its president.</span></li>
+<li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font:12px 'Space Mono',monospace;border:2px solid #2f6b45;padding:1px 6px;color:#a9bfae">Fall 2026</span><span>Started undergraduate ML research with Prof. Leighanne Locke.</span></li>
+<li style="display:flex;gap:12px;align-items:baseline"><span style="flex:none;font:12px 'Space Mono',monospace;border:2px solid #2f6b45;padding:1px 6px;color:#a9bfae">2026</span><span>Backend AI Engineer Intern at FlyRank AI, and AI Engineer Extern at Pfizer via Extern.</span></li>
+</ul>
+</section>
+
+<section style="padding:0 32px">
+<div id="formation" data-sec="formation" style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-size:40px;line-height:1.05;font-weight:700">&lt;formation/&gt;</h2>
+<span class="{{flagForm}}" aria-hidden="true"><svg viewBox="0 0 9 16" class="px" style="width:18px;height:32px;display:block"><sc-for list="{{flag}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg></span>
+<span style="margin-left:auto;font:13px 'Space Mono',monospace;color:#a9bfae">4-3-3 · forward pass · pick a player</span>
+</div>
+<div aria-hidden="true" style="display:flex;margin:10px 0 24px"><span style="width:24px;height:6px;background:#f5b041"></span><span style="width:24px;height:6px;background:#eef3e8"></span></div>
+
+<div style="position:relative;max-width:1000px;margin:0 auto 44px;aspect-ratio:16 / 9">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+<sc-for list="{{fE}}" as="e" hint-placeholder-count="8"><line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" stroke="#eef3e8" stroke-opacity=".18" stroke-width=".25"></line></sc-for>
+<sc-for list="{{fP}}" as="e" hint-placeholder-count="4"><line x1="{{e.x1}}" y1="{{e.y1}}" x2="{{e.x2}}" y2="{{e.y2}}" pathLength="100" class="pulse" stroke="#f5b041" stroke-width=".7" style="animation-delay:{{e.d}}"></line></sc-for>
+</svg>
+<sc-for list="{{open}}" as="o" hint-placeholder-count="5"><span aria-hidden="true" style="position:absolute;left:{{o.x}};top:{{o.y}};transform:translate(-50%,-50%);width:22px;height:18px;border:2px dashed rgba(238,243,232,.4);background:#0b2116"></span></sc-for>
+<sc-for list="{{toks}}" as="t" hint-placeholder-count="6">
+<button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="Number {{t.no}}, {{t.full}}" style="position:absolute;left:{{t.x}};top:{{t.y}};transform:translate(-50%,-50%)">
+<svg viewBox="0 0 10 8" class="px" style="width:34px;height:27px;display:block"><sc-for list="{{t.shirt}}" as="p" hint-placeholder-count="1"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for><text x="5" y="6.6" text-anchor="middle" font-size="4.4" font-family="Pixelify Sans, monospace" font-weight="700" fill="#10251a">{{t.no}}</text></svg>
+<span style="background:#0b2116;padding:0 4px;white-space:nowrap">{{t.name}}</span>
+</button>
+</sc-for>
+<sc-for list="{{layers}}" as="y" hint-placeholder-count="4"><span style="position:absolute;top:100%;left:{{y.x}};transform:translate(-50%,10px);font:12px 'Space Mono',monospace;color:#a9bfae;white-space:nowrap">{{y.t}}</span></sc-for>
+</div>
+
+<div class="pf" style="max-width:1000px;margin:0 auto;background:#0d2519;padding:20px 22px">
+<p style="margin:0;font:13px 'Space Mono',monospace;color:#a9bfae">#{{card.no}} · {{card.pos}} · {{card.stat}}</p>
+<h3 style="margin:6px 0 8px;font-family:'Pixelify Sans',monospace;font-size:26px;line-height:1.1;font-weight:700">{{card.full}}</h3>
+<p style="margin:0 0 14px;max-width:68ch">{{card.sum}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;font:12px 'Space Mono',monospace">
+<sc-for list="{{card.stack}}" as="s" hint-placeholder-count="4"><span style="border:2px solid #2f6b45;padding:1px 6px">{{s}}</span></sc-for>
+</div>
+</div>
+
+<div style="max-width:1000px;margin:56px auto 0">
+<h3 style="margin:0 0 6px;font-family:'Pixelify Sans',monospace;font-size:22px;font-weight:700">Misc</h3>
+<p style="margin:0;max-width:60ch">Competitive track &amp; field and soccer athlete at state and national level. I love Black Clover.</p>
+</div>
+</section>
+
+<section style="padding:72px 32px 0">
+<div id="contact" data-sec="contact" style="display:flex;align-items:flex-end;justify-content:center;gap:12px">
+<h2 style="margin:0;font-family:'Pixelify Sans',monospace;font-size:40px;line-height:1.05;font-weight:700">&lt;contact/&gt;</h2>
+<span class="{{flagGoal}}" aria-hidden="true"><svg viewBox="0 0 9 16" class="px" style="width:18px;height:32px;display:block"><sc-for list="{{flag}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg></span>
+</div>
+<p style="margin:10px 0 0;text-align:center;color:#a9bfae;font:14px 'Space Mono',monospace">every ball in the net is a link</p>
+<div aria-hidden="true" style="position:relative;margin:96px auto 0;width:min(720px,100%);height:250px;border:3px solid rgba(238,243,232,.4);border-bottom:0">
+<div style="position:absolute;left:50%;top:-60px;width:180px;height:57px;border:3px solid rgba(238,243,232,.4);border-bottom:0;border-radius:90px 90px 0 0;transform:translateX(-50%)"></div>
+<div style="position:absolute;left:50%;bottom:0;width:46%;height:100px;border:3px solid rgba(238,243,232,.4);border-bottom:0;transform:translateX(-50%)"></div>
+<div style="position:absolute;left:50%;top:84px;width:8px;height:8px;background:#eef3e8;transform:translateX(-50%)"></div>
+</div>
+</section>
+
+<svg viewBox="0 0 6 13" class="px" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:24px;height:52px"><sc-for list="{{corner}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg>
+<svg viewBox="0 0 6 13" class="px" aria-hidden="true" style="position:absolute;right:0;bottom:0;width:24px;height:52px;transform:scaleX(-1)"><sc-for list="{{corner}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg>
+</div>
+
+<div style="display:flex;justify-content:center;padding:0 16px 40px">
+<div style="position:relative;width:min(560px,100%);border-left:10px solid #eef3e8;border-right:10px solid #eef3e8;border-bottom:10px solid #eef3e8;background:repeating-linear-gradient(0deg,rgba(238,243,232,.22) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(238,243,232,.22) 0 2px,transparent 2px 14px),#081a10;padding:28px 12px 22px;display:flex;justify-content:center;flex-wrap:wrap;gap:18px 30px">
+<sc-for list="{{balls}}" as="b" hint-placeholder-count="4">
+<a class="gb" href="{{b.href}}"><svg viewBox="0 0 7 7" class="px" aria-hidden="true" style="width:42px;height:42px;display:block"><sc-for list="{{b.px}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{p.fill}}"></path></sc-for></svg><span style="background:#081a10;padding:0 4px">{{b.label}}</span></a>
+</sc-for>
+</div>
+</div>
+<p style="margin:0 0 24px;text-align:center;font-size:13px;color:#a9bfae">resume and email balls link up once those are added · last updated Dec 2026</p>
+
+<footer style="position:fixed;left:0;right:0;bottom:0;z-index:6;background:#081a10;border-top:2px solid #2f6b45">
+<div style="max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px 'Space Mono',monospace">
+<span>&lt;emeka/&gt;</span>
+<span><span style="color:#54e399">●</span> {{sec}}</span>
+<span>Tulsa · {{now}}</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.rm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    this.fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const start = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }).format(new Date());
+    const dim = (t) => ({ k: "text", t: t, col: "#8fa595" });
+    this.setState({ log: [dim("emeka@pitch · session started " + start), dim("type 'help' to see commands"), dim("tab completes · ↑/↓ for history")], now: this.fmt.format(new Date()) });
+    this.tick = setInterval(() => this.setState({ now: this.fmt.format(new Date()) }), 1000);
+    const phrases = ["Chukwuemeka\nObinna", "Emeka"];
+    if (this.rm) {
+      this.setState({ typed: phrases[0] });
+    } else {
+      let p = 0, i = 0, del = false;
+      const step = () => {
+        const s = phrases[p];
+        if (!del) {
+          i++;
+          if (i >= s.length) { del = true; this.setState({ typed: s }); this.tt = setTimeout(step, 1800); return; }
+        } else {
+          i--;
+          if (i <= 0) { del = false; p = (p + 1) % phrases.length; this.setState({ typed: "" }); this.tt = setTimeout(step, 450); return; }
+        }
+        this.setState({ typed: s.slice(0, i) });
+        this.tt = setTimeout(step, del ? 45 : 95);
+      };
+      this.tt = setTimeout(step, 400);
+    }
+    if (window.IntersectionObserver) {
+      this.io = new IntersectionObserver((es) => {
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const id = e.target.getAttribute("data-sec");
+          this.setState((st) => ({ seen: Object.assign({}, st && st.seen, { [id]: true }), sec: id }));
+        });
+      }, { threshold: 0.6 });
+      this.wait = setTimeout(() => document.querySelectorAll("[data-sec]").forEach((el) => this.io.observe(el)), 60);
+    }
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick);
+    clearTimeout(this.tt);
+    clearTimeout(this.wait);
+    if (this.io) this.io.disconnect();
+  }
+  data() {
+    if (this._d) return this._d;
+    const build = (rows, pal) => {
+      const by = {};
+      rows.forEach((r, y) => {
+        let x = 0;
+        while (x < r.length) {
+          const c = r[x];
+          let n = 1;
+          while (x + n < r.length && r[x + n] === c) n++;
+          if (c !== ".") by[c] = (by[c] || "") + "M" + x + " " + y + "h" + n + "v1h-" + n + "z";
+          x += n;
+        }
+      });
+      return Object.keys(by).map((k) => ({ d: by[k], fill: pal[k] }));
+    };
+    const top = [".....hhhh.....", "....hhhhhh....", "....hhhhsss...", "....hhsssess..", "....hssssss...", ".....ssss.....", "......ss......", "....jjjjjj....", "...jjjjjjjj..."];
+    const idle = top.concat(["..sjjjjjjjjs..", "..sjjjjjjjjs..", "..s.jjjjjj.s..", "....jjjjjj....", "....wwwwww....", "....ww..ww....", "....ss..ss....", "....kk..kk....", "....kk..kk....", "...bbb..bbb..."]);
+    const kick = top.concat([".ssjjjjjjjj...", "...jjjjjjjjss.", "....jjjjjj....", "....jjjjjj....", "....wwwwwww...", "....ww...wwss.", "....ss.....kk.", "....kk.....kbb", "....kk........", "...bbb........"]);
+    const A = { h: "#1b120c", s: "#8a5a3a", e: "#1b120c", j: "#f5b041", w: "#eef3e8", k: "#f5b041", b: "#111111" };
+    const B = { h: "#3a2414", s: "#c98d5e", e: "#2a1a0e", j: "#eef3e8", w: "#1b2a22", k: "#eef3e8", b: "#111111" };
+    const ball = ["..www..", ".wwbww.", "wwbbbww", "wbwbwbw", "wwbwbww", ".wwwww.", "..www.."];
+    const flag = ["pRRYYRR..", "pRRYYRR..", "pYYRRYY..", "pYYRRYY..", "pRRYYRR..", "pRRYYRR..", "p........", "p........", "p........", "p........", "p........", "p........", "p........", "p........", "p........", "p........"];
+    const corner = ["pAAAAA", "pAAAA.", "pAAA..", "pAA...", "pA....", "p.....", "p.....", "p.....", "p.....", "p.....", "p.....", "p.....", "p....."];
+    const bx = [140, 520, 920, 1300];
+    const by = [[230, 450, 670], [170, 363, 557, 750], [170, 363, 557, 750], [230, 450, 670]];
+    const bgE = [], bgP = [], bgN = [];
+    by.forEach((ys, l) => ys.forEach((y) => bgN.push({ x: bx[l] - 5, y: y - 5 })));
+    for (let l = 0; l < 3; l++) {
+      by[l].forEach((y1, i) => by[l + 1].forEach((y2, j) => {
+        const e = { x1: bx[l], y1: y1, x2: bx[l + 1], y2: y2, d: (l * 0.8) + "s" };
+        bgE.push(e);
+        if ((i + j) % 3 === 0) bgP.push(e);
+      }));
+    }
+    const L = [
+      [{ x: 6, y: 50, id: "site" }],
+      [{ x: 28, y: 14 }, { x: 28, y: 38, id: "cli" }, { x: 28, y: 62, id: "feed" }, { x: 28, y: 86 }],
+      [{ x: 52, y: 24 }, { x: 52, y: 50, id: "food" }, { x: 52, y: 76 }],
+      [{ x: 78, y: 20, id: "stock" }, { x: 78, y: 50, id: "koala" }, { x: 78, y: 80 }]
+    ];
+    const fE = [], fP = [], open = [];
+    L.forEach((nodes) => nodes.forEach((n) => { if (!n.id) open.push({ x: n.x + "%", y: n.y + "%" }); }));
+    for (let l = 0; l < 3; l++) {
+      L[l].forEach((a) => L[l + 1].forEach((b) => {
+        const e = { x1: a.x, y1: a.y, x2: b.x, y2: b.y, d: (l * 0.8) + "s" };
+        fE.push(e);
+        if (a.id && b.id) fP.push(e);
+      }));
+    }
+    const ballsRaw = [
+      { label: "GitHub", href: "https://github.com/ChukwuemekaCoder", c: "#24292f" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/emeka-obinna12/", c: "#0a66c2" },
+      { label: "Resume", href: "#contact", c: "#2bb673" },
+      { label: "Email", href: "#contact", c: "#f5b041" }
+    ];
+    this._d = {
+      build: build,
+      pAi: build(idle, A), pAk: build(kick, A), pBi: build(idle, B), pBk: build(kick, B),
+      ball: build(ball, { w: "#f4f4ee", b: "#1a1a1a" }),
+      flag: build(flag, { p: "#cfd8cf", R: "#e0453a", Y: "#f5d33a" }),
+      corner: build(corner, { p: "#cfd8cf", A: "#f5b041" }),
+      bgE: bgE, bgP: bgP, bgN: bgN, fE: fE, fP: fP, open: open,
+      balls: ballsRaw.map((b) => ({ label: b.label, href: b.href, px: build(ball, { w: "#f4f4ee", b: b.c }) })),
+      layers: [{ x: "6%", t: "input · GK" }, { x: "28%", t: "hidden · DEF" }, { x: "52%", t: "hidden · MID" }, { x: "78%", t: "output · ATT" }],
+      help: [["ls", "list sections"], ["cd <section>", "jump down the pitch"], ["cat about.md", "read about"], ["whois", "contact info"], ["stack", "tech stack"], ["lineup", "projects as a 4-3-3"], ["resume", "open resume.pdf"], ["clear", "clear terminal"], ["sudo hire-me", ";)"]],
+      lsMap: { "about.md": "cat about.md", "news/": "cd news", "formation/": "cd formation", "stack.toml": "stack", "contact/": "cd contact", "resume.pdf": "resume" },
+      cmds: ["help", "ls", "cd about", "cd news", "cd formation", "cd contact", "cat about.md", "whois", "stack", "lineup", "resume", "clear", "sudo hire-me"],
+      shirt: ["..jj..jj..", ".jjjjjjjj.", "jjjjjjjjjj", "jjjjjjjjjj", "..jjjjjj..", "..jjjjjj..", "..jjjjjj..", "..jjjjjj.."],
+      P: [
+        { id: "site", no: "1", pos: "Goalkeeper", x: "6%", y: "50%", name: "This site", full: "This site", stat: "Lighthouse 100 on every page", sum: "The portfolio you are on: Astro, TypeScript and Tailwind, deployed on Vercel at emxkka.dev.", stack: ["Astro", "TypeScript", "Tailwind", "Vercel"] },
+        { id: "cli", no: "4", pos: "Centre-back", x: "28%", y: "38%", name: "News CLI", full: "Google News CLI", stat: "Deployed", sum: "A Node.js command-line tool that pulls Google News headlines over RSS.", stack: ["Node.js", "rss-parser"] },
+        { id: "feed", no: "5", pos: "Centre-back", x: "28%", y: "62%", name: "Changelog", full: "AI Model Changelog Feed", stat: "Deployed", sum: "A Flask app that gathers the changelogs of OpenAI, Anthropic, Google and Mistral into one RSS feed.", stack: ["Flask", "RSS"] },
+        { id: "food", no: "8", pos: "Central midfield", x: "52%", y: "50%", name: "Food Bank", full: "Food Bank Management Platform", stat: "61 pytest tests", sum: "A full-stack management platform for a food bank, with email notifications through SendGrid.", stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "React + TS", "shadcn/ui", "SendGrid"] },
+        { id: "stock", no: "11", pos: "Left wing", x: "78%", y: "20%", name: "Sentiment", full: "Stock Sentiment Analyzer", stat: "Deployed on Vercel", sum: "Reads the market mood on a stock with the Gemini API, structured output and Google Search grounding.", stack: ["Gemini API", "Search grounding", "Vercel serverless"] },
+        { id: "koala", no: "9", pos: "Striker", x: "78%", y: "50%", name: "Koala", full: "Koala", stat: "77 pytest tests", sum: "Degree-audit and schedule optimizer for ORU students, built as a constraint-satisfaction problem: backtracking over time conflicts, prerequisite chains, program priority and credit-hour bounds.", stack: ["FastAPI", "Docker", "Supabase", "Redis", "React + TS", "GitHub Actions"] }
+      ]
+    };
+    return this._d;
+  }
+  run(raw) {
+    const D = this.data();
+    const cmd = (raw || "").trim();
+    const low = cmd.toLowerCase();
+    const parts = low.split(/\s+/);
+    const c = parts[0];
+    const arg = parts.slice(1).join(" ");
+    const T = (t, col) => ({ k: "text", t: t, col: col || "#eef3e8" });
+    const KV = (key, val) => ({ k: "kv", key: key, val: val });
+    const out = [{ k: "cmd", t: cmd }];
+    const go = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: this.rm ? "auto" : "smooth", block: "start" }); };
+    const secs = { about: "about", news: "news", formation: "formation", contact: "contact", goal: "contact", "news/": "news", "formation/": "formation", "contact/": "contact" };
+    if (!cmd) {
+    } else if (c === "help") {
+      out.push(T("available commands:"));
+      D.help.forEach((h) => out.push({ k: "help", c: h[0], d: h[1] }));
+    } else if (c === "ls") {
+      out.push({ k: "ls", items: Object.keys(D.lsMap) });
+    } else if (c === "cd") {
+      const id = secs[arg];
+      if (id) { out.push(T("→ heading down the pitch to " + id, "#8ff0bd")); go(id); }
+      else out.push(T("cd: no such section: " + (arg || "(none)") + ". try ls.", "#ff8a7a"));
+    } else if (c === "cat") {
+      if (arg === "about.md") out.push(T("CS major at Oral Roberts University, minors in Math and Economics. I build backend AI systems and do ML research. Seeking summer 2027 internships."));
+      else if (arg === "stack.toml") return this.run("stack");
+      else out.push(T("cat: " + (arg || "(none)") + ": no such file", "#ff8a7a"));
+    } else if (c === "whois") {
+      out.push(KV("name", "Chukwuemeka \"Emeka\" Obinna"), KV("github", "github.com/ChukwuemekaCoder"), KV("linkedin", "linkedin.com/in/emeka-obinna12"), KV("based", "Tulsa, OK"));
+    } else if (c === "stack") {
+      out.push(KV("languages", "Python · TypeScript · JavaScript"), KV("backend", "FastAPI · Express · Node.js · PostgreSQL · Redis"), KV("frontend", "React · Vite · Astro · Tailwind"), KV("infra", "Docker · AWS · Vercel · GitHub Actions"));
+    } else if (c === "lineup") {
+      out.push(T("GK   #1  this site"), T("DEF  #4  news cli · #5 changelog feed"), T("MID  #8  food bank platform"), T("ATT  #11 stock sentiment · #9 koala"));
+    } else if (c === "resume") {
+      out.push(T("resume.pdf is not uploaded yet. try whois.", "#d9c38f"));
+    } else if (c === "var") {
+      out.push(T("VAR check complete. no offside. the goal stands.", "#8ff0bd"));
+    } else if (low === "sudo hire-me") {
+      out.push(T("transfer request received. talks open at linkedin.com/in/emeka-obinna12", "#8ff0bd"));
+    } else if (c !== "clear") {
+      out.push(T(c + ": command not found. try help.", "#ff8a7a"));
+    }
+    this.setState((st) => {
+      const s = st || {};
+      return { log: c === "clear" ? [] : (s.log || []).concat(out), hist: cmd ? (s.hist || []).concat(cmd) : (s.hist || []), hi: -1, inp: "" };
+    }, () => { const el = document.getElementById("tlog"); if (el) el.scrollTop = el.scrollHeight; });
+  }
+  renderVals() {
+    const D = this.data();
+    const st = this.state || {};
+    const seen = st.seen || {};
+    const sel = st.sel || "koala";
+    const fl = (k) => (seen[k] ? "flag up" : "flag");
+    const log = (st.log || []).map((l) => ({
+      isCmd: l.k === "cmd", isText: l.k === "text", isHelp: l.k === "help", isKv: l.k === "kv", isLs: l.k === "ls",
+      t: l.t, color: l.col || "#eef3e8", c: l.c, d: l.d, key: l.key, val: l.val,
+      run: l.k === "help" ? () => this.run(l.c === "cd <section>" ? "cd formation" : l.c) : null,
+      items: l.k === "ls" ? l.items.map((n) => ({ n: n, run: () => this.run(D.lsMap[n]) })) : []
+    }));
+    const toks = D.P.map((p) => {
+      const on = p.id === sel;
+      return Object.assign({}, p, {
+        cls: on ? "tok on" : "tok",
+        pressed: on ? "true" : "false",
+        shirt: D.build(D.shirt, { j: on ? "#f5b041" : "#eef3e8" }),
+        pick: () => this.setState({ sel: p.id })
+      });
+    });
+    return {
+      typed: st.typed || "",
+      log: log,
+      inp: st.inp || "",
+      onInp: (e) => this.setState({ inp: e.target.value }),
+      onKey: (e) => {
+        const s = this.state || {};
+        if (e.key === "Enter") { e.preventDefault(); this.run(s.inp || ""); }
+        else if (e.key === "Tab") {
+          e.preventDefault();
+          const v = (s.inp || "").toLowerCase();
+          const m = D.cmds.filter((x) => x.indexOf(v) === 0);
+          if (v && m.length) this.setState({ inp: m[0] });
+        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          const h = s.hist || [];
+          if (!h.length) return;
+          e.preventDefault();
+          let i = s.hi == null || s.hi < 0 ? h.length : s.hi;
+          i = e.key === "ArrowUp" ? Math.max(0, i - 1) : Math.min(h.length, i + 1);
+          this.setState({ hi: i, inp: h[i] || "" });
+        }
+      },
+      quick: ["help", "ls", "cd formation", "whois"].map((c) => ({ c: c, run: () => this.run(c) })),
+      pAi: D.pAi, pAk: D.pAk, pBi: D.pBi, pBk: D.pBk,
+      ball: D.ball, flag: D.flag, corner: D.corner,
+      bgE: D.bgE, bgP: D.bgP, bgN: D.bgN, fE: D.fE, fP: D.fP, open: D.open, layers: D.layers, balls: D.balls,
+      toks: toks,
+      card: D.P.filter((p) => p.id === sel)[0],
+      flagAbout: fl("about"), flagNews: fl("news"), flagForm: fl("formation"), flagGoal: fl("contact"),
+      rollNews: seen.news ? "roll go" : "roll",
+      sec: st.sec || "kickoff",
+      now: st.now || ""
+    };
+  }
+}
+</script>
+</body>
+</html>

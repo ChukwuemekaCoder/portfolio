@@ -1,0 +1,22 @@
+---
+// A pixel sprite as static SVG. Decorative: the surrounding element carries any
+// accessible label.
+import SpritePaths from './SpritePaths.astro';
+import { sprites, type SpriteName } from '../data/sprites';
+
+interface Props {
+  name: SpriteName;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const { rows } = sprites[name];
+---
+
+<svg
+  viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+  shape-rendering="crispEdges"
+  class={className}
+  aria-hidden="true"
+>
+  <SpritePaths name={name} />
+</svg>

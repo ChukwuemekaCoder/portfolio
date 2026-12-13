@@ -26,9 +26,11 @@ const linkList = [
 const isTodo = (s?: string) => !s || s.includes('TODO');
 ---
 
-<article class="flex gap-4 desk:gap-5">
-  <div class="min-w-0 flex-1">
-    <Heading class="text-lg leading-snug font-semibold">{title}</Heading>
+<!-- Below 640px the thumbnail sits beside the title and meta only, so the rest of
+     the card gets the full width. From 640px it has its own column. -->
+<article class="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-4 desk:gap-x-5">
+  <div class="min-w-0">
+    <Heading class="font-sans text-lg leading-snug font-semibold">{title}</Heading>
 
     <!-- Meta line: date | context | tags. Each item draws its own divider on its left
          edge; the row is shifted left by one divider slot and clipped, so an item that
@@ -44,7 +46,9 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
         </span>
       </p>
     </div>
+  </div>
 
+  <div class="col-span-2 row-start-2 min-w-0 sm:col-span-1">
     <p class="mt-2 leading-relaxed">{summary}</p>
 
     {full && (
@@ -52,7 +56,7 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
         {Content && <Content />}
         <ul class="flex flex-wrap gap-1.5" aria-label={`${title} stack`}>
           {stack.map((s) => (
-            <li class="rounded bg-pill px-1.5 py-0.5 font-mono text-xs text-fg">{s}</li>
+            <li class="bg-pill px-1.5 py-0.5 font-mono text-xs text-fg">{s}</li>
           ))}
         </ul>
       </div>
@@ -76,13 +80,13 @@ const isTodo = (s?: string) => !s || s.includes('TODO');
       src={thumbnail}
       alt={thumbnailAlt ?? `Screenshot of ${title}`}
       width={288}
-      class="aspect-[4/3] w-24 shrink-0 self-start rounded-xl border border-line object-cover sm:w-28 desk:w-36"
+      class="col-start-2 row-start-1 aspect-[4/3] w-24 self-start border border-line object-cover sm:row-span-2 sm:w-28 desk:w-36"
     />
   ) : (
     <div
       role="img"
       aria-label={`Thumbnail placeholder for ${title} (TODO)`}
-      class="grid aspect-[4/3] w-24 shrink-0 place-items-center self-start rounded-xl border border-dashed border-line bg-pill p-1 text-center text-xs text-muted sm:w-28 desk:w-36"
+      class="col-start-2 row-start-1 grid aspect-[4/3] w-24 place-items-center self-start border border-dashed border-line bg-pill p-1 text-center text-xs text-muted sm:row-span-2 sm:w-28 desk:w-36"
     >
       TODO: thumbnail
     </div>

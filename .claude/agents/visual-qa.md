@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: Visual QA for the portfolio site. Builds it, takes full-page headless Chrome screenshots of every page in dark, light and 500px mobile, plus scrolled shots, and reports layout breaks, overflow, unreadable text, broken sticky behavior and anything contradicting CLAUDE.md's layout. Use after each milestone.
+description: Visual QA for the portfolio site. Builds it, takes headless Chrome screenshots of every page at desktop and 390px (full page, first viewport, scrolled), and reports layout breaks, overflow, unreadable text, broken sticky behavior and anything contradicting CLAUDE.md's layout. Use after each milestone.
 tools: Bash, Read, Glob, Grep
 model: sonnet
 ---
@@ -11,57 +11,22 @@ You do visual QA on Emeka's Astro portfolio site. You **don't edit any files** i
 
 1. **Build:** run `npm run build`. If it fails, stop and report the error. Nothing can be checked without a build.
 
-2. **Screenshot:** run `node .claude/scripts/screenshots.mjs`. It serves `dist/` itself and drives the installed Google Chrome. Don't start `astro preview`. For every built route it writes:
-   - `<page>-dark.png`, `<page>-light.png`: full page, 1440px wide, dark and light theme (via `prefers-color-scheme`)
-   - `<page>-mobile.png`: full page, 500px wide, dark
-   - `<page>-dark-scrolled.png`, `<page>-light-scrolled.png`: 1440×900 viewport after scrolling 700px. These exist only when the page is tall enough to scroll, and they're how you judge sticky behavior.
+2. **Screenshot:** run `node .claude/scripts/screenshots.mjs`. It serves `dist/` itself and drives the installed Google Chrome. Don't start `astro preview`. It loads each page with the site's pause setting on, and for every built route writes, at `desktop` (1440px) and `mobile` (390px):
+   - `<page>-<variant>.png`: full page
+   - `<page>-<variant>-first.png`: the first viewport
+   - `<page>-<variant>-scrolled.png`: the viewport after scrolling 700px (only when the page is tall enough), which is how you judge the sticky nav and fixed status bar.
 
-   It prints a JSON report with the output folder, each file path, `horizontalOverflow`, `scrollHeight` and the theme the page actually applied.
+   It prints a JSON report with the output folder, each file path, `horizontalOverflow` and `scrollHeight`.
 
-3. **Check the JSON first:**
-   - `horizontalOverflow: true` is always a problem.
-   - A `theme` that doesn't match the variant (e.g. `light` in a dark shot) means the theme script is broken.
+3. **Check the JSON first:** `horizontalOverflow: true` is always a problem.
 
-4. **Look at every screenshot** with Read, one by one. Check each against the items below and against CLAUDE.md's "What to borrow from pbb.sh" and "Pages" sections (read CLAUDE.md first).
-   - **Layout breaks:**
-     - overlapping elements
-     - content escaping the rounded card
-     - misaligned columns
-     - collapsed or zero-height sections
-     - huge unintended gaps
-     - images distorted or missing
-   - **Overflow:**
-     - text or chips cut off or running past their container
-     - horizontal scroll
-     - long words or URLs not wrapping
-     - internal scroll panels clipping in a way that hides that more content exists
-   - **Unreadable text:**
-     - low contrast against its background in either theme
-     - text over busy areas
-     - text too small at 500px
-     - chips whose label blends into their tint
-   - **Sticky behavior (desktop scrolled shots):**
-     - the sidebar stays in view
-     - the page title, gradient bar, nav and theme toggle stay pinned at the top
-     - content scrolling under the header must not show through or poke out above it in a jarring way, such as half-cut lines of text sitting on top of the title area
-   - **Mobile (500px):**
-     - the sidebar collapses into a compact header above the content
-     - the nav is a horizontal row
-     - the scroll panels (News, Selected Projects) become normal page flow with no inner scrolling
-     - nothing is wider than the screen
-   - **Brief contradictions**, for example:
-     - the card isn't one rounded container on a darker page
-     - the sidebar isn't on the left at desktop
-     - the nav lists the current page
-     - the title bar isn't an amber → blue gradient
-     - a section heading lacks its emoji or accent underline
-     - org chips missing their tint or border
-     - the news date pill isn't monospace
-     - project cards missing a meta line or thumbnail
-     - the timeline missing org nodes
-     - the filters box missing
-     - the footer is inside the card or missing "Last updated on …"
-   - **Placeholders:** visible `TODO`s are expected and fine; don't report them. Placeholder pages for milestones that haven't been built yet only need the shell (card, sidebar, header) to be correct.
+4. **Look at every screenshot** with Read, one by one. Read CLAUDE.md first ("Theme: Matchday (pixel)", which replaces the pbb.sh look, the milestone in "Build order", and "Pages"), and compare with `design/pitch-demo.dc.html`.
+   - **Layout breaks:** overlapping elements, content crossing the chalk touchlines, misaligned columns, collapsed sections, huge unintended gaps.
+   - **Overflow:** text or chips cut off or running past their container, horizontal scroll, long words not wrapping.
+   - **Unreadable text:** low contrast, text lost in the background network or stripes, text too small at 390px.
+   - **Sticky and fixed:** the top nav stays pinned and content doesn't show through it; the status bar stays at the bottom and hides no content at the end of the page. In full-page shots, fixed elements may land mid-image; judge them from the viewport shots.
+   - **Mobile (390px):** single column, nav fits, the News and Selected Projects panels are normal page flow, nothing wider than the screen.
+   - **Placeholders:** visible `TODO`s are expected and fine; don't report them. Sections that belong to a later milestone only need to work and use the theme's colors.
 
 ## Report format
 Return only this, in plain text:

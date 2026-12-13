@@ -23,19 +23,18 @@ const block = (sel) =>
         .matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g),
     ].map((m) => [m[1], m[2]]),
   );
-const t = { ...block(':root'), ...block('.dark') };
+const t = block(':root');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   html,body{margin:0;width:1200px;height:630px;background:${t.page};}
   body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center;}
-  .card{box-sizing:border-box;width:1120px;height:550px;border-radius:40px;background:${t.card};
+  .card{box-sizing:border-box;width:1120px;height:550px;background:${t.card};
     border:2px solid ${t.border};padding:88px 96px;display:flex;flex-direction:column;justify-content:center;}
   h1{margin:0;font-size:84px;line-height:1.05;letter-spacing:-0.02em;color:${t.text};}
   h1 .first{font-weight:300} h1 .last{font-weight:800}
   .nick{margin-top:14px;font-size:34px;color:${t.muted};}
-  .bar{margin-top:40px;width:140px;height:12px;border-radius:99px;
-    background:linear-gradient(to right,${t['accent-amber']},${t['accent-blue']});}
+  .bar{margin-top:40px;width:140px;height:12px;    background:linear-gradient(to right,${t['accent-amber']} 50%,${t.text} 50%);}
   .line{margin-top:40px;font-size:31px;white-space:nowrap;color:${t.text};}
 </style></head><body><div class="card">
   <h1><span class="first">${esc(profile.firstName)}</span> <span class="last">${esc(profile.lastName)}</span></h1>

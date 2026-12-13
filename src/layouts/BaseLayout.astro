@@ -1,6 +1,19 @@
 ---
 import '../styles/global.css';
+import '@fontsource/jersey-10/latin-400.css';
+import '@fontsource/pixelify-sans/latin-500.css';
+import '@fontsource/pixelify-sans/latin-700.css';
+import '@fontsource/space-mono/latin-400.css';
+import '@fontsource/space-mono/latin-700.css';
+import '@fontsource-variable/inter/wght.css';
+import pixelFont from '@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2?url';
+import nameFont from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import monoFont from '@fontsource/space-mono/files/space-mono-latin-400-normal.woff2?url';
+import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Shell from '../components/Shell.astro';
+import TopNav from '../components/TopNav.astro';
+import StatusBar from '../components/StatusBar.astro';
+import PitchBackground from '../components/PitchBackground.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
 
@@ -9,13 +22,16 @@ interface Props {
   title: string;
   /** Per-page meta description; falls back to the site description. */
   description?: string;
+  /** Section named in the status bar at the top of the page. */
+  section: string;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, section } = Astro.props;
+// The home page brings its own hero (and h1); other pages get a title.
+const hasHero = Astro.slots.has('hero');
 
 const pageTitle = title === 'About' ? site.title : `${title} | ${site.title}`;
 
-// Absolute URLs need `site` (astro.config.mjs), which waits on the domain
-// decision. Until then canonical is omitted and OG URLs are root-relative.
+// Absolute URLs come from `site` (astro.config.mjs).
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const ogImage = abs('/og.png');
@@ -27,7 +43,7 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,33 +66,38 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
-    <!-- Apply theme before first paint: stored choice → system preference → dark. -->
+    <meta name="color-scheme" content="dark" />
+    <!-- Before first paint: mark JS as available and apply a remembered pause. -->
     <script is:inline>
-      (function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem('theme');
-        } catch (e) {}
-        var light =
-          stored === 'light' ||
-          (stored === null && window.matchMedia('(prefers-color-scheme: light)').matches);
-        document.documentElement.classList.toggle('dark', !light);
-      })();
+      document.documentElement.dataset.js = '';
+      try {
+        if (localStorage.getItem('motion') === 'paused')
+          document.documentElement.dataset.paused = '';
+      } catch (e) {}
     </script>
+    {[nameFont, pixelFont, monoFont, bodyFont].map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
   </head>
-  <body class="min-h-dvh px-3 py-3 font-sans desk:px-6 desk:py-8">
+  <body class="relative min-h-dvh pb-11 font-sans">
     <a
       href="#main"
-      class="sr-only rounded-md bg-card px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      class="sr-only bg-night px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
     >
       Skip to content
     </a>
+    <PitchBackground />
+    <TopNav />
     <Shell>
-      <PageHeader title={title} />
-      <div class="pt-6">
-        <slot />
+      <slot name="hero" />
+      <div class="max-w-[900px] px-5 pb-12 desk:px-8">
+        {!hasHero && <PageHeader title={title} />}
+        <div class="pt-8">
+          <slot />
+        </div>
       </div>
     </Shell>
     <footer class="py-6 text-center text-sm text-muted">Last updated on {lastUpdated}</footer>
+    <StatusBar section={section} />
   </body>
 </html>
