@@ -5,7 +5,6 @@ summary: Aggregates RSS feeds from OpenAI, Anthropic, Google and Mistral into on
 context: Personal project
 tags: [Tools, Backend]
 stack: [Flask, RSS]
-featured: false
 order: 4
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links: {} # TODO: github

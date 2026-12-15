@@ -1,19 +1,12 @@
 ---
-// Vertical timeline for one section of the Experience page. Each node is the
-// org's logo (or its monogram until a logo is added); each entry shows the role
-// in bold, an org chip, muted dates, then "**Focus area**: description".
-import { Image } from 'astro:assets';
-import { getCollection, type CollectionEntry } from 'astro:content';
+// One compact timeline: education, work and leadership in a single list. Each
+// entry is the role, the org chip and muted dates, then at most two bullets.
+import { getCollection } from 'astro:content';
 import OrgChip from './OrgChip.astro';
 import { orgs } from '../data/orgs';
 import { known } from '../lib/known';
 
-interface Props {
-  kind: CollectionEntry<'experience'>['data']['kind'];
-}
-const entries = (await getCollection('experience', (e) => e.data.kind === Astro.props.kind)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 
 // No `end` = ongoing ("Since 2015"). Unknown ("TODO") parts are left out.
 const dates = ({ start, end }: { start: string; end?: string }) => {
@@ -22,46 +15,60 @@ const dates = ({ start, end }: { start: string; end?: string }) => {
 };
 ---
 
-<ol class="relative ml-4 border-l-2 border-line">
+<ol class="timeline">
   {entries.map(({ data }) => {
-    const org = orgs[data.org];
     const label = dates(data);
     return (
-      <li class="relative pb-8 pl-8 last:pb-0">
-        <span
-          aria-hidden="true"
-          class="timeline-node absolute top-0 -left-[1.0625rem] grid size-8 place-items-center overflow-hidden border-2 border-card text-sm font-bold"
-          style={org.color ? `--org: ${org.color}` : undefined}
-        >
-          {org.logo ? (
-            <Image src={org.logo} alt="" width={32} height={32} class="size-full object-contain" />
-          ) : (
-            org.name.charAt(0)
-          )}
-        </span>
+      <li class="relative pb-6 pl-6 last:pb-0">
+        <span aria-hidden="true" class="node"></span>
         {known(data.role) ? (
-          <h3 class="leading-snug">
-            <strong class="font-semibold">{data.role}</strong>
-          </h3>
+          <h3 class="leading-snug">{data.role}</h3>
         ) : (
-          <h3 class="sr-only">{org.name}</h3>
+          <h3 class="sr-only">{orgs[data.org].name}</h3>
         )}
-        <p class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1">
+        <p class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted">
           <OrgChip id={data.org} />
           {data.via && (
             <>
-              <span class="text-sm text-muted">via</span>
+              <span>via</span>
               <OrgChip id={data.via} />
             </>
           )}
+          {label && <span class="ml-1">{label}</span>}
         </p>
-        {label && <p class="mt-1 text-sm text-muted">{label}</p>}
-        {known(data.description) && (
-          <p class="mt-2 leading-relaxed">
-            {data.focus && <strong class="font-semibold">{data.focus}:</strong>} {data.description}
-          </p>
-        )}
+        <ul class="mt-2 space-y-1 text-[0.95rem]">
+          {data.bullets.map((b) => (
+            <li class="bullet">{b}</li>
+          ))}
+        </ul>
       </li>
     );
   })}
 </ol>
+
+<style>
+  .timeline {
+    position: relative;
+    margin-left: 4px;
+    border-left: 1px solid var(--border);
+  }
+  .node {
+    position: absolute;
+    top: 0.55rem;
+    left: -4.5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .bullet {
+    position: relative;
+    padding-left: 16px;
+  }
+  .bullet::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+</style>

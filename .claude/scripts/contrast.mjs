@@ -1,24 +1,21 @@
 #!/usr/bin/env node
-// WCAG AA contrast check for the design tokens and org chips.
-// Reads tokens from src/styles/global.css (:root, night only) and brand colors from src/data/orgs.ts, so it stays in sync with the source.
-// Exit code 1 if any pair is below its threshold.
+// WCAG AA contrast check for the Oat theme: design tokens, the amber wash on
+// stack tiles, buttons and org chips. Reads tokens from src/styles/global.css
+// (:root, light only) and brand colors from src/data/orgs.ts, so it stays in
+// sync with the source. Exit code 1 if any pair is below its threshold.
 //
 // Usage: node .claude/scripts/contrast.mjs [--extra fg,bg,label ...]
-//   --extra checks additional literal pairs (e.g. new tag-chip colors).
 
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync('src/styles/global.css', 'utf8');
 const orgsSrc = readFileSync('src/data/orgs.ts', 'utf8');
 
-function block(selector) {
-  const m = css.match(new RegExp(`(^|\\n)${selector}\\s*\\{([^}]*)\\}`));
-  if (!m) throw new Error(`No ${selector} block in global.css`);
-  return Object.fromEntries(
-    [...m[2].matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((x) => [x[1], x[2]]),
-  );
-}
-const t = block(':root');
+const root = css.match(/(^|\n):root\s*\{([^}]*)\}/);
+if (!root) throw new Error('No :root block in global.css');
+const t = Object.fromEntries(
+  [...root[2].matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((x) => [x[1], x[2]]),
+);
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -34,47 +31,45 @@ const check = (label, fg, bg, min = 4.5) => {
   const r = ratio(fg, bg);
   rows.push({ label, ratio: r.toFixed(2), min, pass: r >= min });
 };
-
-// Text tokens on every surface they appear on.
-for (const surface of ['page', 'stripe', 'card', 'night'])
-  for (const fg of ['text', 'muted', 'link', 'link-hover', 'mint'])
-    check(`${fg} on ${surface}`, hex(t[fg]), hex(t[surface]));
-check('text on pill', hex(t.text), hex(t.pill));
-check('muted on pill', hex(t.muted), hex(t.pill));
-check('ink on amber button', hex(t.ink), hex(t['accent-amber']));
-check('ink on hovered button', hex(t.ink), hex(t['link-hover']));
-for (const fg of [
-  'text',
-  'link-hover',
-  'term-dim',
-  'term-prompt',
-  'term-value',
-  'term-ok',
-  'term-err',
-])
-  check(`terminal ${fg}`, hex(t[fg]), hex(t.term));
-
-// Text on the bare pitch can cross the background network: composite each of
-// its colors at the SVG's opacity over both stripes.
-const opacity = Number(css.match(/--net-opacity:\s*([\d.]+)/)?.[1] ?? NaN);
-if (Number.isNaN(opacity)) throw new Error('Could not read --net-opacity');
-const overNetwork = ['net-edge', 'net-node', 'net-pulse'].flatMap((layer) =>
-  ['page', 'stripe'].map((surface) => [
-    `${layer} over ${surface}`,
-    mix(hex(t[layer]), hex(t[surface]), opacity),
-  ]),
-);
-for (const [where, bg] of overNetwork)
-  for (const fg of ['text', 'muted', 'link', 'link-hover', 'mint'])
-    check(`${fg} on ${where}`, hex(t[fg]), bg);
-
-// Chips: mirrors the color-mix rules in global.css (.org-chip / .tag-chip).
 const num = (re) => {
   const n = Number(css.match(re)?.[1] ?? NaN) / 100;
   if (Number.isNaN(n)) throw new Error(`Could not read a mix ratio: ${re}`);
   return n;
 };
-const orgFg = num(/\.org-chip\s*\{[^}]*var\(--org\)\s*(\d+)%,\s*white/);
+
+const page = hex(t.page);
+const card = hex(t.card);
+const text = hex(t.text);
+// The accent wash on stack tiles (--accent-wash: 12% accent over the surface).
+const wash = num(/--accent-wash:\s*color-mix\(in srgb, var\(--accent\)\s*(\d+)%/);
+
+// Text tokens on every surface they appear on.
+for (const [name, bg] of [
+  ['page', page],
+  ['card', card],
+])
+  for (const fg of ['text', 'muted', 'accent', 'green']) check(`${fg} on ${name}`, hex(t[fg]), bg);
+// Only the tile label (page text) sits on the wash.
+check('text on accent wash (hovered stack tile)', text, mix(hex(t.accent), card, wash));
+
+// Buttons.
+check('button text on primary button', hex(t['btn-fg']), hex(t['btn-bg']));
+check(
+  'button text on hovered primary button',
+  hex(t['btn-fg']),
+  mix(hex(t['btn-bg']), page, 0.82),
+);
+check('text on hovered outline button', text, mix(text, page, 0.08));
+check('text on page (loader, labels)', text, page);
+
+// Graphics (3:1): link balls, goal posts and the pitch lines are decorative, but
+// the balls must still be visible against the net.
+for (const k of ['ball-github', 'ball-linkedin', 'ball-cv'])
+  check(`${k} patch on ball`, hex(t[k]), hex(t['px-ball']), 3);
+check('ball outline on page', text, page, 3);
+
+// Org chips: mirrors the color-mix rules in global.css (.org-chip).
+const orgFg = num(/\.org-chip\s*\{[^}]*var\(--org\)\s*(\d+)%,\s*var\(--text\)/);
 const orgTint = num(
   /\.org-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--org\)\s*(\d+)%/,
 );
@@ -89,35 +84,11 @@ for (const [id, color] of orgColors) {
     ['', orgTint],
     [' hover', orgHover],
   ])
-    for (const [where, under] of [['page', hex(t.page)], ['card', hex(t.card)], ...overNetwork])
-      check(
-        `org ${id} (${color}) chip${state} on ${where}`,
-        mix(o, [255, 255, 255], orgFg),
-        mix(o, under, tint),
-      );
-}
-
-const tagsSrc = readFileSync('src/data/tags.ts', 'utf8');
-const tagFg = num(/\.tag-chip\s*\{[^}]*var\(--tag\)\s*(\d+)%,\s*white/);
-const tagTint = num(
-  /\.tag-chip\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
-);
-const tagPressed = num(
-  /\.tag-toggle\[aria-pressed='true'\]\s*\{[^}]*background-color:\s*color-mix\(in srgb, var\(--tag\)\s*(\d+)%/,
-);
-for (const m of tagsSrc.matchAll(/'?([\w/-]+)'?:\s*'(#[0-9a-fA-F]{6})'/g)) {
-  const [, tag, color] = m;
-  const c = hex(color);
-  for (const [state, tint] of [
-    ['', tagTint],
-    [' pressed', tagPressed],
-  ])
-    for (const [where, under] of [['page', hex(t.page)], ['card', hex(t.card)], ...overNetwork])
-      check(
-        `tag ${tag} (${color})${state} on ${where}`,
-        mix(c, [255, 255, 255], tagFg),
-        mix(c, under, tint),
-      );
+    check(
+      `org ${id} (${color}) chip${state} on page`,
+      mix(o, text, orgFg),
+      mix(o, page, tint),
+    );
 }
 
 const args = process.argv.slice(2);

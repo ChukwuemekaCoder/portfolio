@@ -1,0 +1,183 @@
+---
+// Sticky header: <emeka/> on the left, the pause button and a burger on the
+// right. The burger opens a row of section links under the bar. Without JS the
+// row is simply always shown.
+import Sprite from './Sprite.astro';
+import { navLinks, profile } from '../data/site';
+
+const mark = `<${profile.secondaryName.toLowerCase()}/>`;
+---
+
+<header class="site-header" data-header>
+  <div class="mx-auto flex h-14 max-w-[720px] items-center justify-between px-5">
+    <a href="#top" class="logo quiet" aria-label={`${profile.secondaryName}, back to top`}>{mark}</a>
+
+    <div class="flex items-center gap-2">
+      <!-- Hidden until the script can run it; nothing to pause under reduced motion. -->
+      <button
+        type="button"
+        data-motion-toggle
+        hidden
+        aria-label="Pause animations"
+        class="motion-toggle motion-reduce:hidden"
+      >
+        <Sprite name="pause" class="when-playing size-3" />
+        <Sprite name="play" class="when-paused size-3" />
+      </button>
+
+      <button
+        type="button"
+        class="burger"
+        data-burger
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="site-nav" class="site-nav" aria-label="Sections" data-nav>
+    <ul class="mx-auto flex max-w-[720px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-5">
+      {navLinks.map((link, i) => (
+        <li style={`--i: ${i}`}>
+          <a href={link.href} class="quiet nav-link" data-nav-link>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style is:global>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--page);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-weight: 500;
+    padding: 4px 0;
+  }
+
+  .motion-toggle,
+  .burger {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .motion-toggle:hover,
+  .burger:hover {
+    background: var(--accent-wash);
+  }
+  .motion-toggle[hidden] {
+    display: none;
+  }
+
+  /* Three lines that morph into an X. */
+  .burger {
+    position: relative;
+  }
+  .burger .bar {
+    grid-area: 1 / 1;
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 1px;
+    transition:
+      transform 0.25s ease-out,
+      opacity 0.2s ease-out;
+  }
+  .burger .bar:nth-child(1) {
+    transform: translateY(-6px);
+  }
+  .burger .bar:nth-child(3) {
+    transform: translateY(6px);
+  }
+  .burger[aria-expanded='true'] .bar:nth-child(1) {
+    transform: rotate(45deg);
+  }
+  .burger[aria-expanded='true'] .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .burger[aria-expanded='true'] .bar:nth-child(3) {
+    transform: rotate(-45deg);
+  }
+
+  /* The link row hangs under the bar; its links fade in one after another. */
+  .site-nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    padding-block: 8px;
+    background: var(--page);
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(0.72rem, 3.3vw, 0.9rem);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s ease-out,
+      visibility 0s linear 0.2s;
+  }
+  .site-nav li {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out;
+  }
+  .site-header.open .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .site-header.open .site-nav li {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease-out calc(var(--i) * 60ms + 60ms),
+      transform 0.3s ease-out calc(var(--i) * 60ms + 60ms);
+  }
+  .nav-link {
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .nav-link[aria-current='location'] {
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+  }
+
+  /* No JS: no burger, the row is always there. */
+  :root:not([data-js]) .burger {
+    display: none;
+  }
+  :root:not([data-js]) .site-nav {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    border-bottom: 0;
+  }
+  :root:not([data-js]) .site-nav li {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav li {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/header';
+</script>

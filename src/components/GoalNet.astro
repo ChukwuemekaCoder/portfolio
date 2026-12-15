@@ -22,16 +22,16 @@ const shots = places.flatMap((place) => {
 });
 ---
 
-<div data-shootout class="px-4 pb-2">
-  <nav aria-labelledby="contact" class="stage">
+<div data-shootout class="pb-2">
+  <nav aria-labelledby="contact-heading" class="stage">
     <div class="net" aria-hidden="true"></div>
 
     <span class="kicker" aria-hidden="true">
-      <Sprite name="kickerStand" class="stand" />
-      <Sprite name="kickerKick" class="kick" />
+      <Sprite name="kickerStand" class="stand px-outline" />
+      <Sprite name="kickerKick" class="kick px-outline" />
     </span>
     <span class="keeper" aria-hidden="true">
-      <Sprite name="keeper" />
+      <Sprite name="keeper" class="px-outline" />
     </span>
 
     <ul>
@@ -48,7 +48,7 @@ const shots = places.flatMap((place) => {
               ? {}
               : { target: '_blank', rel: 'noopener noreferrer' })}
           >
-            <Sprite name="ball" class="ball" />
+            <Sprite name="ball" class="ball px-outline" />
             <span class="label">{name}</span>
           </a>
         </li>
@@ -56,17 +56,17 @@ const shots = places.flatMap((place) => {
     </ul>
   </nav>
 
-  <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-sm">
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm">
     <span class="break-all select-all">{email}</span>
     <button
       type="button"
       data-copy={email}
       hidden
-      class="btn-pixel btn-line cursor-pointer px-3 py-0.5"
+      class="btn btn-line btn-small cursor-pointer"
     >
       {goalCopy.copy}
     </button>
-    <button type="button" data-retake hidden class="btn-pixel btn-line cursor-pointer px-3 py-0.5">
+    <button type="button" data-retake hidden class="btn btn-line btn-small cursor-pointer">
       {goalCopy.retake}
     </button>
     <span
@@ -74,9 +74,23 @@ const shots = places.flatMap((place) => {
       data-copy-status
       data-copied={goalCopy.copied}
       data-failed={goalCopy.copyFailed}
-      class="w-full text-center text-mint"
+      class="w-full text-center text-green"
     ></span>
   </div>
+
+  <ul class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm">
+    {profile.links.filter((l) => l.href).map((l) => (
+      <li>
+        <a
+          href={l.href!}
+          class="quiet"
+          {...(l.href!.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+        >
+          {l.name}{!l.href!.startsWith('mailto:') && <span aria-hidden="true"> ↗</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
 </div>
 
 <style is:global>
@@ -90,20 +104,20 @@ const shots = places.flatMap((place) => {
   .net {
     position: absolute;
     inset: 0;
-    border: 10px solid var(--text);
+    border: 8px solid var(--text);
     border-top: 0;
     background:
       repeating-linear-gradient(
         0deg,
-        color-mix(in srgb, var(--text) 22%, transparent) 0 2px,
-        transparent 2px 14px
+        color-mix(in srgb, var(--text) 18%, transparent) 0 1px,
+        transparent 1px 14px
       ),
       repeating-linear-gradient(
         90deg,
-        color-mix(in srgb, var(--text) 22%, transparent) 0 2px,
-        transparent 2px 14px
+        color-mix(in srgb, var(--text) 18%, transparent) 0 1px,
+        transparent 1px 14px
       ),
-      var(--night);
+      var(--net-bg);
   }
 
   /* The spot is 165px above the goal line; the taker's feet are on it. */
@@ -165,15 +179,15 @@ const shots = places.flatMap((place) => {
     top: 100%;
     left: 50%;
     padding: 0 4px;
-    background: var(--night);
-    font: 13px var(--font-mono);
+    background: var(--page);
+    font: 12px var(--font-mono);
     white-space: nowrap;
     transform: translateX(-50%);
   }
   .shot:hover,
   .shot:focus-visible {
     z-index: 1;
-    color: var(--link-hover);
+    color: var(--accent);
     text-decoration: none;
   }
   .shot:hover .ball,

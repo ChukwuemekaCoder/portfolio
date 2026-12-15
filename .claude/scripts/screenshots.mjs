@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Screenshots of every built page at 1440px and 390px: full page, first
+// Screenshots of every built page at 1366px, 768px and 375px: full page, first
 // viewport, and a scrolled viewport for checking the sticky nav and status bar.
 // Chrome runs with prefers-reduced-motion, so shots are deterministic and no
 // animation burns CPU. A watchdog closes the browser if a run stalls.
@@ -34,8 +34,9 @@ const outDir = resolve(
 mkdirSync(outDir, { recursive: true });
 
 const VARIANTS = [
-  { name: 'desktop', width: 1440, height: 900 },
-  { name: 'mobile', width: 390, height: 844 },
+  { name: 'desktop', width: 1366, height: 800 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'mobile', width: 375, height: 812 },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -47,6 +48,8 @@ function routes(dir = 'dist') {
     const p = join(dir, entry);
     if (statSync(p).isDirectory()) found.push(...routes(p));
     else if (entry === 'index.html') {
+      // Redirect stubs (/experience, /projects) have nothing to look at.
+      if (readFileSync(p, 'utf8').includes('http-equiv="refresh"')) continue;
       const r = '/' + relative('dist', dir).split(sep).join('/');
       found.push(r === '/' ? '/' : r.replace(/\/?$/, '/'));
     }
@@ -173,7 +176,7 @@ try {
       // Full-page captures don't scroll, so raise the flags as scrolling would.
       await s('Runtime.evaluate', {
         expression:
-          "document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('seen'))",
+          "document.querySelectorAll('[data-reveal], .reveal').forEach((e) => e.classList.add('seen'))",
       });
       await sleep(100);
 

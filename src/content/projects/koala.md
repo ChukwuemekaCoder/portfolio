@@ -18,7 +18,6 @@ stack:
     Render,
     Vercel,
   ]
-featured: true
 order: 1
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

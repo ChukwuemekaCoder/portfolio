@@ -1,7 +1,9 @@
 kind: education
-role: B.S. Computer Science
+role: B.S. Electrical Engineering and Computer Science
 org: oru
 start: TODO
 end: May 2029 (expected)
-description: Minors in Math and Economics. 4.0 GPA.
+bullets:
+  - Double minor in math and economics.
+  - 4.0 GPA.
 order: 1

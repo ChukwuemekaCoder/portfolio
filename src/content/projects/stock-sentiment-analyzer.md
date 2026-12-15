@@ -5,7 +5,6 @@ summary: Real-time sentiment for US stocks with Bull and Bear case breakdowns, u
 context: Personal project
 tags: [AI/ML, Backend]
 stack: [TypeScript, Vite, Node.js, Gemini API, Vercel serverless]
-featured: true
 order: 3
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

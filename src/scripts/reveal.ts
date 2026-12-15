@@ -1,5 +1,5 @@
-// Marks [data-reveal] elements "seen" the first time they scroll into view
-// (linesman flags go up, the ball rolls).
+// Marks [data-reveal] elements "seen" the first time they scroll into view.
+// CSS does the fade (sections fade up 12px; stack tiles stagger in).
 const targets = document.querySelectorAll('[data-reveal]');
 
 const observer = new IntersectionObserver(
@@ -10,6 +10,6 @@ const observer = new IntersectionObserver(
       observer.unobserve(entry.target);
     }
   },
-  { threshold: 0.6 },
+  { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
 );
 targets.forEach((t) => observer.observe(t));

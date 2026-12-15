@@ -3,5 +3,7 @@ role: Director, IT Tutor
 org: akitha
 start: Nov 2024
 end: Feb 2025
-description: Taught coding in a tech literacy program for 20+ young adults (18–24), and led a 30+ volunteer initiative that raised ₦2M+ to support 70+ orphanage children.
-order: 3
+bullets:
+  - Taught coding in a tech literacy program for 20+ young adults (18–24).
+  - Led a 30+ volunteer initiative that raised ₦2M+ to support 70+ orphanage children.
+order: 7

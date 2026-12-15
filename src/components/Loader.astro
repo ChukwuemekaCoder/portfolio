@@ -1,0 +1,76 @@
+---
+// First-visit welcome: a full-screen overlay that cycles three words, then fades
+// away. The sequence is pure CSS (so it can never get stuck); the script only
+// lets a click or key skip it. Shown only while <html data-loading> is set (see
+// the inline script in BaseLayout), never under reduced motion.
+import { loader } from '../data/loader';
+---
+
+<div class="loader" aria-hidden="true" data-loader>
+  {loader.words.map((word, i) => (
+    <span class="word" style={`--i: ${i}`}>
+      {word}
+    </span>
+  ))}
+</div>
+
+<style is:global>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    background: var(--page);
+    cursor: pointer;
+  }
+  :root[data-loading] .loader {
+    display: grid;
+    animation: loader-out 0.35s ease-out 1.5s forwards;
+  }
+  :root[data-loading] .loader.skip {
+    animation: loader-out 0.2s ease-out forwards;
+  }
+  .loader .word {
+    grid-area: 1 / 1;
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    font-weight: 500;
+    opacity: 0;
+    animation: loader-word 0.5s linear calc(var(--i) * 0.5s) forwards;
+  }
+  @keyframes loader-word {
+    0%,
+    99% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes loader-out {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const loader = document.querySelector<HTMLElement>('[data-loader]');
+  const root = document.documentElement;
+
+  if (loader && root.hasAttribute('data-loading')) {
+    const skip = () => loader.classList.add('skip');
+    loader.addEventListener('click', skip);
+    window.addEventListener('keydown', skip, { once: true });
+    // Done: take it out of the page for good.
+    loader.addEventListener('animationend', (e) => {
+      if (e.animationName === 'loader-out') root.removeAttribute('data-loading');
+    });
+  }
+</script>

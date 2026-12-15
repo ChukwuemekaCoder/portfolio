@@ -7,32 +7,15 @@ import { orgs, type OrgId } from './data/orgs';
 const ORG_IDS = Object.keys(orgs) as [OrgId, ...OrgId[]];
 
 /**
- * News: one Markdown file per item in src/content/news/.
- * The body is the one-sentence text (Markdown; `{org:id}` renders an org chip).
- */
-const news = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
-  schema: z.object({
-    /** Used for sorting, and shown as "Nov 2026" unless `dateLabel` is set. */
-    date: z.coerce.date(),
-    /** Overrides the date pill when the exact month isn't known, e.g. "Fall 2026" or "TODO". */
-    dateLabel: z.string().optional(),
-    emoji: z.string(),
-    /** Optional mini-badges linking to a project or post. */
-    links: z.array(z.object({ label: z.string(), href: z.string() })).optional(),
-  }),
-});
-
-/**
  * Projects: one Markdown file per project in src/content/projects/.
- * The body is the longer description shown on /projects.
+ * The body is a longer description; the page shows the summary, stack and links.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      /** One line, shown on every card. */
+      /** One line. */
       summary: z.string(),
       /** Omit until known: the card then shows no date. */
       date: z.coerce.date().optional(),
@@ -42,8 +25,6 @@ const projects = defineCollection({
       context: z.string().optional(),
       tags: z.array(z.enum(TAGS)).min(1),
       stack: z.array(z.string()),
-      /** Featured projects appear in the Selected Projects panel on the home page. */
-      featured: z.boolean().default(false),
       /** Lower comes first; breaks ties when dates are equal or missing. */
       order: z.number().default(100),
       /** Own screenshot or simple diagram (src/assets/projects/). Omit → no thumbnail. */
@@ -60,7 +41,8 @@ const projects = defineCollection({
 });
 
 /**
- * Experience: one YAML file per timeline entry in src/content/experience/.
+ * Experience: one YAML file per timeline entry in src/content/experience/. Education,
+ * work and leadership share one list (`kind` only groups them in the content).
  * `start`/`end` are display labels ("2026", "Fall 2026", "May 2029 (expected)", "TODO").
  */
 const experience = defineCollection({
@@ -74,13 +56,11 @@ const experience = defineCollection({
     start: z.string(),
     /** Omit for ongoing roles that started at `start` ("Since 2015"). */
     end: z.string().optional(),
-    /** Bold label before the description ("**Focus area**: description"). */
-    focus: z.string().optional(),
-    /** One line. */
-    description: z.string(),
-    /** Position within its section; lower comes first. */
+    /** At most two short bullets. */
+    bullets: z.array(z.string()).min(1).max(2),
+    /** Position in the one timeline; lower comes first. */
     order: z.number(),
   }),
 });
 
-export const collections = { news, projects, experience };
+export const collections = { projects, experience };

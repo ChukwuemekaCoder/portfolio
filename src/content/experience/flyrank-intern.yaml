@@ -3,6 +3,7 @@ role: Software Engineer Intern
 org: flyrank
 start: Jul 2026
 end: Present
-focus: Backend AI Engineering
-description: Designing and building scalable server-side AI systems, with retrieval and evaluation infrastructure.
-order: 1
+bullets:
+  - Designing and building scalable server-side AI systems.
+  - Retrieval and evaluation infrastructure.
+order: 3

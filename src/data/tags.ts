@@ -1,6 +1,6 @@
 // Single source of truth for project/note tags. The `Tag` union, the zod enum in
 // content.config.ts and every tag color come from here. Never hard-code tag
-// colors anywhere else. Chip text and tint are derived in global.css (.tag-chip).
+// colors anywhere else. Tags are content metadata only; the page does not render them.
 
 export const tagColors = {
   Backend: '#3b82f6',

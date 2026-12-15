@@ -1,8 +1,8 @@
-// Home-page hero copy. `{org:id}` renders as an org chip.
+// Home-page hero copy.
 import { profile } from './site';
 
 export const hero = {
-  line: 'CS at {org:oru} with minors in Math and Economics. Backend AI engineering, plus research on how students learn.',
+  line: "Electrical engineering and computer science major with a double minor in math and economics. ORU ('29).",
   facts: [
     { key: 'status', value: 'seeking summer 2027 internships', live: true },
     { key: 'position', value: 'backend · AI', live: false },

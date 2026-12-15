@@ -1,17 +1,17 @@
 ---
-// Amber pixel button. Opens the PDF in a new tab.
+// Primary button. Opens the PDF in a new tab.
 import { profile } from '../data/site';
 import { hero } from '../data/hero';
 
 interface Props {
   class?: string;
 }
-const href = profile.links.find((l) => l.icon === 'cv')?.href ?? '/#contact';
+const href = profile.links.find((l) => l.icon === 'cv')?.href ?? '#contact';
 ---
 
 <a
   href={href}
-  class:list={['btn-pixel btn-amber pf', Astro.props.class]}
+  class:list={['btn btn-primary', Astro.props.class]}
   {...(href.endsWith('.pdf') ? { target: '_blank', rel: 'noopener' } : {})}
 >
   {hero.resumeLabel}

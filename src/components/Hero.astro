@@ -1,8 +1,7 @@
 ---
-// Home hero ("kickoff"): typing name and facts on the left, terminal on the right.
-import RichText from './RichText.astro';
+// Hero: the typing name (space reserved for the whole name, so nothing jumps),
+// one line of intro, the $ status lines and the two buttons.
 import ResumeButton from './ResumeButton.astro';
-import Terminal from './Terminal.astro';
 import { hero } from '../data/hero';
 import { profile } from '../data/site';
 
@@ -10,61 +9,69 @@ const fullName = `${profile.firstName}\n${profile.lastName}`;
 const phrases = JSON.stringify([fullName, profile.secondaryName]);
 ---
 
-<section
-  id="kickoff"
-  data-section="kickoff"
-  aria-label="Introduction"
-  class="grid items-center gap-10 px-5 py-10 desk:grid-cols-2 desk:px-8 desk:py-16"
->
-  <div class="min-w-0">
-    <h1 class="h-[2.05em] font-name text-[clamp(min(56px,16vw),7.6vw,110px)] leading-none font-normal">
-      <span class="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
-      <span aria-hidden="true">
-        <span data-typing={phrases} class="whitespace-pre-line">
-          {fullName}
-        </span>
-        <span class="cursor"></span>
-      </span>
-    </h1>
-    <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">
-      <RichText text={hero.line} />
-    </p>
-    <dl class="my-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 font-mono text-sm">
-      {hero.facts.map((f) => (
-        <>
-          <dt class="text-muted">
-            <span aria-hidden="true">$ </span>
-            {f.key}
-          </dt>
-          <dd>
-            {f.live && (
-              <span class="mr-1.5 text-mint" aria-hidden="true">
-                ●
-              </span>
-            )}
-            {f.value}
-          </dd>
-        </>
-      ))}
-    </dl>
-    <div class="flex flex-wrap gap-4">
-      <ResumeButton class="px-5 py-2.5 text-lg" />
-      <a href="#contact" class="btn-pixel btn-line px-5 py-2 text-lg">
-        {hero.helloLabel}
-      </a>
-    </div>
-  </div>
+<section id="top" aria-label="Introduction" class="pt-12 pb-16 sm:pt-20">
+  <h1 class="name">
+    <span class="sr-only">{`${profile.firstName} ${profile.lastName}`}</span>
+    <!-- The invisible copy holds the full name's space; the typed copy sits on it. -->
+    <span class="name-space" aria-hidden="true">{fullName}</span>
+    <span class="name-typed" aria-hidden="true">
+      <span data-typing={phrases}>{fullName}</span><span class="cursor"></span>
+    </span>
+  </h1>
 
-  <Terminal />
+  <p class="mt-6 max-w-[56ch]">{hero.line}</p>
+
+  <dl class="my-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
+    {hero.facts.map((f) => (
+      <>
+        <dt class="text-muted">
+          <span aria-hidden="true">$ </span>
+          {f.key}
+        </dt>
+        <dd>
+          {f.live && (
+            <span class="mr-1.5 text-green" aria-hidden="true">
+              ●
+            </span>
+          )}
+          {f.value}
+        </dd>
+      </>
+    ))}
+  </dl>
+
+  <div class="flex flex-wrap gap-3">
+    <ResumeButton />
+    <a href="#contact" class="btn btn-line">{hero.helloLabel}</a>
+  </div>
 </section>
 
 <style>
+  .name {
+    position: relative;
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .name-space,
+  .name-typed {
+    display: block;
+    white-space: pre-line;
+  }
+  .name-space {
+    visibility: hidden;
+  }
+  .name-typed {
+    position: absolute;
+    inset: 0;
+  }
   .cursor {
     display: inline-block;
-    width: 0.45em;
-    height: 0.8em;
-    margin-left: 6px;
-    background: var(--accent-amber);
+    width: 0.5em;
+    height: 0.85em;
+    margin-left: 4px;
+    vertical-align: -0.05em;
+    background: var(--accent);
     animation: blink 1s steps(1) infinite;
   }
   @keyframes blink {

@@ -5,7 +5,6 @@ summary: 'The portfolio you are on: Astro, TypeScript and Tailwind, deployed on 
 context: TODO
 tags: [Tools]
 stack: [Astro, TypeScript, Tailwind CSS, Vercel]
-featured: false
 order: 6
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

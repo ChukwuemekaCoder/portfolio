@@ -1,36 +1,45 @@
 ---
-// The goal end of the pitch: heading, penalty box, arc, spot and corner flags.
-// It ends flush on the goal line; <GoalNet> hangs below it.
-import PitchHeading from './PitchHeading.astro';
+// The goal end of the page: heading, penalty box, arc, spot, corner flags and
+// the goal line. The net and the shootout (<GoalNet>) hang below the line.
+import SectionHeading from './SectionHeading.astro';
 import Sprite from './Sprite.astro';
+import GoalNet from './GoalNet.astro';
 import { goalCopy } from '../data/goal';
 ---
 
-<section data-section="contact" aria-labelledby="contact" class="relative mt-6 px-5 desk:px-8">
-  <PitchHeading name="contact" id="contact" center />
-  <p class="text-center font-mono text-sm text-muted">{goalCopy.caption}</p>
+<section id="contact" aria-labelledby="contact-heading" class="reveal pt-16 pb-12" data-reveal>
+  <SectionHeading name="contact" id="contact-heading" subtitle={goalCopy.caption} />
 
-  <div class="area" aria-hidden="true">
-    <div class="arc"></div>
-    <div class="box"></div>
-    <div class="spot"></div>
+  <div class="pitch">
+    <div class="area" aria-hidden="true">
+      <div class="arc"></div>
+      <div class="box"></div>
+      <div class="spot"></div>
+    </div>
+    <Sprite name="cornerFlag" class="absolute bottom-0 left-0 h-[52px] w-6" />
+    <Sprite name="cornerFlag" class="absolute right-0 bottom-0 h-[52px] w-6 -scale-x-100" />
   </div>
 
-  <Sprite name="cornerFlag" class="absolute bottom-0 left-0 h-[52px] w-6" />
-  <Sprite name="cornerFlag" class="absolute right-0 bottom-0 h-[52px] w-6 -scale-x-100" />
+  <GoalNet />
 </section>
 
 <style>
+  .pitch {
+    position: relative;
+    margin-top: 72px;
+    border-bottom: 3px solid var(--pitch-line);
+  }
   .area,
   .area > div {
-    border-color: color-mix(in srgb, var(--text) 40%, transparent);
+    border-color: var(--pitch-line);
   }
   .area {
     position: relative;
-    width: min(720px, calc(100% - 24px));
+    width: min(600px, calc(100% - 64px));
     height: 250px;
-    margin: 96px auto 0;
+    margin: 0 auto;
     border-width: 3px 3px 0;
+    border-style: solid;
   }
   .arc,
   .box,
@@ -43,6 +52,7 @@ import { goalCopy } from '../data/goal';
     top: -60px;
     width: 180px;
     height: 57px;
+    border-style: solid;
     border-width: 3px 3px 0;
     border-radius: 90px 90px 0 0;
   }
@@ -50,12 +60,13 @@ import { goalCopy } from '../data/goal';
     bottom: 0;
     width: 46%;
     height: 100px;
+    border-style: solid;
     border-width: 3px 3px 0;
   }
   .spot {
     top: 84px;
     width: 8px;
     height: 8px;
-    background: var(--text);
+    background: var(--pitch-line);
   }
 </style>

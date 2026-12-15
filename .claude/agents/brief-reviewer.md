@@ -12,11 +12,11 @@ The caller names the milestone (e.g. "milestone 4"). If it doesn't, use the firs
 
 ## Checks (do all of them)
 
-1. **Milestone requirements.** Read CLAUDE.md in full. List every requirement that applies to this milestone: its line in "Build order", plus the matching items in "Theme: Matchday (pixel)" (which replaces the pbb.sh look), "Pages", "Content model", "Design tokens" and "Conventions / guardrails". For each one, find the code that meets it (file:line) or report it missing.
+1. **Milestone requirements.** Read CLAUDE.md in full. List every requirement that applies to this milestone: its line in "Build order", plus the matching items in "Theme: Oat" (which replaces the pbb.sh look), "Pages", "Content model", "Design tokens" and "Conventions / guardrails". For each one, find the code that meets it (file:line) or report it missing.
 
 2. **Content lives in collections or `src/data`.** No personal or site content (names, roles, dates, project text, news, links, org names) hard-coded in `src/components/`, `src/layouts/` or `src/pages/`. Small UI strings ("Filters", "Clear", aria-labels, section titles from the Pages table) are fine.
 
-3. **Nothing invented.** Every fact in `src/content/`, `src/data/` and the pages must come from CLAUDE.md (mainly "Starter content" and "Confirmed content"), or from facts the caller passes you. Anything else must be a visible `TODO`. List each untraceable fact as **UNVERIFIED** with file:line and the exact text, so the caller can confirm or replace it. Don't call it a violation, since the caller may have the source. Rewording a fact into a sentence is fine. A new claim, number, date, verb that changes meaning, URL, or adjective of achievement is not.
+3. **Nothing invented.** Every fact in `src/content/`, `src/data/` and the pages must come from CLAUDE.md (mainly "Starter content" and "Confirmed content"), or from facts the caller passes you. Anything else must be a `TODO` in source (the page hides it via src/lib/known.ts). List each untraceable fact as **UNVERIFIED** with file:line and the exact text, so the caller can confirm or replace it. Don't call it a violation, since the caller may have the source. Rewording a fact into a sentence is fine. A new claim, number, date, verb that changes meaning, URL, or adjective of achievement is not.
 
 4. **Colors live in one place each.** Search `src/` for color literals (`#[0-9a-fA-F]{3,8}`, `rgb(`, `hsl(`, `oklch(`) and for Tailwind palette classes with a hue (`text-blue-500`, `bg-emerald-…`, etc.).
    - Design tokens may appear only in `src/styles/global.css`.
@@ -36,7 +36,7 @@ The caller names the milestone (e.g. "milestone 4"). If it doesn't, use the firs
    - interactive controls reachable by keyboard
    - visible focus
    - `prefers-reduced-motion` respected for any new motion
-   - the site is night-only (no light theme or toggle)
+   - the site is light-only (Oat): no dark styles, no theme toggle, JetBrains Mono weights 400/500 only
 
 ## Report format
 Return only this, in plain text:

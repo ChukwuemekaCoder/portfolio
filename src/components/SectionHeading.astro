@@ -1,22 +1,17 @@
 ---
+// `<name/>` heading. The brackets are decoration; the real word is read aloud.
 interface Props {
-  emoji: string;
-  text: string;
-  /** Anchor id for the section; defaults to a slug of the text. */
-  id?: string;
+  name: string;
+  id: string;
+  subtitle?: string;
 }
-const { emoji, text } = Astro.props;
-const id =
-  Astro.props.id ??
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+const { name, id, subtitle } = Astro.props;
 ---
 
-<h2 id={id} class="mb-4 flex items-center gap-2 text-2xl font-bold">
-  <span aria-hidden="true" class="heading-emoji">
-    {emoji}
-  </span>
-  <span class="border-b-[3px] border-accent-amber pb-0.5">{text}</span>
-</h2>
+<div class="mb-8">
+  <h2 id={id} class="text-2xl leading-tight">
+    <span class="sr-only">{name}</span>
+    <span aria-hidden="true"><span class="text-accent">&lt;</span>{name}<span class="text-accent">/&gt;</span></span>
+  </h2>
+  {subtitle && <p class="mt-1 text-sm text-muted">{subtitle}</p>}
+</div>

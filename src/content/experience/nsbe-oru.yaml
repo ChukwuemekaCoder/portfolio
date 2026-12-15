@@ -3,5 +3,7 @@ role: Founder & President, ORU chapter
 org: nsbe
 start: Jul 2026
 end: Present
-description: Founded ORU's first-ever NSBE chapter, lead 20+ students in academic support and career development, and took the chapter to the NSBE Fall Regional Conference (Nov 2026).
-order: 1
+bullets:
+  - Founded ORU's first-ever NSBE chapter and lead 20+ students in academic support and career development.
+  - Took the chapter to the NSBE Fall Regional Conference (Nov 2026).
+order: 4

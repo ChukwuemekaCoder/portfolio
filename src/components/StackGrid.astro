@@ -1,0 +1,148 @@
+---
+// The stack section: four cards, each with a grid of logo tiles. Logos are
+// inlined from simple-icons at build time; a tool without one gets a letter
+// tile. Every tile carries its name as text.
+import { icons, stackGroups, type GroupIcon } from '../data/stack';
+
+// Small stroke icons for the card headers (24×24 grid).
+const groupPaths: Record<GroupIcon, string[]> = {
+  code: ['M16 18l6-6-6-6', 'M8 6l-6 6 6 6'],
+  layers: ['M12 2 2 7l10 5 10-5-10-5Z', 'M2 17l10 5 10-5', 'M2 12l10 5 10-5'],
+  cpu: [
+    'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    'M9 9h6v6H9z',
+    'M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3',
+  ],
+  cloud: ['M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9Z'],
+};
+
+---
+
+<div class="grid items-start gap-4 min-[752px]:grid-cols-2">
+  {stackGroups.map((group) => (
+    <section class="card" data-reveal aria-label={group.name}>
+      <header class="mb-3 flex items-center gap-2">
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5 shrink-0 text-accent"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          {groupPaths[group.icon].map((d) => <path d={d} />)}
+        </svg>
+        <h3 class="flex-1 leading-none">{group.name}</h3>
+        <span class="count" aria-label={`${group.tools.length} tools`}>{group.tools.length}</span>
+      </header>
+      <ul class="tiles">
+        {group.tools.map((tool, i) => {
+          const icon = icons[tool];
+          return (
+            <li class="tile" tabindex="0" style={`--i: ${i}`}>
+              {icon ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  class="logo"
+                  style={`--brand: ${icon.hex}`}
+                  aria-hidden="true"
+                >
+                  <path d={icon.path} />
+                </svg>
+              ) : (
+                <span class="letter" aria-hidden="true">
+                  {tool.charAt(0)}
+                </span>
+              )}
+              <span class="label">{tool}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 12px;
+  }
+  .count {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+  @media (min-width: 752px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 12px 2px 8px;
+    text-align: center;
+    transition:
+      background-color 0.15s ease-out,
+      opacity 0.4s ease-out,
+      transform 0.4s ease-out;
+  }
+  .tile:hover,
+  .tile:focus-visible {
+    background: var(--accent-wash);
+  }
+  .logo {
+    width: 28px;
+    height: 28px;
+    /* Brand color, nudged toward the text color so pale logos stay visible. */
+    fill: color-mix(in srgb, var(--brand) 85%, var(--text));
+  }
+  .letter {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+  .label {
+    font-size: 0.65rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* Tiles fade in with a short stagger once their card has scrolled in. */
+  :root[data-js] .card:not(.seen) .tile {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  :root[data-js] .card.seen .tile {
+    /* background (hover) first, then opacity and transform */
+    transition-delay: 0s, calc(var(--i) * 40ms), calc(var(--i) * 40ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-js] .card:not(.seen) .tile {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

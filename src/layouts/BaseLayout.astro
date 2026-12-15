@@ -1,35 +1,19 @@
 ---
 import '../styles/global.css';
-import '@fontsource/jersey-10/latin-400.css';
-import '@fontsource/pixelify-sans/latin-500.css';
-import '@fontsource/pixelify-sans/latin-700.css';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
-import '@fontsource-variable/inter/wght.css';
-import pixelFont from '@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2?url';
-import nameFont from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
-import monoFont from '@fontsource/space-mono/files/space-mono-latin-400-normal.woff2?url';
-import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import Shell from '../components/Shell.astro';
-import TopNav from '../components/TopNav.astro';
-import StatusBar from '../components/StatusBar.astro';
-import PitchBackground from '../components/PitchBackground.astro';
-import PageHeader from '../components/PageHeader.astro';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import font400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import font500 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
+import Loader from '../components/Loader.astro';
+import Header from '../components/Header.astro';
 import { site } from '../data/site';
 
 interface Props {
-  /** Visible page title (big heading). */
-  title: string;
+  title?: string;
   /** Per-page meta description; falls back to the site description. */
   description?: string;
-  /** Section named in the status bar at the top of the page. */
-  section: string;
 }
-const { title, description = site.description, section } = Astro.props;
-// The home page brings its own hero (and h1); other pages get a title.
-const hasHero = Astro.slots.has('hero');
-
-const pageTitle = title === 'About' ? site.title : `${title} | ${site.title}`;
+const { title = site.title, description = site.description } = Astro.props;
 
 // Absolute URLs come from `site` (astro.config.mjs).
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
@@ -47,14 +31,14 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.title} />
-    <meta property="og:title" content={pageTitle} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
@@ -62,47 +46,48 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={site.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="color-scheme" content="dark" />
-    <!-- Before first paint: mark JS as available and apply a remembered pause. -->
+    <meta name="color-scheme" content="light" />
+    <!-- A meta tag cannot read CSS variables: this literal mirrors --page in global.css. -->
+    <meta name="theme-color" content="#ede6d8" />
+    <!-- Before first paint: mark JS as available, apply a remembered pause, and
+         decide whether the welcome loader shows (first visit per session, and
+         only when motion is allowed). The page content stays in the HTML. -->
     <script is:inline>
-      document.documentElement.dataset.js = '';
+      var root = document.documentElement;
+      root.dataset.js = '';
       try {
-        if (localStorage.getItem('motion') === 'paused')
-          document.documentElement.dataset.paused = '';
+        var still =
+          localStorage.getItem('motion') === 'paused' ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (localStorage.getItem('motion') === 'paused') root.dataset.paused = '';
+        if (!still && !sessionStorage.getItem('welcomed')) {
+          root.dataset.loading = '';
+          sessionStorage.setItem('welcomed', '1');
+        }
       } catch (e) {}
     </script>
-    {[nameFont, pixelFont, monoFont, bodyFont].map((href) => (
+    {[font400, font500].map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
     ))}
   </head>
-  <body class="relative min-h-dvh pb-11 font-sans">
+  <body class="min-h-dvh">
     <a
       href="#main"
-      class="sr-only bg-night px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      class="sr-only rounded bg-fg px-3 py-2 text-page focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
     >
       Skip to content
     </a>
-    <PitchBackground />
-    <TopNav />
-    <Shell>
-      <slot name="hero" />
-      {hasHero ? (
-        <slot />
-      ) : (
-        <div class="max-w-[900px] px-5 pb-12 desk:px-8">
-          <PageHeader title={title} />
-          <div class="pt-8">
-            <slot />
-          </div>
-        </div>
-      )}
-      <slot name="behind" slot="behind" />
-    </Shell>
-    <footer class="py-6 text-center text-sm text-muted">Last updated on {lastUpdated}</footer>
-    <StatusBar section={section} />
+    <Loader />
+    <Header />
+    <main id="main" class="mx-auto w-full max-w-[720px] px-5">
+      <slot />
+    </main>
+    <footer class="mx-auto max-w-[720px] px-5 py-8 text-sm text-muted">
+      Last updated on {lastUpdated}
+    </footer>
   </body>
 </html>

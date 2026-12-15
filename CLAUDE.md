@@ -12,7 +12,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 
 - **Astro** + **TypeScript** (strict), **Tailwind CSS**
 - Content lives in **Astro content collections** (Markdown/YAML + zod schemas). Use the content-collections API for whatever Astro version gets installed, and check the docs instead of guessing.
-- Ship no JS by default. Use small vanilla TS scripts for the hero typing, the terminal, the status bar (clock, section tracking and pause button), the formation cards, the penalty shootout (with its retake and Copy buttons), the scroll reveal (flags and ball) and tag filters, plus one tiny inline `<head>` script that applies a remembered pause before first paint. Add a React island only if something truly needs one.
+- Ship no JS by default. Small vanilla TS scripts only: the hero typing, the header (burger, current section, pause button), the loader skip, scroll reveal, and the penalty shootout (with its retake and Copy buttons), plus one tiny inline `<head>` script that applies a remembered pause and decides whether the loader shows. Add a React island only if something truly needs one.
 - Deploy target: **Vercel** (static output). Domain: `emxkka.dev` (set as `site` in `astro.config.mjs`).
 - Package manager: npm. Formatting: Prettier + `prettier-plugin-astro`.
 
@@ -59,23 +59,20 @@ On mobile (< 900px) the sidebar collapses into a compact header above the conten
 
 Defined once as CSS variables in `src/styles/global.css` and used through Tailwind. Tune for WCAG AA contrast.
 
-### Theme: Matchday (pixel)
+### Theme: Oat (light only; replaces Matchday and the pbb.sh look)
 
-The reference design is `design/pitch-demo.dc.html`. It is written in a design-tool format: port its CSS, sprite grids, colors and logic, not its template syntax, and never ship the file. **This theme replaces the pbb.sh look.** Where it conflicts with "What to borrow from pbb.sh" (card shell, sidebar, title bar, theme toggle, light theme, system fonts), this section wins.
+One single page. No dark styles, no theme toggle.
 
-- **Colors:** night pitch `#0b2116` with horizontal mowing stripes `#0d2519`; chalk `#eef3e8` (text); muted `#a9bfae`; amber accent `#f5b041` (also links and focus rings); mint `#54e399`; pixel borders `#2f6b45`.
-- **Fonts:** Jersey 10 (the typing name only), Pixelify Sans (headings), Space Mono (code bits), Inter (body), self-hosted through fontsource.
-- **Night palette only:** no light theme and no theme toggle.
-- **Layout:** one column that runs down the page like a pitch, with chalk touchlines on both sides. The sidebar's content moves into the home page hero. Other pages use the same pitch shell without the hero.
-- **Background:** the neural network spans the full page height and scrolls with it, faint enough that all text passes AA. Pulses are CSS only.
-- **Pause control:** a pixel pause/play button in the status bar stops and restarts the typing, cursor, pulses, players and ball hops; the choice is kept in `localStorage`.
-- **About and news:** as in the reference, `<about/>` and `<news/>` headings with linesman flags, and news in a fixed-height panel that scrolls internally (normal page flow below 900px).
-- **Formation (home):** replaces Selected Projects. The 4-3-3 drawn as a neural network (GK = input layer, ATT = output layer); data in `src/data/lineup.ts`, card details from the projects collection. Below 900px it becomes the project list. `/projects` keeps the full list with tag filters.
-- **Goal (end of home):** penalty box, arc, spot, corner flags and the net. A penalty shootout puts one ball per link into a corner (GitHub charcoal, LinkedIn blue, Resume green, Email amber) while the keeper dives the wrong way. Balls are real links at every moment; with reduced motion or pause they start in the net. A retake button replays it. The email is also shown as text with a Copy button. Resume buttons, the terminal's `resume` and the Resume ball open `/resume.pdf`.
-- The background network is dimmed behind the formation section.
-- **Nav:** about, news, experience, formation, contact.
-- **Rules:** original pixel sprites drawn as crisp SVG, built at build time; all motion stops under `prefers-reduced-motion`; Lighthouse stays ≥ 95.
-- Tag chips: a soft tint per tag (Backend, AI/ML, Full-stack, Algorithms, Data, Tools, Research).
+- **Colors** (tokens in `src/styles/global.css`): bg `#ede6d8`, text `#2e2a24`, muted `#6b6252` (darkened from `#756c5c`, which was 4.17:1), border `#d6ccb8`, amber accent `#8a5c12` (darkened from `#9a6a1e`, which was 3.80:1; now 4.67:1 on the bg), primary button `#2e2a24` with `#ede6d8` text. Everything must pass WCAG AA (`node .claude/scripts/contrast.mjs`).
+- **Font:** JetBrains Mono for everything (`@fontsource/jetbrains-mono`), weights 400 and 500 only (never bold).
+- **Layout:** one column about 720px wide, 8px spacing scale, quiet hover underlines. Sticky header: `<emeka/>` on the left; the pause button and a burger on the right. The burger morphs into an X and opens a staggered row of section links (about, experience, projects, stack, contact); it closes on link click, Esc or an outside click, and the current section is highlighted.
+- **Page order:** Hero (typing name with space reserved, intro line, `$` status lines, Resume and Say hi) → `<about/>` (3 to 4 lines) → `<experience/>` (one compact timeline with leadership, at most 2 bullets each) → `<projects/>` (plain list: summary, stack tags, Live/GitHub only where they exist) → `<stack/>` ("what I reach for": four cards of logo tiles from `src/data/stack.ts`, logos from `simple-icons` inlined at build time) → `<contact/>` (the penalty shootout recolored for light, plus plain links).
+- **Loader:** first visit per session (`sessionStorage`), a full-screen overlay cycles "Hey", "Ndewo", "Emeka" (~500ms each), then fades. Click or any key skips it; reduced motion and a remembered pause skip it. It is pure CSS plus a skip script, and the page content stays in the HTML.
+- **Motion:** sections fade up once on scroll (12px, 400ms ease-out); smooth anchor scroll with `scroll-margin`; the pause button stops typing, cursor and shootout motion and is remembered in `localStorage`; everything stops under `prefers-reduced-motion`.
+- `/experience` and `/projects` redirect to `/#experience` and `/#projects` (`redirects` in `src/data/site.ts`, wired in `astro.config.mjs`). The sitemap lists only `/`.
+- **Removed from Matchday:** news feed, hero terminal, formation graphic, neural-network background, scroll flags, pitch stripes and touchlines, bottom status bar and clock, tag filters.
+- Hero bio (decided): "Electrical engineering and computer science major with a double minor in math and economics. ORU ('29)." The Education entry matches. `public/resume.pdf` has not been updated to say this yet.
+- Stack tools are limited to those on the site or the resume; a tool without a simple-icons mark gets a letter tile.
 
 ## Starter content (verify every date and every wording before publishing)
 
@@ -106,6 +103,8 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 **Links:** GitHub `https://github.com/ChukwuemekaCoder` · LinkedIn `https://www.linkedin.com/in/emeka-obinna12/` · email `emekaobinna1207@gmail.com` (shown publicly on the site) · `public/resume.pdf` TODO
 
 ## Confirmed content (from Emeka, beyond the starter content above)
+
+> Matchday-era items below (news, terminal, formation, status bar, hero lines about the terminal) no longer apply; see the Oat theme section.
 
 - Nickname under the name: "Emeka".
 - Org colors: ORU `#c5b783` (official Vegas Gold; gold, not navy, so the chip doesn't read as a link) · FlyRank `#54e399` (mint accent from flyrank.ai) · Extern `#18dd4c` (green from the Extern logo) · Pfizer: placeholder until the official SVG logo is added, then use the hex from its fill.
@@ -149,7 +148,7 @@ The reference design is `design/pitch-demo.dc.html`. It is written in a design-t
 - SEO: per-page `<title>` and description, Open Graph image, sitemap, `robots.txt`.
 - Org logos: use official logos only for organizations I'm actually part of, sized small. Project thumbnails are my own screenshots or simple diagrams.
 - Ask before adding a dependency. Don't invent content. If something is missing, leave a `TODO` in `src/data` or `src/content`; the page hides it (`src/lib/known.ts`), so no "TODO" text reaches the live site.
-- Approved dependencies (no need to ask): @astrojs/sitemap, @fontsource/pixelify-sans, @fontsource/space-mono, @fontsource-variable/inter, @fontsource/jersey-10, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
+- Approved dependencies (no need to ask): @astrojs/sitemap, @fontsource/jetbrains-mono, simple-icons, and lighthouse as a devDependency for the ≥ 95 audit. Anything else still needs my approval.
 
 ## Build order
 
@@ -178,3 +177,7 @@ Stop only for an item in "Open decisions", or for something only I can provide: 
 
 - **Signature interaction:** my previous portfolio had a cursor-reactive scatter effect on "MEKA". Should it come back on the sidebar name (now "EMEKA"), or should the site stay calm like pbb.sh?
 - ~~**Location:**~~ decided: "Tulsa, OK".
+
+## Build order (Oat redesign)
+
+11. ✅ Oat redesign: one-page light theme, loader, burger header, stack grid, redirects, new contrast script.

@@ -1,71 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RichText from '../components/RichText.astro';
-import NewsList from '../components/NewsList.astro';
-import { intro, focusAreas, misc } from '../data/about';
 import Hero from '../components/Hero.astro';
-import Halfway from '../components/Halfway.astro';
-import PitchHeading from '../components/PitchHeading.astro';
-import RollingBall from '../components/RollingBall.astro';
-import Formation from '../components/Formation.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import RichText from '../components/RichText.astro';
+import Timeline from '../components/Timeline.astro';
+import ProjectList from '../components/ProjectList.astro';
+import StackGrid from '../components/StackGrid.astro';
 import Goal from '../components/Goal.astro';
-import GoalNet from '../components/GoalNet.astro';
-import { formationCopy } from '../data/lineup';
+import { brief } from '../data/about';
+import { stackCopy } from '../data/stack';
 ---
 
-<BaseLayout title="About" section="kickoff">
-  <Hero slot="hero" />
-  <Halfway slot="hero" />
+<BaseLayout>
+  <Hero />
 
-  <div class="leading-relaxed">
-    <div class="max-w-[900px] space-y-12 px-5 pt-8 pb-14 desk:px-8">
-      <section id="about" data-section="about" aria-labelledby="about-heading">
-        <PitchHeading name="about" id="about-heading" />
-        <div class="space-y-4 text-[1.05rem]">
-          {intro.map((p) => (
-            <p>
-              <RichText text={p} />
-            </p>
-          ))}
-        </div>
-        <h3 class="mt-6 mb-3 font-display text-[22px] font-bold">What I work on</h3>
-        <ol class="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-muted">
-          {focusAreas.map((f) => (
-            <li class="pl-1">
-              <strong class="font-semibold">{f.label}:</strong> <RichText text={f.text} />
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="news" data-section="news" aria-labelledby="news-heading">
-        <PitchHeading name="news" id="news-heading" />
-        <RollingBall />
-        <NewsList />
-      </section>
+  <section id="about" aria-labelledby="about-heading" class="reveal py-12" data-reveal>
+    <SectionHeading name="about" id="about-heading" />
+    <div class="space-y-3">
+      {brief.map((line) => (
+        <p>
+          <RichText text={line} />
+        </p>
+      ))}
     </div>
+  </section>
 
-    <section data-section="formation" aria-labelledby="formation" class="faded px-5 desk:px-8">
-      <div class="flex flex-wrap items-end justify-between gap-x-4">
-        <div>
-          <PitchHeading name="formation" id="formation" />
-        </div>
-        <p class="mb-6 hidden font-mono text-[13px] text-muted desk:block">{formationCopy.hint}</p>
-      </div>
-      <Formation />
+  <section id="experience" aria-labelledby="experience-heading" class="reveal py-12" data-reveal>
+    <SectionHeading name="experience" id="experience-heading" />
+    <Timeline />
+  </section>
 
-      <div class="mt-12 mb-10">
-        <h3 class="mb-2 font-display text-[22px] font-bold">Misc</h3>
-        {misc.map((p) => (
-          <p class="max-w-[60ch]">
-            <RichText text={p} />
-          </p>
-        ))}
-      </div>
-    </section>
+  <section id="projects" aria-labelledby="projects-heading" class="reveal py-12" data-reveal>
+    <SectionHeading name="projects" id="projects-heading" />
+    <ProjectList />
+  </section>
 
-    <Goal />
-  </div>
+  <section id="stack" aria-labelledby="stack-heading" class="reveal py-12" data-reveal>
+    <SectionHeading name={stackCopy.title} id="stack-heading" subtitle={stackCopy.subtitle} />
+    <StackGrid />
+  </section>
 
-  <GoalNet slot="behind" />
+  <Goal />
 </BaseLayout>
+
+<script>
+  import '../scripts/reveal';
+</script>

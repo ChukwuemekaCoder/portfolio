@@ -28,16 +28,15 @@ const t = block(':root');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   html,body{margin:0;width:1200px;height:630px;background:${t.page};}
-  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;place-items:center;}
+  body{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;display:grid;place-items:center;}
   .card{box-sizing:border-box;width:1120px;height:550px;background:${t.card};
-    border:2px solid ${t.border};padding:88px 96px;display:flex;flex-direction:column;justify-content:center;}
-  h1{margin:0;font-size:84px;line-height:1.05;letter-spacing:-0.02em;color:${t.text};}
-  h1 .first{font-weight:300} h1 .last{font-weight:800}
+    border:1px solid ${t.border};border-radius:24px;padding:88px 96px;display:flex;flex-direction:column;justify-content:center;}
+  h1{margin:0;font-size:76px;line-height:1.05;letter-spacing:-0.03em;color:${t.text};font-weight:500;}
   .nick{margin-top:14px;font-size:34px;color:${t.muted};}
-  .bar{margin-top:40px;width:140px;height:12px;    background:linear-gradient(to right,${t['accent-amber']} 50%,${t.text} 50%);}
-  .line{margin-top:40px;font-size:28px;white-space:nowrap;color:${t.text};}
+  .bar{margin-top:40px;width:140px;height:6px;background:${t.accent};}
+  .line{margin-top:40px;font-size:24px;line-height:1.5;max-width:900px;color:${t.text};}
 </style></head><body><div class="card">
-  <h1><span class="first">${esc(profile.firstName)}</span> <span class="last">${esc(profile.lastName)}</span></h1>
+  <h1>${esc(profile.firstName)}<br>${esc(profile.lastName)}</h1>
   <div class="nick">${esc(profile.secondaryName)}</div>
   <div class="bar"></div>
   <div class="line">${esc(site.ogTagline)}</div>

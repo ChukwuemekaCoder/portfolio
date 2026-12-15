@@ -40,18 +40,12 @@ export const profile = {
 export const site = {
   title: 'Chukwuemeka (Emeka) Obinna',
   description:
-    'Portfolio of Chukwuemeka "Emeka" Obinna: CS at Oral Roberts University, backend AI engineering and research on how students learn.',
+    'Portfolio of Chukwuemeka "Emeka" Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
   /** One line on the Open Graph image (scripts/og-image.mjs → public/og.png). */
-  ogTagline: 'CS @ Oral Roberts University · Backend AI engineering · Research on learning',
+  ogTagline: 'EE & CS @ Oral Roberts University · Backend AI engineering · Research on learning',
   /** Alt text for the Open Graph image. */
   ogImageAlt:
-    'Chukwuemeka "Emeka" Obinna: CS @ Oral Roberts University, backend AI engineering and research on how students learn.',
-};
-
-/** Per-page meta descriptions (the About page uses `site.description`). */
-export const pageDescriptions = {
-  experience: 'Education, experience, and leadership & service of Chukwuemeka (Emeka) Obinna.',
-  projects: 'Projects by Chukwuemeka (Emeka) Obinna, filterable by tag.',
+    'Chukwuemeka "Emeka" Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
 };
 
 export interface NavPage {
@@ -59,19 +53,20 @@ export interface NavPage {
   label: string;
 }
 
-/** Top-nav links: home-page sections and the other pages. */
+/** Burger-menu links: the sections of the one-page site, in page order. */
 export const navLinks: NavPage[] = [
-  { href: '/#about', label: 'about' },
-  { href: '/#news', label: 'news' },
-  { href: '/experience', label: 'experience' },
-  { href: '/#formation', label: 'formation' },
-  { href: '/#contact', label: 'contact' },
+  { href: '#about', label: 'about' },
+  { href: '#experience', label: 'experience' },
+  { href: '#projects', label: 'projects' },
+  { href: '#stack', label: 'stack' },
+  { href: '#contact', label: 'contact' },
 ];
 
-/** Top-level pages (the sitemap). */
-export const pages: NavPage[] = [
-  { href: '/', label: 'About' },
-  { href: '/experience', label: 'Experience' },
-  { href: '/projects', label: 'Projects' },
-  // { href: '/notes', label: 'Notes' }, // ships after milestone 7
-];
+/** Pages in the sitemap. /experience and /projects redirect to sections of "/". */
+export const pages: NavPage[] = [{ href: '/', label: 'Home' }];
+
+/** Old pages that now live on the home page (astro.config.mjs redirects). */
+export const redirects = {
+  '/experience': '/#experience',
+  '/projects': '/#projects',
+};

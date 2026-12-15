@@ -4,48 +4,33 @@
 @source not '../../design';
 
 /* ---------------------------------------------------------------------------
-   Theme: Matchday (pixel). Night palette only. Tokens are defined once here,
-   then exposed to Tailwind via @theme below.
+   Theme: Oat. Light only. Tokens are defined once here, then exposed to
+   Tailwind via @theme below. .claude/scripts/contrast.mjs reads this block.
    --------------------------------------------------------------------------- */
 :root {
-  /* Pitch */
-  --page: #0b2116;
-  --stripe: #0d2519;
-  --card: #0d2519;
-  --text: #eef3e8;
-  --muted: #a9bfae;
-  --border: #2f6b45;
-  --accent-amber: #f5b041;
-  --mint: #54e399;
-  --link: #f5b041;
-  --link-hover: #ffd27a;
-  --ink: #10251a; /* text on amber */
-  --night: #081a10; /* top nav and status bar */
-  --pill: #14321f;
+  --page: #ede6d8;
+  --card: #ede6d8; /* cards share the page color and are set apart by a 1px border */
+  --text: #2e2a24;
+  --muted: #6b6252; /* darkened from #756c5c, which was 4.17:1 on the page */
+  --border: #d6ccb8;
+  --accent: #8a5c12; /* darkened from #9a6a1e, which was 3.80:1 on the page */
+  --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --green: #4b6a3a; /* "live" dot, keeper, status text */
 
-  /* Terminal */
-  --term: #0a1610;
-  --term-line: #1f3d2b;
-  --term-dim: #8fa595;
-  --term-prompt: #d9c38f;
-  --term-value: #f2deb0;
-  --term-ok: #8ff0bd;
-  --term-err: #ff8a7a;
-  --term-underline: #8a7a5a;
-  --term-close: #e0453a;
+  /* Primary button */
+  --btn-bg: #2e2a24;
+  --btn-fg: #ede6d8;
 
-  /* Background network */
-  --net-edge: #3d7a52;
-  --net-node: #4f9a6a;
-  --net-pulse: #977730; /* amber at 60% over the pitch */
-  --net-opacity: 0.35;
+  /* The goal */
+  --pitch-line: #a89b7f; /* muted tan */
+  --net-bg: #e4dbc8;
 
   /* Link balls in the goal */
   --ball-github: #24292f;
   --ball-linkedin: #0a66c2;
-  --ball-resume: #2bb673; /* the CV link's icon key is `cv` */
-  --ball-cv: var(--ball-resume);
-  --ball-email: var(--accent-amber);
+  --ball-cv: #3f7d3a;
+  --ball-resume: var(--ball-cv);
+  --ball-email: var(--accent);
 
   /* Sprites */
   --px-hair-a: #1b120c;
@@ -53,18 +38,17 @@
   --px-eye-b: #2a1a0e;
   --px-skin-a: #8a5a3a;
   --px-skin-b: #c98d5e;
-  --px-amber: var(--accent-amber);
-  --px-keeper: #54e399;
-  --px-chalk: var(--text);
+  --px-amber: var(--accent);
+  --px-keeper: var(--green);
+  --px-chalk: #fbf8f0;
   --px-shorts-b: #1b2a22;
   --px-boot: #111111;
-  --px-ball: #f4f4ee;
+  --px-ball: #fbf8f0;
   --px-ball-patch: #1a1a1a;
-  --px-pole: #cfd8cf;
-  --px-flag-red: #e0453a;
-  --px-flag-yellow: #f5d33a;
+  --px-pole: #7d7260;
+  --px-ink: var(--text);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -73,121 +57,111 @@
   --color-fg: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--border);
-  --color-accent-amber: var(--accent-amber);
-  --color-mint: var(--mint);
-  --color-link: var(--link);
-  --color-ink: var(--ink);
-  --color-night: var(--night);
-  --color-pill: var(--pill);
+  --color-accent: var(--accent);
+  --color-green: var(--green);
 }
 
 @theme {
-  /* Single layout breakpoint from the brief (900px). */
-  --breakpoint-desk: 56.25rem;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Pixelify Sans', ui-monospace, monospace;
-  /* The typing name only. */
-  --font-name: 'Jersey 10', ui-monospace, monospace;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* JetBrains Mono for everything, weights 400 and 500 only. */
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
-  /* Mowing stripes live on the root so the fixed network can sit between them
-     and the content. */
   html {
     background-color: var(--page);
-    background-image: repeating-linear-gradient(
-      180deg,
-      var(--page) 0 140px,
-      var(--stripe) 140px 280px
-    );
     color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    /* Keep anchors and focused elements clear of the sticky nav and status bar. */
-    scroll-padding: 7.5rem 0 3.5rem;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Only 400 and 500 are loaded: never ask for bold. */
+  h1,
+  h2,
+  h3,
+  strong,
+  b,
+  th {
+    font-weight: 500;
   }
 
   a {
-    color: var(--link);
-    text-underline-offset: 3px;
+    color: var(--accent);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.15s ease-out;
   }
   a:hover {
-    color: var(--link-hover);
-    text-decoration-line: underline;
-  }
-
-  /* Pixel type only at heading sizes: at item-title size its "B" reads as "G". */
-  h1,
-  h2 {
-    font-family: var(--font-display);
+    text-decoration-color: currentColor;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-amber);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Pixel border: four hard shadows, leaving the corners notched. */
-  .pf {
-    box-shadow:
-      0 -4px 0 var(--border),
-      0 4px 0 var(--border),
-      -4px 0 0 var(--border),
-      4px 0 0 var(--border);
-  }
-
-  .btn-pixel {
+  .btn {
     display: inline-block;
-    font-family: var(--font-display);
-    font-weight: 700;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    padding: 8px 24px;
+    font-weight: 500;
+    line-height: 1.5;
     text-decoration: none;
+    transition:
+      background-color 0.15s ease-out,
+      color 0.15s ease-out;
   }
-  .btn-amber {
-    background: var(--accent-amber);
-    color: var(--ink);
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
   }
-  .btn-amber:hover {
-    background: var(--link-hover);
-    color: var(--ink);
-    text-decoration: none;
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--btn-bg) 82%, var(--page));
+    color: var(--btn-fg);
   }
   .btn-line {
-    border: 2px solid var(--border);
+    background: transparent;
     color: var(--text);
   }
   .btn-line:hover {
-    border-color: var(--accent-amber);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
     color: var(--text);
-    text-decoration: none;
+  }
+  .btn-small {
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Quiet links: no underline until hover or focus (nav, buttons, labels). */
+  .quiet {
+    color: var(--text);
+    text-decoration-line: none;
+  }
+  .quiet:hover {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
   }
 }
 
-/* Dims the background network behind the formation, so the diagram's own edges
-   and slots read clearly. `darken` clamps anything brighter than the stripe
-   color (the network's lines and nodes) and leaves the mowing stripes alone. */
-.faded {
-  position: relative;
-}
-.faded::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    transparent,
-    var(--stripe) 6rem,
-    var(--stripe) calc(100% - 6rem),
-    transparent
-  );
-  mix-blend-mode: darken;
-  opacity: 0.8;
-  pointer-events: none;
+/* Sprites get a hairline outline so they read on the light page. */
+.px-outline {
+  filter: drop-shadow(1px 0 0 var(--text)) drop-shadow(-1px 0 0 var(--text))
+    drop-shadow(0 1px 0 var(--text)) drop-shadow(0 -1px 0 var(--text));
 }
 
-/* The status bar's pause button stops the looping motion. */
-:root[data-paused] .pulse,
+/* The pause button stops the looping motion. */
 :root[data-paused] .loop {
   animation-play-state: paused;
 }
@@ -199,6 +173,18 @@
   display: none;
 }
 
+/* Sections fade up once as they scroll in. Without JS (or the data-js flag set
+   in <head>) everything simply shows. */
+.reveal {
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+:root[data-js] .reveal:not(.seen) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
 /* All motion stops under prefers-reduced-motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -208,69 +194,29 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  :root[data-js] .reveal:not(.seen) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Org chips. Each chip sets --org (its brand color) inline. Text color is the
-   brand mixed toward white, so it passes WCAG AA (>= 4.5:1) on the 12% tint.
-   Checked by .claude/scripts/contrast.mjs.
+   Org chips. Each chip sets --org (its brand color) inline. Text is the brand
+   mixed toward the page text color, so it passes WCAG AA (>= 4.5:1) on the
+   tinted chip. Checked by .claude/scripts/contrast.mjs.
    --------------------------------------------------------------------------- */
 .org-chip {
-  --org-fg: color-mix(in srgb, var(--org) 45%, white);
+  --org-fg: color-mix(in srgb, var(--org) 35%, var(--text));
   color: var(--org-fg);
-  background-color: color-mix(in srgb, var(--org) 12%, transparent);
-  border-color: color-mix(in srgb, var(--org) 70%, transparent);
+  background-color: color-mix(in srgb, var(--org) 14%, transparent);
+  border-color: color-mix(in srgb, var(--org) 55%, transparent);
+  text-decoration-line: none;
 }
 .org-chip:not(.org-chip-static):hover {
-  color: var(--org-fg);
-  background-color: color-mix(in srgb, var(--org) 20%, transparent);
+  background-color: color-mix(in srgb, var(--org) 24%, transparent);
 }
-/* Monogram fallback when an org has no logo yet: card-colored letter on the chip's text color. */
+/* Monogram when an org has no logo yet. */
 .org-chip-mark {
-  color: var(--card);
+  color: var(--page);
   background-color: var(--org-fg);
-}
-
-/* ---------------------------------------------------------------------------
-   Tag chips. Each chip sets --tag inline from src/data/tags.ts. Same derivation
-   as org chips. Checked by .claude/scripts/contrast.mjs.
-   --------------------------------------------------------------------------- */
-.tag-chip {
-  --tag-fg: color-mix(in srgb, var(--tag) 45%, white);
-  color: var(--tag-fg);
-  background-color: color-mix(in srgb, var(--tag) 12%, transparent);
-  border-color: color-mix(in srgb, var(--tag) 30%, transparent);
-}
-
-/* Filter toggles: pressed = stronger tint, solid border in the text color, and a
-   check mark, so the state never depends on color alone. */
-.tag-toggle .tag-check {
-  display: none;
-}
-.tag-toggle:hover {
-  background-color: color-mix(in srgb, var(--tag) 20%, transparent);
-}
-.tag-toggle[aria-pressed='true'] {
-  background-color: color-mix(in srgb, var(--tag) 22%, transparent);
-  border-color: var(--tag-fg);
-}
-.tag-toggle[aria-pressed='true'] .tag-check {
-  display: inline;
-}
-
-/* Timeline nodes: the org's logo, or until one is added, its monogram on the
-   org color (muted for orgs without a confirmed color). Same text/background
-   pairing as .org-chip-mark, so contrast follows the org-chip checks. */
-.timeline-node {
-  --org: var(--muted);
-  --org-fg: color-mix(in srgb, var(--org) 45%, white);
-  color: var(--card);
-  background-color: var(--org-fg);
-}
-
-/* Some emoji (e.g. 🎓) are near-black glyphs that vanish on the pitch; a soft
-   text-colored halo keeps every section-heading emoji visible. */
-.heading-emoji {
-  filter: drop-shadow(0 0 1px color-mix(in srgb, var(--text) 55%, transparent))
-    drop-shadow(0 0 3px color-mix(in srgb, var(--text) 25%, transparent));
 }

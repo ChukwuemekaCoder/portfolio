@@ -4,6 +4,7 @@ org: pfizer
 via: extern
 start: May 2026
 end: Jul 2026
-focus: Pharmaceutical document intelligence
-description: Built OCR pipelines (Tesseract, PaddleOCR) for pharmaceutical vendor files and a RAG retrieval system with LlamaIndex, then analyzed performance to optimize them.
-order: 2
+bullets:
+  - Built OCR pipelines (Tesseract, PaddleOCR) for pharmaceutical vendor files.
+  - Built a RAG retrieval system with LlamaIndex, then analyzed system performance to optimize it.
+order: 5

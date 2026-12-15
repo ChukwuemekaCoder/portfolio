@@ -3,6 +3,7 @@ role: Mathematics Tutor
 org: oru
 start: Feb 2026
 end: Present
-focus: Tutoring
-description: 90+ hours one-on-one with 10+ students, from basic algebra to discrete math. Official ALEKS placement test proctor.
-order: 4
+bullets:
+  - 90+ hours one-on-one with 10+ students, from basic algebra to discrete math.
+  - Official ALEKS placement test proctor.
+order: 6
