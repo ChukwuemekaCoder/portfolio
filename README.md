@@ -2,8 +2,6 @@
 
 Personal portfolio site: a single static page built with Astro. Live at https://emxkka.dev.
 
-![Preview](./.qa/preview.png)
-
 ## Features
 
 - Light "Oat" theme set entirely in JetBrains Mono (weights 400 and 500)
