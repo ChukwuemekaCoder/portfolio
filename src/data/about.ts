@@ -13,7 +13,7 @@ export const about: AboutBlock[] = [
   },
   {
     heading: 'What do I do?',
-    body: "I enjoy building at the intersection of machine learning and physical AI. Right now I'm doing linguistics research that compares pre- and post-LLM academic lexical structures to model how students learn. I'm also exploring chip design (digital logic, hardware description languages, and how ML workloads map onto silicon) and embedded systems. I'm actively looking for 2027 summer internships in AI/ML, software engineering, and hardware roles.",
+    body: "I enjoy building at the intersection of machine learning and physical AI. Right now, I'm conducting linguistics research under Prof. Leighanne Locke, comparing pre- and post-LLM academic lexical structures to model patterns in student learning. I'm also exploring chip design, including digital logic, hardware description languages, and how ML workloads map onto silicon. I'm actively looking for 2027 summer internships in AI/ML, software engineering, and hardware roles.",
   },
   {
     heading: 'Beyond code',

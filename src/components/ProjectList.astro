@@ -10,7 +10,7 @@ import { known } from '../lib/known';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<TimelineShell>
+<TimelineShell hover>
   {projects.map(({ data }, i) => {
     const label = [known(data.context), ...data.tags].filter(Boolean).join(' · ');
     const bullets = data.bullets ?? [data.summary];
@@ -37,6 +37,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             {links.map((l) => (
               <a
                 href={l.href}
+                class="inline-block"
+                data-magnet
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${l.label}: ${data.title}`}
@@ -61,3 +63,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     color: var(--muted);
   }
 </style>
+
+<script>
+  import '../scripts/projects';
+</script>

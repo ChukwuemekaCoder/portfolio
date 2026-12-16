@@ -32,6 +32,7 @@ header.addEventListener('focusout', (e) => {
 const targets = links
   .map((link) => document.getElementById(link.hash.slice(1)))
   .filter((el): el is HTMLElement => el !== null);
+const sectionLabel = document.querySelector<HTMLElement>('[data-section]');
 let queued = false;
 const update = () => {
   queued = false;
@@ -39,6 +40,7 @@ const update = () => {
   const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const passed = targets.filter((t) => t.getBoundingClientRect().top <= line);
   const active = atEnd ? targets.at(-1) : passed.at(-1);
+  if (sectionLabel) sectionLabel.textContent = active ? active.id : 'home';
   links.forEach((link) => {
     if (active && link.hash === `#${active.id}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

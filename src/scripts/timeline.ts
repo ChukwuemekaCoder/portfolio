@@ -93,7 +93,7 @@ class Line {
       const prev = this.active;
       prev?.classList.remove('active');
       next?.classList.add('active');
-      if (prev && next) this.baton(prev, next);
+      if (prev && next && !this.wrap.classList.contains('tl-hover')) this.baton(prev, next);
       this.active = next;
     }
   }

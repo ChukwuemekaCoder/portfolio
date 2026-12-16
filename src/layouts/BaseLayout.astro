@@ -6,7 +6,8 @@ import font400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-n
 import font500 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2?url';
 import Loader from '../components/Loader.astro';
 import Header from '../components/Header.astro';
-import { site } from '../data/site';
+import StatusBar from '../components/StatusBar.astro';
+import { site, profile } from '../data/site';
 
 interface Props {
   title?: string;
@@ -19,11 +20,7 @@ const { title = site.title, description = site.description } = Astro.props;
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
 const ogImage = abs('/og.png');
-const lastUpdated = new Date().toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -87,8 +84,9 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
       <slot />
     </main>
     <footer class="wrap py-8 text-sm text-muted">
-      Last updated on {lastUpdated}
+      © <span data-year>{year}</span> {profile.firstName} {profile.lastName}
     </footer>
+    <StatusBar />
     <script>
       import '../scripts/shuffle';
       import '../scripts/cursor';

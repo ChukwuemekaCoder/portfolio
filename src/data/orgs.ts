@@ -44,12 +44,6 @@ export const orgs = {
     color: null, // TODO: brand color
     href: 'https://nsbe.org',
   },
-  knegam: {
-    name: 'K-NEGAM',
-    logo: null, // TODO: official logo
-    color: null, // TODO: brand color
-    href: null, // TODO: URL
-  },
   akitha: {
     name: 'Akitha Foundation',
     logo: null, // TODO: official logo

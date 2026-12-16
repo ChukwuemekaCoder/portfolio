@@ -14,7 +14,7 @@ const data = {
   sections: navLinks.map((l) => l.href.replace('#', '')),
   about: about.flatMap((b) => [`# ${b.heading}`, b.body]),
   whois: [
-    `${profile.firstName} ${profile.lastName} (${profile.secondaryName})`,
+    `${profile.firstName} ${profile.lastName}`,
     hero.line,
     ...hero.facts.map((f) => `${f.key}: ${f.value}`),
   ],

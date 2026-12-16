@@ -3,9 +3,14 @@
 // the amber fill, the glowing head and the baton pulse are separate elements
 // *above* the list, with their own stacking, so nothing paints over the fill.
 // scripts/timeline.ts drives it (progress, proximity, the active entry).
+interface Props {
+  /** Rows get the project hover (lift and a soft glow); no glowing head or baton. */
+  hover?: boolean;
+}
+const { hover = false } = Astro.props;
 ---
 
-<div class="tl" data-timeline>
+<div class:list={['tl', hover && 'tl-hover']} data-timeline>
   <span class="rail" aria-hidden="true"></span>
   <span class="fill" aria-hidden="true"></span>
   <span class="lead" aria-hidden="true"></span>
@@ -165,6 +170,69 @@
     position: absolute;
     left: 0;
     color: var(--muted);
+  }
+
+  /* Project hover (fine pointers only; opacity and transform only, so nothing
+     shifts): the row lifts 2px and a soft warm glow follows the pointer. The
+     glow sits on the row's body with negative insets, so it takes no layout
+     space. Projects have no glowing head or baton. */
+  .tl-hover .body {
+    position: relative;
+    isolation: isolate;
+    border-radius: 12px;
+    translate: 0 var(--lift, 0px);
+    transition: translate 0.2s ease-out;
+  }
+  .tl-hover .body::before {
+    content: '';
+    position: absolute;
+    inset: -12px -16px;
+    z-index: -1;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-out;
+    background: radial-gradient(
+      220px circle at calc(var(--mx, 50%) + 16px) calc(var(--my, 50%) + 12px),
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 70%
+    );
+  }
+  .tl-hover .lead,
+  .tl-hover .pulse {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tl-hover .body:hover {
+      --lift: -2px;
+    }
+    .tl-hover .body:hover::before {
+      opacity: 1;
+    }
+  }
+  /* Paused or reduced motion: no lift or glow; the title just turns accent,
+     instantly. */
+  :root[data-paused] .tl-hover .body {
+    --lift: 0px !important;
+    transition: none;
+  }
+  :root[data-paused] .tl-hover .body::before {
+    display: none;
+  }
+  :root[data-paused] .tl-hover .body:hover h3 {
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-hover .body {
+      --lift: 0px !important;
+      transition: none;
+    }
+    .tl-hover .body::before {
+      display: none;
+    }
+    .tl-hover .body:hover h3 {
+      color: var(--accent);
+    }
   }
 
   /* Paused or reduced motion: a full, still line and no glow or lean. */

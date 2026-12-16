@@ -75,7 +75,7 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
       position: relative;
       isolation: isolate;
       display: grid;
-      min-height: calc(100svh - 3.5rem);
+      min-height: calc(100svh - 3.5rem - var(--bar-h));
       grid-template-columns: minmax(0, 1fr) minmax(300px, 40%);
       column-gap: clamp(2rem, 4vw, 4rem);
       align-items: center;

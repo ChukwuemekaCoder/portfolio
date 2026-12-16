@@ -19,6 +19,8 @@ export const profile = {
   lastName: 'Obinna',
   secondaryName: 'Emeka',
   location: 'Tulsa, OK',
+  /** IANA zone for the bottom-bar clock (handles daylight saving). */
+  timeZone: 'America/Chicago',
   links: [
     { icon: 'cv', name: 'Resume', label: 'Resume (CV)', href: '/resume.pdf' },
     {
@@ -38,14 +40,14 @@ export const profile = {
 };
 
 export const site = {
-  title: 'Chukwuemeka (Emeka) Obinna',
+  title: 'Chukwuemeka Obinna',
   description:
-    'Portfolio of Chukwuemeka "Emeka" Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
+    'Portfolio of Chukwuemeka Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
   /** One line on the Open Graph image (scripts/og-image.mjs → public/og.png). */
   ogTagline: 'EE & CS @ Oral Roberts University · Backend AI engineering · Research on learning',
   /** Alt text for the Open Graph image. */
   ogImageAlt:
-    'Chukwuemeka "Emeka" Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
+    'Chukwuemeka Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
 };
 
 export interface NavPage {

@@ -8,6 +8,7 @@
    Tailwind via @theme below. .claude/scripts/contrast.mjs reads this block.
    --------------------------------------------------------------------------- */
 :root {
+  --bar-h: 2.25rem;
   --page: #ede6d8;
   --card: #ede6d8; /* cards share the page color and are set apart by a 1px border */
   --text: #2e2a24;
@@ -448,4 +449,9 @@
   html {
     font-size: 20px;
   }
+}
+
+/* Room for the fixed bottom bar. */
+body {
+  padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom));
 }

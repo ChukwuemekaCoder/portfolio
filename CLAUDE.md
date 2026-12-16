@@ -32,7 +32,7 @@ The layout takes after **pbb.sh** (Pingbang Hu's academic site). Borrow its **la
 8. **Experience page:** a vertical timeline with org logos as the nodes. Each entry has the **role in bold**, an org chip, muted dates, then **Focus area**: one-line description.
 9. **Filterable list page:** a bordered "Filters" box of colored tag chips. Clicking a tag filters the cards. Multi-select, plus a clear option.
 10. **Posts grid:** three columns of cards, each with a square image, a **monospace code-style title** (e.g. `solve(schedule, constraints);`), tags, and a one-line emoji description.
-11. **Footer:** muted "Last updated on …" outside the card, generated at build time.
+11. **Footer:** muted "© {year} Chukwuemeka Obinna" (build-time year, corrected on load). No build date or "last updated" text anywhere.
 12. **Theme:** dark by default, plus a light theme, and the choice is remembered. Use the system font stack (no web-font dependency).
 
 ## Pages
@@ -70,9 +70,11 @@ One single page. No dark styles, no theme toggle.
 - **Loader:** first visit per session (`sessionStorage`), a full-screen overlay shows a sparkle, "Loading…" and a running timer pill over a four-step checklist ("Lacing up the boots", "Setting the lineup", "Loading experience and projects", "Kickoff") that ticks off on a timed sequence of about 2s (not real progress), then "Loaded in X.Xs" and a fade. Click or any key skips it; reduced motion and a remembered pause skip it. A CSS fallback fades it even if the script fails, and the page content stays in the HTML.
 - **Shuffle:** a vanilla port of React Bits' Shuffle (slide, right, evenodd, 1 roll, 0.35s power3.out, 0.03s stagger) on the section headings (replays every time it scrolls in, and on hover) and the burger links (hover). Characters are split at build time (`ShuffleText.astro`), each cell is 1ch wide, and `src/scripts/shuffle.ts` (~0.65 kB gzipped) slides them. It is used nowhere else, and there is no gradient text. No React, GSAP or motion.
 - **Cursor and hover motion (vanilla ports, fine pointers only):** target cursor (`cursor.ts`, shown only while locked on a clickable item; the normal cursor shows everywhere else), magnet on the contact links and stack tiles (`magnet.ts`), a hero swarm (`swarm.ts`, a compact Canvas 2D version, not the WebGL original), and the scroll line shared by Experience and Projects (`TimelineShell.astro`, `timeline.ts`): empty at rest, filling to the middle of the screen with a glowing head and retracting going up, an index and tick per entry that lean right near the focus (max 10px), the active entry in amber with a glow, and a pulse that travels from the old dot to the new one. All go through `motion.ts`.
+- **Bottom bar:** `StatusBar.astro`, fixed, 2.25rem (`--bar-h`), 1px top border: monogram (hidden on mobile), dot + current section (set by the `header.ts` scroll-spy, `home` at the top), and `Tulsa, OK · HH:MM:SS` (America/Chicago, `statusbar.ts`; each minute when paused or reduced motion). The page has bottom padding for it.
+- **Projects hover (simpler than Experience):** the shared scroll line with the fill and reveals, but no glowing head or baton, no target-cursor lock, no sibling dimming and no accent border. Each row lifts 2px and shows a soft warm pointer glow (10% accent), and the Live/GitHub links keep the magnet. Fine pointers only; paused or reduced motion has no lift, glow or magnet, just an instant accent title on hover.
 - **Motion:** scroll animations play in both directions: sections reveal as in React Bits AnimatedContent (100px, 40px at 480px or less, 0.8s power3.out, 0.08s stagger) entering from below (slide up) or above (slide down), and fade out the same way when they leave. Enter at 10% visible, leave at 2% (hysteresis); only opacity and transform change, so content is never hidden from crawlers or screen readers, and pause or reduced motion shows everything static; smooth anchor scroll with `scroll-margin`; the pause button stops typing, cursor and shootout motion and is remembered in `localStorage`; everything stops under `prefers-reduced-motion`.
 - `/experience` and `/projects` redirect to `/#experience` and `/#projects` (`redirects` in `src/data/site.ts`, wired in `astro.config.mjs`). The sitemap lists only `/`.
-- **Removed from Matchday:** news feed, hero terminal, formation graphic, neural-network background, scroll flags, pitch stripes and touchlines, bottom status bar and clock, tag filters.
+- **Removed from Matchday:** news feed, hero terminal, formation graphic, neural-network background, scroll flags, pitch stripes and touchlines, tag filters.
 - Hero bio (decided): "Electrical engineering and computer science major with a double minor in math and economics. ORU ('29)." The Education entry matches. `public/resume.pdf` has not been updated to say this yet.
 - Stack tools are limited to those on the site or the resume; a tool without a simple-icons mark gets a letter tile.
 
@@ -98,7 +100,7 @@ One single page. No dark styles, no theme toggle.
 
 **Experience timeline:** ORU B.S. Computer Science (exp. May 2029, 4.0 GPA, optional), FlyRank AI, Pfizer/Extern, ORU Research (Prof. Locke), ORU Math & Computing Tutor/Proctor.
 
-**Leadership & Service:** NSBE ORU chapter (founder & president) · K-NEGAM, boys' empowerment nonprofit in Africa (since 2015) · Akitha Foundation IT literacy program (70+ orphans).
+**Leadership & Service:** NSBE ORU chapter (founder & president) · Akitha Foundation IT literacy program (70+ orphans).
 
 **Misc:** competitive track & field and soccer athlete (state and national level). TODO: one more personal line.
 
@@ -139,7 +141,7 @@ One single page. No dark styles, no theme toggle.
 - Research with Prof. Locke is linguistics research on how students learn calculus: don't call it ML. Hero line: "Backend AI engineering, plus research on how students learn." The focus item is "Research on learning".
 - Koala lists Supabase next to PostgreSQL, and says "built for ORU's 5,000+ students". Live links for Koala and Stock Sentiment Analyzer are the resume's "Website" URLs.
 - Keep "via Extern". Misc gives the state gold medal counts, not "national level". No Express in the stack.
-- Unknown (stays `TODO` in source, hidden on the page): K-NEGAM role, Thunder Fellows and AWS dates, ORU start date, other project dates and links, thumbnails, the Food Bank and "This site" context lines.
+- Unknown (stays `TODO` in source, hidden on the page): Thunder Fellows and AWS dates, ORU start date, other project dates and links, thumbnails, the Food Bank and "This site" context lines.
 
 ## Conventions / guardrails
 

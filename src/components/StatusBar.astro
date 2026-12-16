@@ -1,0 +1,78 @@
+---
+// Slim fixed bar: monogram, current section, and a live Tulsa clock.
+// The section name is written by header.ts (scroll-spy); the clock by statusbar.ts.
+import { profile } from '../data/site';
+
+const mono = `<${profile.secondaryName.toLowerCase().charAt(0)}/>`;
+---
+
+<div class="status-bar" role="contentinfo" aria-label="Status">
+  <div class="wrap wrap-wide bar-in">
+    <span class="bar-mono" aria-hidden="true">{mono}</span>
+    <span class="bar-section"><i class="dot" aria-hidden="true"></i><span data-section>home</span></span>
+    <span class="bar-clock">
+      {profile.location} · <time data-clock data-tz={profile.timeZone}>--:--:--</time>
+    </span>
+  </div>
+</div>
+<script>
+  import '../scripts/statusbar';
+</script>
+
+<style is:global>
+  .status-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--page);
+    border-top: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .bar-in {
+    display: grid;
+    height: var(--bar-h);
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+  .bar-mono {
+    font-weight: 500;
+    color: var(--text);
+  }
+  .bar-section {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+  .bar-section .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .bar-clock {
+    justify-self: end;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-clock time {
+    display: inline-block;
+    min-width: 8ch;
+    text-align: right;
+  }
+  @media (max-width: 767px) {
+    .bar-mono {
+      display: none;
+    }
+    .bar-in {
+      grid-template-columns: 1fr auto;
+    }
+    .bar-section {
+      justify-self: start;
+    }
+  }
+</style>
