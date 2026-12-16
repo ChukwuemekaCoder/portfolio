@@ -25,22 +25,30 @@ const block = (sel) =>
   );
 const t = block(':root');
 
+const font = readFileSync(
+  'node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2',
+).toString('base64');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face{font-family:'JB';font-weight:500;src:url(data:font/woff2;base64,${font}) format('woff2');}
   html,body{margin:0;width:1200px;height:630px;background:${t.page};}
-  body{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;display:grid;place-items:center;}
-  .card{box-sizing:border-box;width:1120px;height:550px;background:${t.card};
-    border:1px solid ${t.border};border-radius:24px;padding:88px 96px;display:flex;flex-direction:column;justify-content:center;}
-  h1{margin:0;font-size:76px;line-height:1.05;letter-spacing:-0.03em;color:${t.text};font-weight:500;}
-  .nick{margin-top:14px;font-size:34px;color:${t.muted};}
+  body{box-sizing:border-box;padding:84px 96px 64px;font-family:'JB',monospace;font-weight:500;
+    display:flex;flex-direction:column;color:${t.text};}
+  .main{flex:1;display:flex;flex-direction:column;justify-content:center;}
+  h1{margin:0;font-size:92px;line-height:1.05;letter-spacing:-0.03em;font-weight:500;}
   .bar{margin-top:40px;width:140px;height:6px;background:${t.accent};}
-  .line{margin-top:40px;font-size:24px;line-height:1.5;max-width:900px;color:${t.text};}
-</style></head><body><div class="card">
-  <h1>${esc(profile.firstName)}<br>${esc(profile.lastName)}</h1>
-  <div class="nick">${esc(profile.secondaryName)}</div>
-  <div class="bar"></div>
-  <div class="line">${esc(site.ogTagline)}</div>
-</div></body></html>`;
+  .sub{margin-top:36px;font-size:22px;line-height:1.4;white-space:nowrap;}
+  .tag{margin-top:20px;font-size:28px;color:${t.accent};}
+  .dom{font-size:22px;color:${t.muted};}
+</style></head><body>
+  <div class="main">
+    <h1>${esc(profile.firstName)}<br>${esc(profile.lastName)}</h1>
+    <div class="bar"></div>
+    <div class="sub">${esc(site.ogSubtitle)}</div>
+    <div class="tag">${esc(site.ogTagline)}</div>
+  </div>
+  <div class="dom">${esc(site.ogDomain)}</div>
+</body></html>`;
 
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
 const file = join(dir, 'og.html');

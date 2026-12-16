@@ -43,8 +43,12 @@ export const site = {
   title: 'Chukwuemeka Obinna',
   description:
     'Portfolio of Chukwuemeka Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',
-  /** One line on the Open Graph image (scripts/og-image.mjs → public/og.png). */
-  ogTagline: 'EE & CS @ Oral Roberts University · Backend AI engineering · Research on learning',
+  /** Open Graph image text (scripts/og-image.mjs → public/og.png). */
+  ogSubtitle: 'Electrical Engineering & Computer Science at Oral Roberts University',
+  ogTagline: 'ML · AI · hardware',
+  ogDomain: 'emxkka.dev',
+  /** Bump when public/og.png changes, so crawlers refetch it. */
+  ogVersion: 2,
   /** Alt text for the Open Graph image. */
   ogImageAlt:
     'Chukwuemeka Obinna: electrical engineering and computer science at Oral Roberts University, backend AI engineering and research on how students learn.',

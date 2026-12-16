@@ -19,7 +19,7 @@ const { title = site.title, description = site.description } = Astro.props;
 // Absolute URLs come from `site` (astro.config.mjs).
 const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
-const ogImage = abs('/og.png');
+const ogImage = `${abs('/og.png')}?v=${site.ogVersion}`;
 const year = new Date().getFullYear();
 ---
 
