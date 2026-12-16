@@ -138,7 +138,7 @@ One single page. No dark styles, no theme toggle.
 `public/resume.pdf` is the source of truth. Where it disagrees with "Starter content" or "Confirmed content" above, the resume and these decisions from Emeka win:
 
 - NSBE chapter and presidency start Jul 2026 (not "Fall 2026").
-- Research with Prof. Locke is linguistics research on how students learn calculus: don't call it ML. Hero line: "Backend AI engineering, plus research on how students learn." The focus item is "Research on learning".
+- Research with Prof. Locke is linguistics research on how students learn calculus: don't call it ML. Hero line: the EE/CS major line in `src/data/hero.ts`; the OG image and meta say "ML · AI · Hardware". The focus item is "Research on learning".
 - Koala lists Supabase next to PostgreSQL, and says "built for ORU's 5,000+ students". Live links for Koala and Stock Sentiment Analyzer are the resume's "Website" URLs.
 - Keep "via Extern". Misc gives the state gold medal counts, not "national level". No Express in the stack.
 - Unknown (stays `TODO` in source, hidden on the page): Thunder Fellows and AWS dates, ORU start date, other project dates and links, thumbnails, the Food Bank and "This site" context lines.
