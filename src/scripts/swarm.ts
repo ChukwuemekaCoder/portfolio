@@ -1,4 +1,5 @@
-// Swarm cursor, hero only (settings from React Bits SwarmCursor: 800 particles,
+// Swarm cursor, hero only (the canvas spans the whole hero: the text column on
+// mobile, the full viewport width on desktop) (settings from React Bits SwarmCursor: 800 particles,
 // size 2.6, spread 90, swirl 0.6, click burst). This is a compact Canvas 2D
 // version, not a port of the WebGL fluid solver: particles drift, and near the
 // pointer they gather into a ring and swirl around it; a click pushes them out.
@@ -22,8 +23,8 @@ if (hero && host && canvas && ctx) {
   const ptr = { x: 0, y: 0, in: false };
 
   const resize = () => {
-    w = host.clientWidth;
-    h = host.clientHeight;
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.round(w * dpr));
     canvas.height = Math.max(1, Math.round(h * dpr));
@@ -105,22 +106,33 @@ if (hero && host && canvas && ctx) {
     }
   };
 
-  hero.addEventListener(
+  // The canvas can be wider than the hero (full viewport on desktop), so listen on
+  // the window and count the pointer as "in" over the hero's rows and the
+  // canvas's columns.
+  const over = (e: PointerEvent) => {
+    const h = hero.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    return e.clientY >= h.top && e.clientY <= h.bottom && e.clientX >= Math.min(c.left, h.left) && e.clientX <= Math.max(c.right, h.right);
+  };
+  addEventListener(
     'pointermove',
     (e) => {
       if (e.pointerType !== 'mouse') return;
-      const r = host.getBoundingClientRect();
+      if (!over(e)) {
+        ptr.in = false;
+        return;
+      }
+      const r = canvas.getBoundingClientRect();
       ptr.x = e.clientX - r.left;
       ptr.y = e.clientY - r.top;
       ptr.in = true;
     },
     { passive: true },
   );
-  hero.addEventListener('pointerleave', () => (ptr.in = false));
+  document.documentElement.addEventListener('pointerleave', () => (ptr.in = false));
   // Click burst: push everything near the pointer outward.
-  hero.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || !raf) return;
-    const r = host.getBoundingClientRect();
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || !raf || !over(e)) return;
+    const r = canvas.getBoundingClientRect();
     const px = e.clientX - r.left, py = e.clientY - r.top, rr = SPREAD * 3;
     for (let i = 0; i < COUNT; i++) {
       const dx = x[i] - px, dy = y[i] - py, d = Math.hypot(dx, dy) + 0.001;
@@ -134,7 +146,7 @@ if (hero && host && canvas && ctx) {
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     sync();
-  }).observe(host);
+  }).observe(canvas);
   new ResizeObserver(() => {
     if (!ready) return;
     resize();
@@ -142,7 +154,7 @@ if (hero && host && canvas && ctx) {
       x[i] %= w;
       y[i] %= h;
     }
-  }).observe(host);
+  }).observe(canvas);
   fine.addEventListener('change', sync);
   onMotionChange(sync);
 

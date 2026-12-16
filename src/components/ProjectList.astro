@@ -94,6 +94,51 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       --accent: var(--dim-accent);
     }
   }
+  /* Desktop: a grid of bordered, equal-height cards (links pinned to the bottom). */
+  @media (min-width: 768px) {
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .projects > .project {
+      margin-block: 0;
+    }
+    .project {
+      display: flex;
+      flex-direction: column;
+      margin-inline: 0;
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .project > p:last-child:not(:nth-child(2)) {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+  }
+  @media (min-width: 1440px) {
+    .projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* No orphan on the last row: a lone last card spans the row, and a last card
+     that would leave one empty cell of three spans two. */
+  @media (min-width: 768px) {
+    .projects > .project:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1440px) {
+    .projects > .project:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+    .projects > .project:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+    .projects > .project:last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
+  }
   :global(:root[data-paused]) .project {
     transform: none !important;
     transition: none;

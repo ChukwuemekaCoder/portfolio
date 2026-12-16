@@ -14,9 +14,9 @@ import { stackCopy } from '../data/stack';
 <BaseLayout>
   <Hero />
 
-  <section id="about" aria-labelledby="about-heading" class="reveal py-12" data-reveal>
+  <section id="about" aria-labelledby="about-heading" class="reveal split py-12" data-reveal>
     <SectionHeading name="about" id="about-heading" />
-    <div class="space-y-3">
+    <div class="prose-col space-y-3">
       {brief.map((line) => (
         <p>
           <RichText text={line} />
@@ -25,9 +25,9 @@ import { stackCopy } from '../data/stack';
     </div>
   </section>
 
-  <section id="experience" aria-labelledby="experience-heading" class="reveal py-12" data-reveal>
+  <section id="experience" aria-labelledby="experience-heading" class="reveal split py-12" data-reveal>
     <SectionHeading name="experience" id="experience-heading" />
-    <Timeline />
+    <div><Timeline /></div>
   </section>
 
   <section id="projects" aria-labelledby="projects-heading" class="reveal py-12" data-reveal>

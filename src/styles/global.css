@@ -285,3 +285,166 @@
   background: var(--accent);
   will-change: transform;
 }
+
+/* ---------------------------------------------------------------------------
+   Desktop layout (768px and up). Below that nothing here applies, so the
+   mobile page is unchanged.
+   --------------------------------------------------------------------------- */
+.wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 720px;
+  padding-inline: 1.25rem; /* = Tailwind px-5 */
+}
+@media (min-width: 768px) {
+  html {
+    overflow-x: clip; /* the full-bleed swarm is 100vw, scrollbar included */
+  }
+  /* Container: 1280px of content (1440px from 1600px wide) with 6vw on each side. */
+  .wrap {
+    width: calc(100% - 12vw);
+    max-width: 1280px;
+    padding-inline: 0;
+  }
+  .wrap.wrap-wide {
+    max-width: none; /* the header runs the full width */
+  }
+  section.reveal {
+    padding-block: 10vh; /* 20vh between sections */
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 2.4vw, 2.6rem);
+  }
+  /* About and Experience: sticky heading on the left, content on the right. */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .split > :first-child {
+    position: sticky;
+    top: 96px;
+    margin-bottom: 0;
+  }
+  .prose-col {
+    max-width: 65ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  /* Contact: the pitch and the goal scale up with the container. */
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.2;
+  }
+  /* The goal fills the same width as the goal line, whatever the zoom step. */
+  .scene .stage {
+    width: 100%;
+  }
+}
+@media (min-width: 900px) {
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.4;
+  }
+}
+@media (min-width: 1024px) {
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.6;
+  }
+}
+@media (min-width: 1180px) {
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.8;
+  }
+}
+/* Contact scene at 1280px and up: a shorter pitch, and the taker, keeper and
+   balls drawn larger against the goal, so the whole scene fits one screen. The
+   shootout script is untouched: the taker's run is scaled here to match the
+   balls' spread. */
+@media (min-width: 1280px) {
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.3;
+  }
+  section.scene .pitch {
+    margin-top: 36px;
+  }
+  section.scene .pitch .area {
+    width: min(760px, calc(100% - 64px));
+    height: 175px;
+  }
+  section.scene .pitch .spot {
+    top: 70px; /* the spot stays 105px above the goal line */
+  }
+  .scene .kicker {
+    top: -190px;
+    left: calc(50% - 32px);
+    width: 64px;
+    height: 87px;
+    transform: translate(calc(var(--run-x, 0px) * 1.5), var(--run-y, 0px));
+  }
+  .scene .keeper {
+    left: calc(50% - 36px);
+    width: 72px;
+    height: 68px;
+  }
+  .scene .shot {
+    top: -24px;
+    left: calc(50% - 24px);
+    width: 48px;
+    height: 48px;
+  }
+  .scene .shot .ball {
+    width: 40px;
+    height: 40px;
+  }
+  .scene .shot .label {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  :root[data-js]:not([data-paused]) .scene .shot:not(.scored) {
+    transform: translate(calc(var(--spot) * 1.5), -118px);
+  }
+}
+@media (min-width: 1440px) {
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.4;
+  }
+}
+@media (min-width: 1600px) {
+  .wrap {
+    max-width: 1440px;
+  }
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.55;
+  }
+}
+/* Very wide screens: the type scales up and the container grows with it
+   (96rem is 1440px at the base 15px), so the page keeps filling the screen. */
+@media (min-width: 1920px) {
+  html {
+    font-size: 17px;
+  }
+  .wrap {
+    max-width: 96rem;
+  }
+  .scene .pitch,
+  .scene .stage {
+    zoom: 1.75;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 20px;
+  }
+  .scene .pitch,
+  .scene .stage {
+    zoom: 2;
+  }
+}

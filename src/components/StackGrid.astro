@@ -18,7 +18,7 @@ const groupPaths: Record<GroupIcon, string[]> = {
 
 ---
 
-<div class="grid items-start gap-4 min-[752px]:grid-cols-2">
+<div class="grid items-start gap-4 min-[752px]:grid-cols-2 md:items-stretch min-[1280px]:grid-cols-4">
   {stackGroups.map((group) => (
     <section class="card" data-reveal aria-label={group.name}>
       <header class="mb-3 flex items-center gap-2">
@@ -88,6 +88,12 @@ const groupPaths: Record<GroupIcon, string[]> = {
   @media (min-width: 752px) {
     .tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* Four cards in a row leave each one narrow: three tiles across. */
+  @media (min-width: 1280px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .tile {

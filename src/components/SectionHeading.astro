@@ -12,7 +12,7 @@ const { name, id, subtitle } = Astro.props;
 ---
 
 <div class="mb-8">
-  <h2 id={id} class="w-fit text-2xl leading-tight" aria-label={name} data-shuffle="scroll">
+  <h2 id={id} class="section-title w-fit text-2xl leading-tight" aria-label={name} data-shuffle="scroll">
     <ShuffleText text={`<${name}/>`} brackets />
   </h2>
   {subtitle && <p class="mt-1 text-sm text-muted">{subtitle}</p>}

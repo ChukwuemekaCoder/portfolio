@@ -64,6 +64,47 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
     height: 100%;
     pointer-events: none;
   }
+  /* Desktop: the hero fills the screen under the header, the name is huge and
+     the swarm canvas spans the full viewport width and the hero's height. */
+  @media (min-width: 768px) {
+    #top {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: calc(100svh - 3.5rem);
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 4rem;
+    }
+    .swarm-host {
+      position: static;
+      isolation: auto;
+    }
+    .swarm-host canvas {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      height: 100%;
+      transform: translateX(-50%);
+    }
+    #top .name {
+      font-size: clamp(4rem, 11vw, 9rem);
+      line-height: 1;
+    }
+    .swarm-host p {
+      margin-top: 2.5rem;
+      font-size: 1.125rem;
+    }
+    #top > dl {
+      max-width: 44rem;
+      margin-top: 3.5rem;
+      margin-bottom: 2.5rem;
+      column-gap: 1.5rem;
+      row-gap: 0.5rem;
+      font-size: 1rem;
+    }
+  }
   .name {
     position: relative;
     font-size: clamp(2rem, 10vw, 3.5rem);

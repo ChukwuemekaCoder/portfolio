@@ -83,10 +83,10 @@ const lastUpdated = new Date().toLocaleDateString('en-US', {
     </a>
     <Loader />
     <Header />
-    <main id="main" class="mx-auto w-full max-w-[720px] px-5">
+    <main id="main" class="wrap">
       <slot />
     </main>
-    <footer class="mx-auto max-w-[720px] px-5 py-8 text-sm text-muted">
+    <footer class="wrap py-8 text-sm text-muted">
       Last updated on {lastUpdated}
     </footer>
     <script>
