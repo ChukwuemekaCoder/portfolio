@@ -22,7 +22,7 @@ order: 1
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:
   live: https://koala-woad.vercel.app/
-  # github: TODO
+  github: https://github.com/ChukwuemekaCoder/koala
   # writeup: TODO (the Koala CSP deep-dive note)
 ---
 

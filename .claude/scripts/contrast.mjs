@@ -52,6 +52,14 @@ for (const [name, bg] of [
 // Only the tile label (page text) sits on the wash.
 check('text on accent wash (hovered stack tile)', text, mix(hex(t.accent), card, wash));
 
+// Hero swarm: the name and intro (page text) sit over its light tints.
+for (const k of ['swarm-a', 'swarm-b']) check(`text on ${k}`, text, hex(t[k]));
+
+// A dimmed project card (opacity 0.8) with its darkened text colors.
+const dim = (c) => mix(c, page, 0.8);
+for (const k of ['text', 'dim-muted', 'dim-accent'])
+  check(`${k} on page at 80% opacity (dimmed card)`, dim(hex(t[k] ?? t.text)), page);
+
 // Buttons.
 check('button text on primary button', hex(t['btn-fg']), hex(t['btn-bg']));
 check(

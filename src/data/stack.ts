@@ -4,11 +4,15 @@
 // a tool without an entry in `icons` gets a letter tile.
 import {
   siAstro,
+  siCplusplus,
+  siCss,
   siDocker,
   siFastapi,
   siFlask,
   siGithubactions,
   siGooglegemini,
+  siHtml5,
+  siJavascript,
   siNodedotjs,
   siPostgresql,
   siPython,
@@ -44,7 +48,11 @@ export const stackCopy = {
 };
 
 export const stackGroups: StackGroup[] = [
-  { name: 'Languages', icon: 'code', tools: ['Python', 'TypeScript'] },
+  {
+    name: 'Languages',
+    icon: 'code',
+    tools: ['Python', 'TypeScript', 'JavaScript', 'C++', 'HTML', 'CSS', 'SQL'],
+  },
   {
     name: 'Frameworks',
     icon: 'layers',
@@ -87,11 +95,17 @@ const pick = ({ path, hex }: { path: string; hex: string }): Icon => ({ path, he
 /**
  * Tool name → logo. No entry = letter tile. simple-icons has no mark for
  * SendGrid, LlamaIndex, Tesseract or PaddleOCR (it only has the parent
- * PaddlePaddle mark, which is a different project).
+ * PaddlePaddle mark, which is a different project), and SQL is a language, not
+ * a product, so it gets a letter tile too.
+ * Languages come from the public GitHub repos of ChukwuemekaCoder.
  */
 export const icons: Record<string, Icon> = {
   Python: pick(siPython),
   TypeScript: pick(siTypescript),
+  JavaScript: pick(siJavascript),
+  'C++': pick(siCplusplus),
+  HTML: pick(siHtml5),
+  CSS: pick(siCss),
   FastAPI: pick(siFastapi),
   Flask: pick(siFlask),
   SQLAlchemy: pick(siSqlalchemy),

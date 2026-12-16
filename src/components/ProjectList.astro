@@ -7,7 +7,7 @@ import { known } from '../lib/known';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<ul class="space-y-8">
+<ul class="projects space-y-4">
   {projects.map(({ data }) => {
     const context = known(data.context);
     const links = [
@@ -15,7 +15,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       { label: 'GitHub', href: data.links.github },
     ].filter((l): l is { label: string; href: string } => Boolean(l.href));
     return (
-      <li>
+      <li class="project">
         <h3 class="leading-snug">{data.title}</h3>
         {context && <p class="text-sm text-muted">{context}</p>}
         <p class="mt-1">{data.summary}</p>
@@ -52,4 +52,57 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     line-height: 1.6;
     color: var(--muted);
   }
+
+  /* A card with its own breathing room; text stays aligned with the column. */
+  .project {
+    position: relative;
+    isolation: isolate;
+    margin-inline: -16px;
+    border-radius: 12px;
+    padding: 16px;
+    transition:
+      transform 0.2s ease-out,
+      opacity 0.2s ease-out;
+  }
+  /* Soft amber spotlight that follows the pointer (--mx, --my from projects.ts). */
+  .project::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 13%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project:hover {
+      transform: translateY(-2px);
+    }
+    .project:hover::before {
+      opacity: 1;
+    }
+    /* The other cards dim a little while one is hovered. */
+    .projects:has(.project:hover) .project:not(:hover) {
+      opacity: 0.8;
+      --muted: var(--dim-muted);
+      --accent: var(--dim-accent);
+    }
+  }
+  :global(:root[data-paused]) .project {
+    transform: none !important;
+    transition: none;
+  }
+  :global(:root[data-paused]) .project::before {
+    display: none;
+  }
 </style>
+
+<script>
+  import '../scripts/projects';
+</script>

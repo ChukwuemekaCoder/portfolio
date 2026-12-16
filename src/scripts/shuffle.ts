@@ -1,6 +1,6 @@
 // Shuffle (ported from React Bits): slide, direction right, evenodd, one roll,
 // 0.35s power3.out, 0.03s stagger. Cells are built in Astro (ShuffleText); this
-// slides each cell's strip from -2ch to 0. data-shuffle="scroll" plays once when
+// slides each cell's strip from -2ch to 0. data-shuffle="scroll" plays every time
 // the element scrolls in (threshold 0.1, offset 100px) and again on hover;
 // "hover" plays on hover only. Text is always readable: before, between and
 // after runs every cell shows its own glyph.
@@ -37,14 +37,19 @@ els.forEach((el) => el.addEventListener('mouseenter', () => play(el)));
 
 const onScroll = [...els].filter((el) => el.dataset.shuffle === 'scroll');
 if (onScroll.length) {
+  // Replays every time the heading scrolls in (triggerOnce false): it arms at
+  // 10% visible and re-arms once it has fully left, so it can't retrigger at the edge.
+  const inside = new WeakSet<Element>();
   const observer = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        observer.unobserve(e.target);
-        play(e.target as HTMLElement);
+        const el = e.target as HTMLElement;
+        if (e.intersectionRatio >= 0.1 && !inside.has(el)) {
+          inside.add(el);
+          play(el);
+        } else if (!e.isIntersecting) inside.delete(el);
       }),
-    { rootMargin: `0px 0px ${-(innerHeight * 0.1 + 100)}px 0px` },
+    { rootMargin: `0px 0px ${-(innerHeight * 0.1 + 100)}px 0px`, threshold: [0, 0.1] },
   );
   onScroll.forEach((el) => observer.observe(el));
 }

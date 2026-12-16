@@ -7,7 +7,8 @@ tags: [Tools]
 stack: [Node.js, rss-parser]
 order: 5
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
-links: {} # TODO: github
+links:
+  github: https://github.com/ChukwuemekaCoder/Google-News-CLI-Tool
 ---
 
 A command-line tool built with Node.js and rss-parser.

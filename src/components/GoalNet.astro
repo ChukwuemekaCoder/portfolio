@@ -83,7 +83,8 @@ const shots = places.flatMap((place) => {
       <li>
         <a
           href={l.href!}
-          class="quiet"
+          class="quiet inline-block"
+          data-magnet
           {...(l.href!.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
         >
           {l.name}{!l.href!.startsWith('mailto:') && <span aria-hidden="true"> ↗</span>}

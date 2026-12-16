@@ -5,6 +5,9 @@ const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const EVENT = 'motionchange';
 
+/** A mouse-like pointer: the cursor effects only run here. */
+export const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+
 export const isPaused = () => root.hasAttribute('data-paused');
 export const isStill = () => reduced.matches || isPaused();
 

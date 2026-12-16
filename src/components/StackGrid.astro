@@ -41,7 +41,7 @@ const groupPaths: Record<GroupIcon, string[]> = {
         {group.tools.map((tool, i) => {
           const icon = icons[tool];
           return (
-            <li class="tile" tabindex="0" style={`--i: ${i}`}>
+            <li class="tile" tabindex="0" data-magnet style={`--i: ${i}`}>
               {icon ? (
                 <svg
                   viewBox="0 0 24 24"
@@ -130,17 +130,24 @@ const groupPaths: Record<GroupIcon, string[]> = {
     overflow-wrap: anywhere;
   }
 
-  /* Tiles fade in with a short stagger once their card has scrolled in. */
-  :root[data-js] .card:not(.seen) .tile {
+  /* Tiles fade in with a short stagger when their card scrolls in, and fade out
+     as it leaves (reveal.ts sets data-state on the card). Opacity and transform
+     only. Paused or reduced motion: always visible. */
+  :global(:root[data-reveal-ready]) .card[data-state='above'] .tile,
+  :global(:root[data-reveal-ready]) .card[data-state='below'] .tile {
     opacity: 0;
     transform: translateY(8px);
   }
-  :root[data-js] .card.seen .tile {
+  :global(:root[data-reveal-ready]) .card[data-state='in'] .tile {
     /* background (hover) first, then opacity and transform */
     transition-delay: 0s, calc(var(--i) * 40ms), calc(var(--i) * 40ms);
   }
+  :global(:root[data-paused]) .tile {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   @media (prefers-reduced-motion: reduce) {
-    :root[data-js] .card:not(.seen) .tile {
+    :global(:root[data-reveal-ready]) .card[data-state] .tile {
       opacity: 1;
       transform: none;
     }

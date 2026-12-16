@@ -7,7 +7,9 @@ tags: [Backend, Full-stack]
 stack: [FastAPI, PostgreSQL, SQLAlchemy, React, TypeScript, shadcn/ui, SendGrid]
 order: 2
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
-links: {} # TODO: live, github
+links:
+  github: https://github.com/ChukwuemekaCoder/food-bank
+  # live: TODO
 ---
 
 Built with FastAPI, PostgreSQL and SQLAlchemy on the backend, React + TypeScript with shadcn/ui on the frontend, and SendGrid for email. Backed by a 61-test pytest suite.

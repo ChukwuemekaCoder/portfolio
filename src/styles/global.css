@@ -21,6 +21,15 @@
   --btn-bg: #2e2a24;
   --btn-fg: #ede6d8;
 
+  /* Text colors inside a dimmed project card (80% opacity): darkened so that,
+     blended with the page, they land back on AA */
+  --dim-muted: #4a4130;
+  --dim-accent: #6e3c00;
+
+  /* Hero swarm: light tints, so the name's contrast holds wherever a dot lands */
+  --swarm-a: #b2ab9c;
+  --swarm-b: #b69a6b;
+
   /* The goal */
   --pitch-line: #a89b7f; /* muted tan */
   --net-bg: #e4dbc8;
@@ -173,16 +182,37 @@
   display: none;
 }
 
-/* Sections fade up once as they scroll in. Without JS (or the data-js flag set
-   in <head>) everything simply shows. */
+/* Scroll reveal, both directions (scripts/reveal.ts sets data-state on each
+   section: in | above | below). The children of a section rise 100px (40px at
+   480px wide or less) and fade, one after another, entering from below (slides
+   up) or from above (slides down), and leave the same way. Only opacity and
+   transform change, so the content is never hidden from crawlers or screen
+   readers. Until the script runs (or without JS) nothing is hidden. */
 .reveal {
-  transition:
-    opacity 0.4s ease-out,
-    transform 0.4s ease-out;
+  --rise: 100px;
 }
-:root[data-js] .reveal:not(.seen) {
+@media (max-width: 480px) {
+  .reveal {
+    --rise: 40px;
+  }
+}
+.reveal > * {
+  transition:
+    opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) calc(var(--i, 0) * 80ms),
+    transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) calc(var(--i, 0) * 80ms);
+}
+:root[data-reveal-ready] .reveal[data-state='below'] > * {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(var(--rise));
+}
+:root[data-reveal-ready] .reveal[data-state='above'] > * {
+  opacity: 0;
+  transform: translateY(calc(var(--rise) * -1));
+}
+:root[data-paused] .reveal > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none;
 }
 
 /* All motion stops under prefers-reduced-motion. */
@@ -194,9 +224,9 @@
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  :root[data-js] .reveal:not(.seen) {
-    opacity: 1;
-    transform: none;
+  :root[data-reveal-ready] .reveal[data-state] > * {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -219,4 +249,39 @@
 .org-chip-mark {
   color: var(--page);
   background-color: var(--org-fg);
+}
+
+/* ---------------------------------------------------------------------------
+   Target cursor (scripts/cursor.ts). The normal cursor shows everywhere except
+   over a clickable target; it is hidden only while the custom one is locked on
+   one (the script sets data-target-cursor on <html>), and only for fine pointers.
+   --------------------------------------------------------------------------- */
+:root[data-target-cursor],
+:root[data-target-cursor] * {
+  cursor: none !important;
+}
+.target-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+}
+.target-cursor__corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: var(--accent);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.target-cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  will-change: transform;
 }
