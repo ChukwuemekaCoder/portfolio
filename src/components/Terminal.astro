@@ -21,6 +21,7 @@ const data = {
   stack: stackGroups.map((g) => `${g.name}: ${g.tools.join(', ')}`),
   resume: cv,
   email,
+  tz: profile.timeZone,
   prompt: `${handle}:~$`,
 };
 const chips = ['help', 'ls', 'cd projects', 'whois'];
@@ -31,7 +32,9 @@ const chips = ['help', 'ls', 'cd projects', 'whois'];
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="title">{handle}: ~</span>
   </div>
-  <div class="log" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0" data-log></div>
+  <div class="log" role="log" aria-live="polite" aria-label="Terminal output" tabindex="0" data-log>
+    <div class="dim" data-session>{handle} · session started --:-- --</div>
+  </div>
   <form class="line" data-form>
     <label for="term-input" class="prompt">{handle}:~$</label>
     <input

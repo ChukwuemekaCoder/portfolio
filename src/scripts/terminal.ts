@@ -12,6 +12,7 @@ interface Data {
   resume: string;
   email: string;
   prompt: string;
+  tz: string;
 }
 
 const root = document.querySelector<HTMLElement>('[data-terminal]');
@@ -126,6 +127,17 @@ if (root) {
       input.focus({ preventScroll: true });
     }),
   );
+
+  // First line: when the page loaded, in Tulsa time (filled in here; the HTML
+  // holds a same-size placeholder). textContent only.
+  const stamp = new Intl.DateTimeFormat('en-US', {
+    timeZone: data.tz,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(new Date());
+  const session = log.querySelector<HTMLElement>('[data-session]');
+  if (session) session.textContent = `${PROMPT.replace(':~$', '')} · session started ${stamp}`;
 
   print('Welcome. Type help to list commands.', 'dim');
 }
