@@ -1,4 +1,4 @@
-# Chukwuemeka Obinna, Portfolio
+# My Portfolio
 
 Personal portfolio site: a single static page built with Astro. Live at https://emxkka.dev.
 
