@@ -1,9 +1,22 @@
-// About section: a brief of four lines. `{org:id}` renders as an org chip
-// (ids live in orgs.ts). The resume is the source of truth.
+// About section: three subsections, each a heading followed by one paragraph.
+// The copy is used exactly as written. (Org chips live in Experience.)
 
-export const brief: string[] = [
-  'Software Engineer Intern at {org:flyrank}, building server-side AI systems with retrieval and evaluation infrastructure.',
-  'Software Engineer Extern at {org:pfizer} via {org:extern}: RAG and OCR pipelines for pharmaceutical document intelligence.',
-  'Undergraduate researcher with Prof. Leighanne Locke, modeling how students learn calculus.',
-  "Founder and president of ORU's first NSBE chapter. Competitive track & field and soccer athlete, with 6× state gold in the 4×100m relay (2023–2025) and 4× state gold in soccer. I love Black Clover! 🍀",
+export interface AboutBlock {
+  heading: string;
+  body: string;
+}
+
+export const about: AboutBlock[] = [
+  {
+    heading: 'Who am I?',
+    body: "I'm an electrical engineering and computer science major at Oral Roberts University. I care about tackling unique problems while writing clean, efficient code.",
+  },
+  {
+    heading: 'What do I do?',
+    body: "I enjoy building at the intersection of machine learning and physical AI. Right now I'm doing linguistics research that compares pre- and post-LLM academic lexical structures to model how students learn. I'm also exploring chip design (digital logic, hardware description languages, and how ML workloads map onto silicon) and embedded systems. I'm actively looking for 2027 summer internships in AI/ML, software engineering, and hardware roles.",
+  },
+  {
+    heading: 'Beyond code',
+    body: 'I love playing soccer, binging a good series, and catching up on anime (Black Clover is my favorite). I also love DJ mixes and traveling with friends.',
+  },
 ];

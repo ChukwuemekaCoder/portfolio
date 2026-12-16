@@ -3,9 +3,8 @@
 // Every answer comes from the site's own data, passed to the script as JSON and
 // rendered with textContent. Commands: help, ls, cd <section>, cat about.md,
 // whois, stack, resume, clear, sudo hire-me.
-import { brief } from '../data/about';
+import { about } from '../data/about';
 import { hero } from '../data/hero';
-import { orgs, type OrgId } from '../data/orgs';
 import { stackGroups } from '../data/stack';
 import { email, navLinks, profile } from '../data/site';
 
@@ -13,9 +12,7 @@ const handle = `${profile.secondaryName.toLowerCase()}@portfolio`;
 const cv = profile.links.find((l) => l.icon === 'cv')?.href ?? '';
 const data = {
   sections: navLinks.map((l) => l.href.replace('#', '')),
-  about: brief.map((line) =>
-    line.replace(/\{org:(\w+)\}/g, (_, id: string) => orgs[id as OrgId]?.name ?? id),
-  ),
+  about: about.flatMap((b) => [`# ${b.heading}`, b.body]),
   whois: [
     `${profile.firstName} ${profile.lastName} (${profile.secondaryName})`,
     hero.line,

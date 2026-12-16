@@ -287,6 +287,48 @@
    Desktop layout (768px and up). Below that nothing here applies, so the
    mobile page is unchanged.
    --------------------------------------------------------------------------- */
+/* About: three subsections. Each subheading has an amber underline that draws
+   left to right when it scrolls in and retracts when it scrolls out (reveal.ts
+   sets data-state on it). Without JS, paused or reduced motion it is simply
+   drawn. */
+.about-col .sub {
+  position: relative;
+  width: fit-content;
+  margin-top: 24px; /* between a paragraph and the next subsection */
+  padding-bottom: 6px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.about-col .sub:first-child {
+  margin-top: 0;
+}
+.about-col p {
+  margin-top: 12px;
+}
+.about-col .sub::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) calc(var(--i, 0) * 80ms + 150ms);
+}
+:root[data-reveal-ready] .about-col .sub:not([data-state='in'])::after {
+  transform: scaleX(0);
+}
+:root[data-paused] .about-col .sub::after {
+  transform: none !important;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-col .sub::after {
+    transform: none !important;
+    transition: none;
+  }
+}
+
 .wrap {
   margin-inline: auto;
   width: 100%;
@@ -306,7 +348,8 @@
   .wrap.wrap-wide {
     max-width: none; /* the header runs the full width */
   }
-  section.reveal {
+  section.reveal,
+  section.about {
     padding-block: 10vh; /* 20vh between sections */
   }
   .section-title {
@@ -325,10 +368,13 @@
     top: 96px;
     margin-bottom: 0;
   }
-  .prose-col {
+  .about-col {
     max-width: 65ch;
     font-size: 1.0625rem;
     line-height: 1.7;
+  }
+  .about-col .sub {
+    font-size: 1.35rem;
   }
 
   /* Contact: a compact scene, at most 760px wide and never zoomed. The taker,

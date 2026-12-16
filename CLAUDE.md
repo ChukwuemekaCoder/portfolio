@@ -122,7 +122,7 @@ One single page. No dark styles, no theme toggle.
 - From the reference design: the formation's positions, numbers and stats, and the "This site" project summary. The "This site" Lighthouse stat says "95+", the bar this brief sets.
 - No photo and no tagline (decided).
 - Confirmed by Emeka: the terminal's `stack` list and "seeking summer 2027 internships".
-- Hero lines (from the reference design): status "seeking summer 2027 internships", position "backend · AI", based "Tulsa, OK".
+- Hero lines (from the reference design): status "seeking summer 2027 internships", position "backend · AI · hardware", based "Tulsa, OK".
 - Terminal (from the reference design): the `cat about.md` text, the `stack` list and the 4-3-3 jersey numbers in the `lineup` command.
 - Location line: "Tulsa, OK". Second Misc line: "I love Black Clover! 🍀". Show the 4.0 GPA on the ORU degree entry.
 - Experience wording: FlyRank focus "Backend AI Engineering" (description still TODO). Tutor: "**Tutoring:** help students work through math and computing coursework, and proctor exams." Akitha role "IT Literacy Program Lead", description "Lead an IT literacy program that has reached 70+ orphans."

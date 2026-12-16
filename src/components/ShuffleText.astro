@@ -41,6 +41,10 @@ const chars = [...text];
   .si {
     display: inline-block;
     white-space: nowrap;
+    /* The strip repeats a glyph (///, >>>), which JetBrains Mono would turn into a
+       ligature and shift or clip. One glyph per cell, always. */
+    font-variant-ligatures: none;
+    font-feature-settings: 'calt' 0, 'liga' 0;
   }
   .si::after {
     content: attr(data-c) attr(data-c);

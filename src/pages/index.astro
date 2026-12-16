@@ -2,29 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import RichText from '../components/RichText.astro';
 import Timeline from '../components/Timeline.astro';
 import ProjectList from '../components/ProjectList.astro';
 import StackGrid from '../components/StackGrid.astro';
 import Goal from '../components/Goal.astro';
-import { brief } from '../data/about';
+import ShuffleText from '../components/ShuffleText.astro';
+import { about } from '../data/about';
 import { stackCopy } from '../data/stack';
 ---
 
 <BaseLayout>
   <Hero />
 
-  <section id="about" aria-labelledby="about-heading" class="reveal split py-12" data-reveal>
+  <section id="about" aria-labelledby="about-heading" class="about split py-12">
     <SectionHeading name="about" id="about-heading" />
-    <div class="prose-col space-y-3">
-      {brief.map((line) => (
-        <p>
-          <RichText text={line} />
-        </p>
+    <!-- Its own reveal group: the subheadings and paragraphs rise in order. -->
+    <div class="about-col reveal" data-reveal>
+      {about.map((block) => (
+        <>
+          <h3 class="sub" data-shuffle="scroll" data-reveal aria-label={block.heading}>
+            <ShuffleText text={block.heading} />
+          </h3>
+          <p>{block.body}</p>
+        </>
       ))}
     </div>
   </section>
-
   <section id="experience" aria-labelledby="experience-heading" class="reveal split py-12" data-reveal>
     <SectionHeading name="experience" id="experience-heading" />
     <div><Timeline /></div>

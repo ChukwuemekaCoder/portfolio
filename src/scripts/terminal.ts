@@ -61,7 +61,7 @@ if (root) {
     cat: ([file]) => {
       if (!file) return print('usage: cat <file>');
       if (file !== 'about.md') return print(`cat: ${file}: no such file`);
-      data.about.forEach((l, i) => (i && print(''), print(l)));
+      data.about.forEach((l, i) => (l.startsWith('# ') && i && print(''), print(l, l.startsWith('# ') ? 'cmd' : '')));
     },
     whois: () => printAll(data.whois),
     stack: () => printAll(data.stack),
