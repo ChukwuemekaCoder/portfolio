@@ -1,5 +1,8 @@
 ---
-// `<name/>` heading. The brackets are decoration; the real word is read aloud.
+// `<name/>` heading. Characters are split at build time for the Shuffle effect;
+// the heading's aria-label carries the real word.
+import ShuffleText from './ShuffleText.astro';
+
 interface Props {
   name: string;
   id: string;
@@ -9,9 +12,8 @@ const { name, id, subtitle } = Astro.props;
 ---
 
 <div class="mb-8">
-  <h2 id={id} class="text-2xl leading-tight">
-    <span class="sr-only">{name}</span>
-    <span aria-hidden="true"><span class="text-accent">&lt;</span>{name}<span class="text-accent">/&gt;</span></span>
+  <h2 id={id} class="w-fit text-2xl leading-tight" aria-label={name} data-shuffle="scroll">
+    <ShuffleText text={`<${name}/>`} brackets />
   </h2>
   {subtitle && <p class="mt-1 text-sm text-muted">{subtitle}</p>}
 </div>

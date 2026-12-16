@@ -1,0 +1,55 @@
+---
+// Splits text into one clipped cell per character, at build time. Put it inside
+// an element that carries data-shuffle="scroll" | "hover" and an aria-label with
+// the real text; the cells are aria-hidden. scripts/shuffle.ts runs the slide.
+// Each cell is exactly 1ch wide (monospace), so nothing shifts while it runs.
+interface Props {
+  text: string;
+  /** Color the first character and the last two (the `<` and `/>` of a heading). */
+  brackets?: boolean;
+}
+const { text, brackets = false } = Astro.props;
+const chars = [...text];
+---
+
+{chars.map((c, i) => (
+  <span
+    class:list={['sc', brackets && (i === 0 || i >= chars.length - 2) && 'sc-accent']}
+    aria-hidden="true"
+  >
+    <span class="si" data-c={c}>
+      {c}
+    </span>
+  </span>
+))}
+
+<style is:global>
+  .sc {
+    display: inline-block;
+    overflow: hidden;
+    width: 1ch;
+    /* Room for ascenders, descenders and underlines inside the clip. */
+    padding-block: 0.2em;
+    margin-block: -0.2em;
+    vertical-align: bottom;
+  }
+  .sc-accent {
+    color: var(--accent);
+  }
+  /* The strip: the real glyph, then two more copies from CSS, so the page text
+     stays one glyph per cell. The script slides it from -2ch to 0. */
+  .si {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .si::after {
+    content: attr(data-c) attr(data-c);
+  }
+  /* Inline-block cells don't inherit the link's underline; draw it on the strip. */
+  .quiet:hover .si,
+  .nav-link[aria-current='location'] .si {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 4px;
+  }
+</style>

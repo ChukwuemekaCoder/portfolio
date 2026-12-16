@@ -3,6 +3,7 @@
 // right. The burger opens a row of section links under the bar. Without JS the
 // row is simply always shown.
 import Sprite from './Sprite.astro';
+import ShuffleText from './ShuffleText.astro';
 import { navLinks, profile } from '../data/site';
 
 const mark = `<${profile.secondaryName.toLowerCase()}/>`;
@@ -44,8 +45,14 @@ const mark = `<${profile.secondaryName.toLowerCase()}/>`;
     <ul class="mx-auto flex max-w-[720px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-5">
       {navLinks.map((link, i) => (
         <li style={`--i: ${i}`}>
-          <a href={link.href} class="quiet nav-link" data-nav-link>
-            {link.label}
+          <a
+            href={link.href}
+            class="quiet nav-link"
+            data-nav-link
+            data-shuffle="hover"
+            aria-label={link.label}
+          >
+            <ShuffleText text={link.label} />
           </a>
         </li>
       ))}
@@ -153,8 +160,6 @@ const mark = `<${profile.secondaryName.toLowerCase()}/>`;
   }
   .nav-link[aria-current='location'] {
     color: var(--accent);
-    text-decoration-line: underline;
-    text-decoration-color: currentColor;
   }
 
   /* No JS: no burger, the row is always there. */
