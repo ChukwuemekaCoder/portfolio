@@ -2,6 +2,7 @@
 // Hero: the typing name (space reserved for the whole name, so nothing jumps),
 // one line of intro, the $ status lines and the two buttons.
 import ResumeButton from './ResumeButton.astro';
+import Terminal from './Terminal.astro';
 import { hero } from '../data/hero';
 import { profile } from '../data/site';
 
@@ -12,6 +13,7 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
 <section id="top" aria-label="Introduction" class="pt-12 pb-16 sm:pt-20" data-swarm>
   <!-- The swarm canvas sits behind the name and intro only (their text is page
        text, which keeps its contrast on the light particle tints). -->
+  <div class="hero-main">
   <div class="swarm-host" data-swarm-host>
     <canvas aria-hidden="true"></canvas>
   <h1 class="name">
@@ -49,6 +51,8 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
     <ResumeButton />
     <a href="#contact" class="btn btn-line">{hero.helloLabel}</a>
   </div>
+  </div>
+  <Terminal />
 </section>
 
 <style>
@@ -70,10 +74,11 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
     #top {
       position: relative;
       isolation: isolate;
-      display: flex;
+      display: grid;
       min-height: calc(100svh - 3.5rem);
-      flex-direction: column;
-      justify-content: center;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 40%);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
       padding-block: 4rem;
     }
     .swarm-host {
@@ -89,14 +94,14 @@ const phrases = JSON.stringify([fullName, profile.secondaryName]);
       transform: translateX(-50%);
     }
     #top .name {
-      font-size: clamp(4rem, 11vw, 9rem);
-      line-height: 1;
+      font-size: clamp(2rem, 6.3vw, 6rem);
+      line-height: 1.05;
     }
     .swarm-host p {
       margin-top: 2.5rem;
       font-size: 1.125rem;
     }
-    #top > dl {
+    #top .hero-main > dl {
       max-width: 44rem;
       margin-top: 3.5rem;
       margin-bottom: 2.5rem;

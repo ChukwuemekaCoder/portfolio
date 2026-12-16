@@ -18,6 +18,9 @@ stack:
     Render,
     Vercel,
   ]
+bullets:
+  - "Degree-audit and schedule optimizer for ORU students, modeled as a constraint-satisfaction problem."
+  - "Backtracking search over four constraints at once, with 77 passing pytest tests."
 order: 1
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

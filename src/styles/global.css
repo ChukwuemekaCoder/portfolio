@@ -15,16 +15,13 @@
   --border: #d6ccb8;
   --accent: #8a5c12; /* darkened from #9a6a1e, which was 3.80:1 on the page */
   --accent-wash: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-bright: color-mix(in srgb, var(--accent) 55%, white); /* the scroll line's glowing head */
   --green: #4b6a3a; /* "live" dot, keeper, status text */
 
   /* Primary button */
   --btn-bg: #2e2a24;
   --btn-fg: #ede6d8;
 
-  /* Text colors inside a dimmed project card (80% opacity): darkened so that,
-     blended with the page, they land back on AA */
-  --dim-muted: #4a4130;
-  --dim-accent: #6e3c00;
 
   /* Hero swarm: light tints, so the name's contrast holds wherever a dot lands */
   --swarm-a: #b2ab9c;
@@ -315,7 +312,8 @@
   .section-title {
     font-size: clamp(1.5rem, 2.4vw, 2.6rem);
   }
-  /* About and Experience: sticky heading on the left, content on the right. */
+  /* About, Experience and Projects: sticky heading on the left (about 30%),
+     content on the right. */
   .split {
     display: grid;
     grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
@@ -332,48 +330,23 @@
     font-size: 1.0625rem;
     line-height: 1.7;
   }
-  /* Contact: the pitch and the goal scale up with the container. */
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.2;
+
+  /* Contact: a compact scene, at most 760px wide and never zoomed. The taker,
+     keeper and balls are drawn larger against the goal. The whole section
+     (heading, scene, email and Copy) fits one 800px screen. */
+  section.scene {
+    padding-block: 6vh;
   }
-  /* The goal fills the same width as the goal line, whatever the zoom step. */
-  .scene .stage {
-    width: 100%;
-  }
-}
-@media (min-width: 900px) {
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.4;
-  }
-}
-@media (min-width: 1024px) {
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.6;
-  }
-}
-@media (min-width: 1180px) {
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.8;
-  }
-}
-/* Contact scene at 1280px and up: a shorter pitch, and the taker, keeper and
-   balls drawn larger against the goal, so the whole scene fits one screen. The
-   shootout script is untouched: the taker's run is scaled here to match the
-   balls' spread. */
-@media (min-width: 1280px) {
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.3;
+  section.scene .pitch,
+  section.scene .stage {
+    width: min(100%, 760px);
+    margin-inline: auto;
   }
   section.scene .pitch {
     margin-top: 36px;
   }
   section.scene .pitch .area {
-    width: min(760px, calc(100% - 64px));
+    width: min(600px, calc(100% - 64px));
     height: 175px;
   }
   section.scene .pitch .spot {
@@ -405,24 +378,14 @@
     font-size: 14px;
   }
 }
-@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   :root[data-js]:not([data-paused]) .scene .shot:not(.scored) {
     transform: translate(calc(var(--spot) * 1.5), -118px);
-  }
-}
-@media (min-width: 1440px) {
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.4;
   }
 }
 @media (min-width: 1600px) {
   .wrap {
     max-width: 1440px;
-  }
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.55;
   }
 }
 /* Very wide screens: the type scales up and the container grows with it
@@ -434,17 +397,9 @@
   .wrap {
     max-width: 96rem;
   }
-  .scene .pitch,
-  .scene .stage {
-    zoom: 1.75;
-  }
 }
 @media (min-width: 2400px) {
   html {
     font-size: 20px;
-  }
-  .scene .pitch,
-  .scene .stage {
-    zoom: 2;
   }
 }

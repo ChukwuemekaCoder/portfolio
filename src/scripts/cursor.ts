@@ -4,7 +4,7 @@
 // motion removes it and brings the normal cursor back. It never touches focus.
 import { fine, isStill, onMotionChange } from './motion';
 
-const TARGETS = 'a, button, .tile, .project, [role="button"]';
+const TARGETS = 'a, button, .tile, [role="button"]';
 const SIZE = 36, CORNER = 12, THICK = 3, PAD = 6, HOVER = 0.2, DOT = 4, SPIN = 2, LEAN = 0.08;
 const ANGLES = [0, 90, 180, 270];
 const Q = Math.PI / 2;

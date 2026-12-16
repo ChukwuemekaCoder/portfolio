@@ -3,6 +3,8 @@
 // entry is the role, the org chip and muted dates, then at most two bullets.
 import { getCollection } from 'astro:content';
 import OrgChip from './OrgChip.astro';
+import TimelineShell from './TimelineShell.astro';
+import TimelineEntry from './TimelineEntry.astro';
 import { orgs } from '../data/orgs';
 import { known } from '../lib/known';
 
@@ -15,18 +17,15 @@ const dates = ({ start, end }: { start: string; end?: string }) => {
 };
 ---
 
-<div class="relative" data-timeline>
-  <span class="fill" aria-hidden="true"></span>
-<ol class="timeline">
-  {entries.map(({ data }) => {
+<TimelineShell>
+  {entries.map(({ data }, i) => {
     const label = dates(data);
     return (
-      <li class="relative pb-6 pl-6 last:pb-0" data-entry>
-        <span aria-hidden="true" class="node"></span>
+      <TimelineEntry index={i}>
         {known(data.role) ? (
-          <h3 class="leading-snug">{data.role}</h3>
+          <h3 slot="title">{data.role}</h3>
         ) : (
-          <h3 class="sr-only">{orgs[data.org].name}</h3>
+          <h3 slot="title" class="sr-only">{orgs[data.org].name}</h3>
         )}
         <p class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted">
           <OrgChip id={data.org} />
@@ -39,88 +38,11 @@ const dates = ({ start, end }: { start: string; end?: string }) => {
           {label && <span class="ml-1">{label}</span>}
         </p>
         <ul class="mt-2 space-y-1 text-[0.95rem]">
-          {data.bullets.map((b, i) => (
-            <li class="bullet" style={`--b: ${i}`}>{b}</li>
+          {data.bullets.map((b) => (
+            <li class="bullet">{b}</li>
           ))}
         </ul>
-      </li>
+      </TimelineEntry>
     );
   })}
-</ol>
-</div>
-
-<style>
-  .timeline {
-    position: relative;
-    margin-left: 4px;
-    border-left: 2px solid var(--border);
-  }
-  /* The amber line over the grey track; scripts/timeline.ts sets --p (0 to 1). */
-  .fill {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 4px;
-    width: 2px;
-    background: var(--accent);
-    transform-origin: top;
-  }
-  :global(:root[data-js]) .fill {
-    transform: scaleY(var(--p, 0));
-  }
-  .node {
-    position: absolute;
-    top: 0.55rem;
-    left: -5px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-  .bullet {
-    position: relative;
-    padding-left: 16px;
-  }
-  .bullet::before {
-    content: '–';
-    position: absolute;
-    left: 0;
-    color: var(--muted);
-  }
-
-  /* A brief soft glow each time the line reaches an entry, in either direction. */
-  .glow .node {
-    animation: glow-dot 1.2s ease-out;
-  }
-  .glow .bullet {
-    animation: glow-text 1.2s ease-out calc(var(--b) * 120ms + 100ms);
-  }
-  @keyframes glow-dot {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 transparent;
-    }
-    35% {
-      box-shadow:
-        0 0 0 5px color-mix(in srgb, var(--accent) 25%, transparent),
-        0 0 14px 4px color-mix(in srgb, var(--accent) 45%, transparent);
-    }
-  }
-  @keyframes glow-text {
-    0%,
-    100% {
-      text-shadow: 0 0 0 transparent;
-    }
-    35% {
-      text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
-    }
-  }
-  :global(:root[data-paused]) .glow .node,
-  :global(:root[data-paused]) .glow .bullet {
-    animation: none;
-  }
-</style>
-
-<script>
-  import '../scripts/timeline';
-</script>
+</TimelineShell>

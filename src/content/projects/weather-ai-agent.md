@@ -5,6 +5,9 @@ summary: A simple ReAct agent with a FastAPI backend, generated with Google's ag
 context: TODO
 tags: [AI/ML, Backend]
 stack: [Python, FastAPI, Google ADK]
+bullets:
+  - "A simple ReAct agent with a FastAPI backend, generated with Google's agents-cli."
+  - "Scaffolded with agents-cli and served by a FastAPI app, with unit and integration tests."
 order: 7
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

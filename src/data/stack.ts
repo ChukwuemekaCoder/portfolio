@@ -44,7 +44,6 @@ export interface StackGroup {
 
 export const stackCopy = {
   title: 'stack',
-  subtitle: 'what I reach for',
 };
 
 export const stackGroups: StackGroup[] = [

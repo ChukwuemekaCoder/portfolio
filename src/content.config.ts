@@ -25,6 +25,8 @@ const projects = defineCollection({
       context: z.string().optional(),
       tags: z.array(z.enum(TAGS)).min(1),
       stack: z.array(z.string()),
+      /** At most two short bullets, taken from the summary and body text. */
+      bullets: z.array(z.string()).min(1).max(2).optional(),
       /** Lower comes first; breaks ties when dates are equal or missing. */
       order: z.number().default(100),
       /** Own screenshot or simple diagram (src/assets/projects/). Omit → no thumbnail. */

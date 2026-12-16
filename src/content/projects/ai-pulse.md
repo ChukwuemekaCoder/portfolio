@@ -5,6 +5,9 @@ summary: A unified AI news aggregator that merges RSS feeds from OpenAI, Anthrop
 context: Personal project
 tags: [Tools, Backend]
 stack: [Python, Flask, feedparser, JavaScript, Vercel]
+bullets:
+  - "Merges RSS feeds from OpenAI, Anthropic, Google DeepMind and Mistral AI into one feed."
+  - "Flask backend, filterable by company or keyword, deployed as Vercel serverless functions."
 order: 4
 # thumbnail: TODO: own screenshot or diagram in src/assets/projects/
 links:

@@ -1,17 +1,39 @@
 ---
-// First-visit welcome: a full-screen overlay that cycles three words, then fades
-// away. The sequence is pure CSS (so it can never get stuck); the script only
-// lets a click or key skip it. Shown only while <html data-loading> is set (see
-// the inline script in BaseLayout), never under reduced motion.
+// First-visit loader: a full-screen Oat overlay with a sparkle, the label
+// "Loading…" and a small running timer pill, over a checklist of four steps that
+// tick off in turn (a timed sequence, not real load progress, about 2 seconds).
+// Then the label becomes "Loaded in X.Xs" and the overlay fades. Shown only
+// while <html data-loading> is set (first visit per session, motion allowed; see
+// the inline script in BaseLayout). Click or any key skips it. The page content
+// stays in the HTML underneath, and a CSS fallback fades the overlay even if the
+// script never runs.
 import { loader } from '../data/loader';
 ---
 
-<div class="loader" aria-hidden="true" data-loader>
-  {loader.words.map((word, i) => (
-    <span class="word" style={`--i: ${i}`}>
-      {word}
-    </span>
-  ))}
+<div
+  class="loader"
+  aria-hidden="true"
+  data-loader
+  data-step-ms={loader.stepMs}
+  data-done={loader.done}
+>
+  <div class="panel">
+    <div class="top">
+      <svg viewBox="0 0 24 24" class="spark" aria-hidden="true">
+        <path d="M12 2c.6 4.6 2.4 7.4 10 10-7.6 2.6-9.4 5.4-10 10-.6-4.6-2.4-7.4-10-10 7.6-2.6 9.4-5.4 10-10Z" />
+      </svg>
+      <span class="label" data-label>{loader.label}</span>
+      <span class="pill" data-timer>0.0s</span>
+    </div>
+    <ol class="steps">
+      {loader.steps.map((step) => (
+        <li class="step" data-step>
+          <span class="mark"></span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
 </div>
 
 <style is:global>
@@ -26,25 +48,96 @@ import { loader } from '../data/loader';
   }
   :root[data-loading] .loader {
     display: grid;
-    animation: loader-out 0.35s ease-out 1.5s forwards;
+    /* Fallback only: the script fades it out as soon as the checklist is done. */
+    animation: loader-out 0.35s ease-out 4s forwards;
   }
-  :root[data-loading] .loader.skip {
-    animation: loader-out 0.2s ease-out forwards;
+  :root[data-loading] .loader.leaving {
+    animation: loader-out 0.35s ease-out forwards;
   }
-  .loader .word {
-    grid-area: 1 / 1;
-    font-size: clamp(2rem, 9vw, 3.5rem);
+  .loader .panel {
+    width: min(86vw, 22rem);
+  }
+  .loader .top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+  }
+  .loader .spark {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: var(--accent);
+    animation: spark 2.4s ease-in-out infinite;
+  }
+  .loader .label {
     font-weight: 500;
-    opacity: 0;
-    animation: loader-word 0.5s linear calc(var(--i) * 0.5s) forwards;
   }
-  @keyframes loader-word {
-    0%,
-    99% {
-      opacity: 1;
+  .loader .pill {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .loader .steps {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border);
+    margin-left: 9px;
+    padding-left: 18px;
+  }
+  .loader .step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .loader .mark {
+    position: absolute;
+    left: -24px;
+    display: grid;
+    width: 11px;
+    height: 11px;
+    place-items: center;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    background: var(--page);
+    font-size: 8px;
+    line-height: 1;
+  }
+  /* Active: bright and breathing. */
+  .loader .step.active {
+    color: var(--text);
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+  .loader .step.active .mark {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  /* Done: dimmed, with a check. */
+  .loader .step.done .mark {
+    border-color: var(--muted);
+  }
+  .loader .step.done .mark::after {
+    content: '✓';
+    color: var(--muted);
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.78;
     }
-    100% {
-      opacity: 0;
+  }
+  @keyframes spark {
+    50% {
+      transform: rotate(45deg) scale(0.85);
     }
   }
   @keyframes loader-out {
@@ -61,16 +154,54 @@ import { loader } from '../data/loader';
 </style>
 
 <script>
+  import { isStill } from '../scripts/motion';
+
   const loader = document.querySelector<HTMLElement>('[data-loader]');
   const root = document.documentElement;
 
   if (loader && root.hasAttribute('data-loading')) {
-    const skip = () => loader.classList.add('skip');
-    loader.addEventListener('click', skip);
-    window.addEventListener('keydown', skip, { once: true });
-    // Done: take it out of the page for good.
-    loader.addEventListener('animationend', (e) => {
-      if (e.animationName === 'loader-out') root.removeAttribute('data-loading');
-    });
+    const steps = [...loader.querySelectorAll<HTMLElement>('[data-step]')];
+    const label = loader.querySelector<HTMLElement>('[data-label]')!;
+    const timer = loader.querySelector<HTMLElement>('[data-timer]')!;
+    const stepMs = Number(loader.dataset.stepMs) || 500;
+    const t0 = performance.now();
+    const secs = () => ((performance.now() - t0) / 1000).toFixed(1);
+    let finished = false;
+    let tick = 0;
+
+    const show = (i: number) =>
+      steps.forEach((s, k) => {
+        s.classList.toggle('done', k < i);
+        s.classList.toggle('active', k === i);
+      });
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearInterval(tick);
+      show(steps.length);
+      label.textContent = `${loader.dataset.done} ${secs()}s`;
+      timer.textContent = `${secs()}s`;
+      loader.classList.add('leaving');
+    };
+
+    // Reduced motion or a pause that arrived late: no show, just go.
+    if (isStill()) root.removeAttribute('data-loading');
+    else {
+      show(0);
+      tick = window.setInterval(() => {
+        const ms = performance.now() - t0;
+        timer.textContent = `${(ms / 1000).toFixed(1)}s`;
+        const i = Math.floor(ms / stepMs);
+        if (i >= steps.length) finish();
+        else show(i);
+      }, 100);
+      loader.addEventListener('click', finish);
+      addEventListener('keydown', finish, { once: true });
+      // Done: take it out of the page for good.
+      loader.addEventListener('animationend', (e) => {
+        if (e.animationName === 'loader-out') root.removeAttribute('data-loading');
+      });
+    }
   }
 </script>

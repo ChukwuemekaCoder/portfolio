@@ -1,0 +1,22 @@
+---
+// One entry on the rail: a dot, a tick, a small index and the content. The
+// `title` slot holds the heading; the default slot holds the rest.
+interface Props {
+  /** Zero-based position; shown as 01, 02, ... */
+  index: number;
+}
+const { index } = Astro.props;
+const idx = String(index + 1).padStart(2, '0');
+---
+
+<li class="entry" data-entry>
+  <span aria-hidden="true" class="node"></span>
+  <span aria-hidden="true" class="tick"></span>
+  <div class="body">
+    <div class="row">
+      <span class="idx" aria-hidden="true">{idx}</span>
+      <slot name="title" />
+    </div>
+    <slot />
+  </div>
+</li>

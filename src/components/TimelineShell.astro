@@ -1,0 +1,191 @@
+---
+// The shared scroll-line rail used by Experience and Projects. The grey track,
+// the amber fill, the glowing head and the baton pulse are separate elements
+// *above* the list, with their own stacking, so nothing paints over the fill.
+// scripts/timeline.ts drives it (progress, proximity, the active entry).
+---
+
+<div class="tl" data-timeline>
+  <span class="rail" aria-hidden="true"></span>
+  <span class="fill" aria-hidden="true"></span>
+  <span class="lead" aria-hidden="true"></span>
+  <span class="pulse" aria-hidden="true"></span>
+  <ol class="timeline">
+    <slot />
+  </ol>
+</div>
+
+<style is:global>
+  .tl {
+    position: relative;
+    --rail: 5px; /* x of the rail's center */
+  }
+  .tl .rail,
+  .tl .fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--rail) - 1px);
+    width: 2px;
+    border-radius: 1px;
+  }
+  .tl .rail {
+    background: var(--border);
+  }
+  /* The amber fill: scaleY(--p), set by the script. Without JS it is full. */
+  .tl .fill {
+    z-index: 1;
+    background: var(--accent);
+    transform-origin: top;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  :root[data-js] .tl .fill {
+    transform: scaleY(var(--p, 0));
+  }
+  /* The bright head that leads the fill. */
+  .tl .lead {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--rail) - 5px);
+    top: calc(var(--p, 0) * 100%);
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent),
+      0 0 14px 4px color-mix(in srgb, var(--accent) 60%, transparent);
+    opacity: var(--lead, 0);
+    transition: opacity 0.2s ease-out;
+    pointer-events: none;
+  }
+  /* The baton: a glowing dot that travels from one active dot to the next. */
+  .tl .pulse {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--rail) - 4px);
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px 4px color-mix(in srgb, var(--accent) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .timeline {
+    position: relative;
+    z-index: 3;
+  }
+  .entry {
+    position: relative;
+    padding-left: 28px;
+    padding-bottom: 1.5rem;
+    --near: 0;
+  }
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+  /* The entry's content leans right as the scroll focus nears it (max 10px). */
+  .entry .body {
+    transform: translateX(calc(var(--near) * 10px));
+  }
+  .entry .row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .entry h3 {
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  /* No visible title (unknown role): the index sits beside the chip line instead. */
+  .entry .row:has(> .sr-only) {
+    display: contents;
+  }
+  .entry .row:has(> .sr-only) .idx {
+    float: left;
+    margin: 0.3rem 10px 0 0;
+  }
+  .entry .idx {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .entry .node {
+    position: absolute;
+    top: 0.55rem;
+    left: calc(var(--rail) - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition:
+      background-color 0.25s ease-out,
+      box-shadow 0.3s ease-out;
+  }
+  .entry.reached .node {
+    background: var(--accent);
+  }
+  /* The index tick on the rail; it lengthens as the focus nears. */
+  .entry .tick {
+    position: absolute;
+    top: calc(0.55rem + 3.5px);
+    left: calc(var(--rail) + 4px);
+    width: calc(6px + var(--near) * 10px);
+    height: 1px;
+    background: var(--border);
+  }
+  .entry.active .tick {
+    background: var(--accent);
+  }
+  /* The active entry: amber, heavier, softly glowing. Inactive text keeps its colors. */
+  .entry.active h3 {
+    color: var(--accent);
+    font-weight: 500;
+    text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .entry.active .idx {
+    color: var(--accent);
+  }
+  .entry.active .node {
+    background: var(--accent);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent),
+      0 0 14px 3px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .entry .bullet {
+    position: relative;
+    padding-left: 16px;
+  }
+  .entry .bullet::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  /* Paused or reduced motion: a full, still line and no glow or lean. */
+  :root[data-paused] .tl .lead,
+  :root[data-paused] .tl .pulse {
+    display: none;
+  }
+  :root[data-paused] .entry .body {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl .lead,
+    .tl .pulse {
+      display: none;
+    }
+    .entry .body {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/timeline';
+</script>

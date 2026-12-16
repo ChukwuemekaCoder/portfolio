@@ -1,24 +1,32 @@
 ---
-// All projects at once, as a plain list: title, one-line summary, stack tags,
-// and Live / GitHub links only where they exist.
+// All projects on the same scroll-line rail as Experience: name, a label line
+// (kind and tags), up to two bullets, then stack tags and Live / GitHub links
+// only where they exist.
 import { getCollection } from 'astro:content';
+import TimelineShell from './TimelineShell.astro';
+import TimelineEntry from './TimelineEntry.astro';
 import { known } from '../lib/known';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<ul class="projects space-y-4">
-  {projects.map(({ data }) => {
-    const context = known(data.context);
+<TimelineShell>
+  {projects.map(({ data }, i) => {
+    const label = [known(data.context), ...data.tags].filter(Boolean).join(' · ');
+    const bullets = data.bullets ?? [data.summary];
     const links = [
       { label: 'Live', href: data.links.live },
       { label: 'GitHub', href: data.links.github },
     ].filter((l): l is { label: string; href: string } => Boolean(l.href));
     return (
-      <li class="project">
-        <h3 class="leading-snug">{data.title}</h3>
-        {context && <p class="text-sm text-muted">{context}</p>}
-        <p class="mt-1">{data.summary}</p>
+      <TimelineEntry index={i}>
+        <h3 slot="title">{data.title}</h3>
+        <p class="mt-1 text-sm text-muted">{label}</p>
+        <ul class="mt-2 space-y-1 text-[0.95rem]">
+          {bullets.map((b) => (
+            <li class="bullet">{b}</li>
+          ))}
+        </ul>
         <ul class="mt-2 flex flex-wrap gap-2" aria-label={`${data.title} stack`}>
           {data.stack.map((s) => (
             <li class="tag">{s}</li>
@@ -38,10 +46,10 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
             ))}
           </p>
         )}
-      </li>
+      </TimelineEntry>
     );
   })}
-</ul>
+</TimelineShell>
 
 <style>
   .tag {
@@ -52,102 +60,4 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     line-height: 1.6;
     color: var(--muted);
   }
-
-  /* A card with its own breathing room; text stays aligned with the column. */
-  .project {
-    position: relative;
-    isolation: isolate;
-    margin-inline: -16px;
-    border-radius: 12px;
-    padding: 16px;
-    transition:
-      transform 0.2s ease-out,
-      opacity 0.2s ease-out;
-  }
-  /* Soft amber spotlight that follows the pointer (--mx, --my from projects.ts). */
-  .project::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(
-      220px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--accent) 13%, transparent),
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.25s ease-out;
-    pointer-events: none;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .project:hover {
-      transform: translateY(-2px);
-    }
-    .project:hover::before {
-      opacity: 1;
-    }
-    /* The other cards dim a little while one is hovered. */
-    .projects:has(.project:hover) .project:not(:hover) {
-      opacity: 0.8;
-      --muted: var(--dim-muted);
-      --accent: var(--dim-accent);
-    }
-  }
-  /* Desktop: a grid of bordered, equal-height cards (links pinned to the bottom). */
-  @media (min-width: 768px) {
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .projects > .project {
-      margin-block: 0;
-    }
-    .project {
-      display: flex;
-      flex-direction: column;
-      margin-inline: 0;
-      border: 1px solid var(--border);
-      padding: 20px;
-    }
-    .project > p:last-child:not(:nth-child(2)) {
-      margin-top: auto;
-      padding-top: 8px;
-    }
-  }
-  @media (min-width: 1440px) {
-    .projects {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  /* No orphan on the last row: a lone last card spans the row, and a last card
-     that would leave one empty cell of three spans two. */
-  @media (min-width: 768px) {
-    .projects > .project:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (min-width: 1440px) {
-    .projects > .project:last-child:nth-child(odd) {
-      grid-column: auto;
-    }
-    .projects > .project:last-child:nth-child(3n + 1) {
-      grid-column: 1 / -1;
-    }
-    .projects > .project:last-child:nth-child(3n + 2) {
-      grid-column: span 2;
-    }
-  }
-  :global(:root[data-paused]) .project {
-    transform: none !important;
-    transition: none;
-  }
-  :global(:root[data-paused]) .project::before {
-    display: none;
-  }
 </style>
-
-<script>
-  import '../scripts/projects';
-</script>

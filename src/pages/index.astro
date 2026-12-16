@@ -30,13 +30,13 @@ import { stackCopy } from '../data/stack';
     <div><Timeline /></div>
   </section>
 
-  <section id="projects" aria-labelledby="projects-heading" class="reveal py-12" data-reveal>
+  <section id="projects" aria-labelledby="projects-heading" class="reveal split py-12" data-reveal>
     <SectionHeading name="projects" id="projects-heading" />
-    <ProjectList />
+    <div><ProjectList /></div>
   </section>
 
   <section id="stack" aria-labelledby="stack-heading" class="reveal py-12" data-reveal>
-    <SectionHeading name={stackCopy.title} id="stack-heading" subtitle={stackCopy.subtitle} />
+    <SectionHeading name={stackCopy.title} id="stack-heading" />
     <StackGrid />
   </section>
 
